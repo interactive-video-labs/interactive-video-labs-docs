@@ -1,0 +1,22 @@
+---
+title: Frontend Framework Wrappers
+sidebar_label: Frontend Wrappers
+description: UI framework wrappers for React, Vue 3, Angular, and Svelte in Interactive Video Labs.
+---
+
+# Frontend Framework Wrappers
+
+**Interactive Video Labs** provides lightweight, type-safe framework wrappers built on top of `@interactive-video-labs/core` so you can embed cue-driven, branching interactive video players into modern web applications without rebuilding playback orchestration from scratch.
+
+## Available Wrappers
+
+- **React Wrapper (`@interactive-video-labs/react`):** [interactive-video-react-wrapper](https://github.com/interactive-video-labs/interactive-video-react-wrapper) — Declarative React component with typed props (`videoUrl`, `cues`, `translations`, `protection`, and pass-through `PlayerConfig` options), analytics callbacks (`onAnalyticsEvent`), and live sync hooks (`onLiveSyncEvent`, `onLiveSyncStatus`)
+- **Vue Wrapper (`@interactive-video-labs/vue`):** [interactive-video-vue-wrapper](https://github.com/interactive-video-labs/interactive-video-vue-wrapper) — Vue 3 Composition API component supporting reactive props, typed events, dynamic cues/translations, decision adapters, live session sync, protection options, and direct player/ref access (`syncToLive()`)
+- **Angular Wrapper (`@interactive-video-labs/angular`):** [interactive-video-angular-wrapper](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) — Standalone/Angular (15+) component using `@Input()` bindings, `@Output()` event emitters, live-sync support, and decision adapters
+- **Svelte Wrapper (`@interactive-video-labs/svelte`):** [interactive-video-svelte-wrapper](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper) — Reactive Svelte / SvelteKit wrapper (action and props/events) with dynamic cues/translations, live session sync, decision persistence, and `onPlayerReady` player/controls access
+
+## Choosing a Wrapper
+
+- Match the wrapper to your application's UI framework and version requirements while pairing it with `@interactive-video-labs/core`.
+- Check each wrapper repository's `README.md`, `DEVELOPER.md`, and `examples/` directory for full prop/event tables, setup guides, and runnable examples.
+- See [Quickstart](/docs/getting-started/quickstart) for package installation and initial setup steps.

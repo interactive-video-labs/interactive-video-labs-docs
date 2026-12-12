@@ -1,0 +1,76 @@
+---
+id: overview
+title: Overview
+sidebar_label: Overview
+description: Modular SDKs and backend packages for building cue-driven, adaptive, and branching interactive video experiences.
+---
+
+import Link from '@docusaurus/Link';
+
+export const EcosystemCard = ({ title, pkg, description, href }) => (
+  <div
+    style={{
+      border: '1px solid var(--ifm-color-emphasis-300)',
+      borderRadius: '8px',
+      padding: '1rem',
+      marginBottom: '0.75rem',
+    }}
+  >
+    <strong>{title}</strong>
+    {pkg && (
+      <div style={{ fontSize: '0.875rem', opacity: 0.85, marginTop: '0.15rem' }}>
+        <code>{pkg}</code>
+      </div>
+    )}
+    <p style={{ margin: '0.5rem 0 0.5rem' }}>{description}</p>
+    <Link to={href}>Learn more →</Link>
+  </div>
+);
+
+# Interactive Video Labs
+
+**Interactive Video Labs** is an open-source ecosystem of modular TypeScript SDKs, UI framework wrappers, and Python backend packages for turning linear video into **cue-driven, adaptive, and branching interactive experiences**.
+
+Instead of treating video purely as passive playback, Interactive Video Labs supports cue-based interactions, learner state tracking, and adaptive flows across web frontends and backend services.
+
+:::tip Scope of This Docs Site
+This documentation site focuses on **cross-package architecture, concepts, end-to-end guides, and ecosystem navigation**. Package-specific implementation details, developer setup, and contributing policies live in each repository's own README and docs.
+:::
+
+## Ecosystem Layers
+
+<EcosystemCard
+  title="Core Engine"
+  pkg="@interactive-video-labs/core"
+  description="Zero-dependency TypeScript engine (ESM + CJS) built with tsup and tested with Vitest for cue-based interactive video."
+  href="/docs/core"
+/>
+
+<EcosystemCard
+  title="Frontend Framework Wrappers"
+  pkg="@interactive-video-labs/react · @interactive-video-labs/vue · @interactive-video-labs/angular · @interactive-video-labs/svelte"
+  description="Declarative, type-safe UI components for React, Vue 3, Angular (15+), and Svelte."
+  href="/docs/wrappers"
+/>
+
+<EcosystemCard
+  title="Python Backend & Storage"
+  pkg="interactive-video-labs-core · interactive-video-labs-fastapi"
+  description="Python, SQLAlchemy, and FastAPI packages for cue persistence, lesson metadata, and playback APIs."
+  href="/docs/backend"
+/>
+
+## Key Capabilities
+
+- **Cue & Subtitle Triggers:** Coordinate time-based and speech/subtitle cue triggers for interactive video moments.
+- **Multi-Framework Support:** Use the framework-agnostic core directly or integrate via React, Vue 3, Angular (15+), or Svelte wrappers.
+- **Playback, Decisions & Session Controls:** Work with core playback and state methods (such as `play`, `pause`, `getState`, `loadCues`, `getDecisionHistory`, `clearDecisionHistory`, `syncToLive`, `sendLiveSyncMessage`, `setLocale`, and `loadTranslations`).
+- **Backend Persistence & APIs:** Store cues and lesson metadata with SQLAlchemy and expose backend endpoints via FastAPI.
+- **Sample Clips & Demos:** Explore sample lesson and interaction clips hosted through the organization site.
+
+## Where to Go Next
+
+- **Architecture:** Read [Architecture](/docs/overview/architecture) to see how the TypeScript core, wrappers, and Python backend fit together.
+- **Tech Stack:** Check [Tech Stack](/docs/overview/tech-stack) for build tools, test runners, package managers, and CI workflows.
+- **Quickstart:** Jump to [Quickstart](/docs/getting-started/quickstart) to install packages and run your first integration.
+- **Demos & Hub:** Visit [interactive-video-labs.github.io](https://interactive-video-labs.github.io/) for the organization hub and sample assets.

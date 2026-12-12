@@ -1,0 +1,25 @@
+---
+title: Python Backend
+sidebar_label: Python Backend
+description: Backend services and Python integrations for Interactive Video Labs.
+---
+
+# Python Backend
+
+Use the Python backend packages to serve interactive video data, manage decisions and session state, validate node transitions, and integrate with web services.
+
+## Backend Packages & Resources
+
+* **Backend Core / Storage:** [interactive-video-backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core) — Framework-agnostic Python backend core and storage adapters for syncing interactive video state, decision ledgers, and analytics with `@interactive-video-labs/core`
+* **FastAPI Adapter:** [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) — FastAPI HTTP endpoints for decisions, session state, and node-transition validation backed by SQLAlchemy 2.x
+* **Flask Adapter:** [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) — Flask HTTP endpoints for decisions, session state, and node-transition validation
+* **Quickstart:** See [Quickstart](/docs/getting-started/quickstart) for setup steps
+
+## Choosing a Python Framework
+
+* **FastAPI (`interactive-video-labs-fastapi`):** Best when you want async/ASGI workflows, Pydantic 2.x validation, and SQLAlchemy 2.x request-scoped async database sessions.
+* **Flask (`interactive-video-labs-flask`):** Best when integrating with a WSGI or Flask-based Python service that needs decision, session state, and node-transition validation endpoints.
+
+## Where to Find Endpoint & Schema Details
+
+Check each repository's README (`interactive-video-labs-fastapi` and `interactive-video-labs-flask`) for exact installation commands, configuration options, and endpoint schemas.

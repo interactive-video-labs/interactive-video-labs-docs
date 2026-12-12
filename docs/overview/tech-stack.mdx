@@ -1,0 +1,42 @@
+---
+id: tech-stack
+title: Tech Stack
+sidebar_label: Tech Stack
+description: Languages, frameworks, testing tools, and release infrastructure used across Interactive Video Labs.
+---
+
+# Tech Stack
+
+**Interactive Video Labs** spans TypeScript frontend SDKs, Python backend packages, and static documentation sites so teams can integrate interactive video into modern web and service stacks.
+
+## Frontend & SDK Stack
+
+- **Core Engine (`@interactive-video-labs/core`):**
+  - **Language & Formats:** Framework-agnostic TypeScript compiled to ESM and CommonJS (CJS) with centralized type definitions
+  - **Runtime & APIs:** HTML5 `<video>`, browser storage (`LocalStorageDecisionAdapter`), fetch/JSON sync (`RemoteApiDecisionAdapter`), and WebSocket live sync (`WebSocketSyncTransport`)
+  - **Testing:** Unit tested with **Vitest** alongside a standalone HTML demo (`examples/index.html`)
+- **Framework Wrappers:**
+  - **React (`@interactive-video-labs/react`):** Declarative React component with typed props and analytics callbacks
+  - **Vue 3 (`@interactive-video-labs/vue`):** Vue 3 Composition API component wrapper with props and events
+  - **Angular 15+ (`@interactive-video-labs/angular`):** Angular component wrapper using `@Input()` bindings and `@Output()` emitters
+  - **Svelte (`@interactive-video-labs/svelte`):** Reactive wrapper for Svelte and SvelteKit
+
+## Python Backend Stack
+
+- **Storage & Models (`interactive-video-labs-core`):** Python and **SQLAlchemy** relational persistence layer for interactive video cues and lesson definitions
+- **FastAPI Adapter (`interactive-video-labs-fastapi`):** **FastAPI** routes and backend service integration for serving cues, metadata, decisions, session state, and node-transition validation
+- **Flask Adapter (`interactive-video-labs-flask`):** **Flask** HTTP endpoints for decisions, session state, and node-transition validation
+
+## Documentation & Demo Sites
+
+- **Organization Hub & Sample Clips (`interactive-video-labs.github.io`):** Static HTML and CSS hosted on GitHub Pages with browser-playable sample video assets
+- **Documentation Site (`interactive-video-labs-docs`):** Built with **Docusaurus** (TypeScript + MDX) and deployed to GitHub Pages via GitHub Actions
+
+## Workspace, CI & Release Engineering
+
+- **Package Management:** `pnpm` workspaces for JavaScript/TypeScript packages and `pip` / PyPI packaging for Python libraries
+- **Quality & Automation:** **Commitlint** for commit message conventions, **Renovate** for automated dependency updates, and automated **npm** (with provenance) and **PyPI** release pipelines
+
+:::tip Where to Check Package Versions & Scripts
+For exact supported Node.js/Python versions, build scripts, and local test commands, check the `package.json`, `pyproject.toml`, and README in each individual repository.
+:::

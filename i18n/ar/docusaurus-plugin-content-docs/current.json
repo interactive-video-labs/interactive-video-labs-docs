@@ -1,0 +1,10 @@
+{
+  "version.label": {
+    "message": "التالي",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Overview": {
+    "message": "نظرة عامة",
+    "description": "The label for category 'Overview' in sidebar 'docsSidebar'"
+  }
+}

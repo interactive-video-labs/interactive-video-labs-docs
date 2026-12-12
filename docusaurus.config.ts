@@ -23,7 +23,7 @@ const config: Config = {
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'es', 'fr'],
+    locales: ['en', 'es', 'fr', 'ar'],
     localeConfigs: {
       en: {
         label: 'English',
@@ -33,6 +33,10 @@ const config: Config = {
       },
       fr: {
         label: 'Français',
+      },
+      ar: {
+        label: 'العربية',
+        direction: 'rtl',
       },
     },
   },

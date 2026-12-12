@@ -1,0 +1,42 @@
+---
+id: tech-stack
+title: المكدس التقني
+sidebar_label: المكدس التقني
+description: اللغات وأطر العمل وأدوات الاختبار والبنية التحتية للإصدارات المستخدمة في Interactive Video Labs.
+---
+
+# المكدس التقني
+
+يغطي **Interactive Video Labs** حزم SDK للواجهة الأمامية TypeScript وحزم الواجهة الخلفية Python ومواقع التوثيق الثابتة، حتى تتمكن الفرق من دمج الفيديو التفاعلي في مكدسات ويب وخدمات حديثة.
+
+## مكدس الواجهة الأمامية وحزم SDK
+
+- **المحرك الأساسي (`@interactive-video-labs/core`)**
+  - **اللغة والتنسيقات:** TypeScript مستقل عن أطر العمل، يُترجم إلى ESM وCommonJS (CJS) مع تعريفات أنواع مركزية
+  - **بيئة التشغيل وواجهات API:** HTML5 `<video>` وتخزين المتصفح (`LocalStorageDecisionAdapter`) ومزامنة fetch/JSON (`RemoteApiDecisionAdapter`) ومزامنة مباشرة عبر WebSocket (`WebSocketSyncTransport`)
+  - **الاختبار:** اختبارات وحدة باستخدام **Vitest** مع عرض HTML مستقل (`examples/index.html`)
+- **واجهات أطر العمل**
+  - **React (`@interactive-video-labs/react`)**: مكون React تعريفي بخصائص مكتوبة ودوال تحليل
+  - **Vue 3 (`@interactive-video-labs/vue`)**: مكون واجهة Vue 3 باستخدام Composition API وخصائص وأحداث
+  - **Angular 15+ (`@interactive-video-labs/angular`)**: مكون واجهة Angular يستخدم روابط `@Input()` ومُرسِلَات `@Output()`
+  - **Svelte (`@interactive-video-labs/svelte`)**: واجهة تفاعلية لـ Svelte وSvelteKit
+
+## مكدس الواجهة الخلفية Python
+
+- **التخزين والنماذج (`interactive-video-labs-core`)**: طبقة استمرار علائقية في Python و**SQLAlchemy** لإشارات الفيديو التفاعلي وتعريفات الدروس
+- **محول FastAPI (`interactive-video-labs-fastapi`)**: مسارات **FastAPI** وتكامل خدمات الواجهة الخلفية لتقديم الإشارات والبيانات الوصفية والقرارات وحالة الجلسة والتحقق من انتقال العقد
+- **محول Flask (`interactive-video-labs-flask`)**: نقاط نهاية HTTP لـ **Flask** للقرارات وحالة الجلسة والتحقق من انتقال العقد
+
+## مواقع التوثيق والعروض
+
+- **مركز المنظمة والمقاطع النموذجية (`interactive-video-labs.github.io`)**: HTML وCSS ثابتان مستضافان على GitHub Pages مع موارد فيديو قابلة للتشغيل في المتصفح
+- **موقع التوثيق (`interactive-video-labs-docs`)**: مبني باستخدام **Docusaurus** (TypeScript + MDX) ومنشور إلى GitHub Pages عبر GitHub Actions
+
+## هندسة مساحة العمل وCI والإصدارات
+
+- **إدارة الحزم:** مساحات عمل `pnpm` لحزم JavaScript/TypeScript وحزم `pip` / PyPI للمكتبات Python
+- **الجودة والأتمتة:** **Commitlint** لاتفاقيات رسائل commit و**Renovate** لتحديثات التبعيات الآلية ومسارات نشر آلية لـ **npm** (مع إثبات المصدر) و**PyPI**
+
+:::tip أين تجد إصدارات الحزم وواجهات البرامج النصية
+للحصول على إصدارات Node.js/Python المدعومة بدقة، وبرامج البناء، وأوامر الاختبار المحلية، راجع `package.json` و`pyproject.toml` وREADME في كل مستودع على حدة.
+:::

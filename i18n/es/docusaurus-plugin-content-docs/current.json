@@ -1,0 +1,10 @@
+{
+  "version.label": {
+    "message": "Siguiente",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Overview": {
+    "message": "Descripción general",
+    "description": "The label for category 'Overview' in sidebar 'docsSidebar'"
+  }
+}

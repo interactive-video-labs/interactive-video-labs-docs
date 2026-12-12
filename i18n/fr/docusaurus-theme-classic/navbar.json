@@ -4,15 +4,15 @@
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "Interactive Video Labs Logo",
+    "message": "Logo d'Interactive Video Labs",
     "description": "The alt text of navbar logo"
   },
   "item.label.Docs": {
-    "message": "Docs",
+    "message": "Documentation",
     "description": "Navbar item with label Docs"
   },
   "item.label.Demos & Site": {
-    "message": "Demos & Site",
+    "message": "Démos et site",
     "description": "Navbar item with label Demos & Site"
   },
   "item.label.GitHub": {

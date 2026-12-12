@@ -1,0 +1,22 @@
+---
+title: Adaptateurs pour frameworks frontend
+sidebar_label: Adaptateurs frontend
+description: Adaptateurs pour frameworks d'interface utilisateur React, Vue 3, Angular et Svelte dans Interactive Video Labs.
+---
+
+# Adaptateurs pour frameworks frontend
+
+**Interactive Video Labs** fournit des adaptateurs légers et fortement typés pour frameworks, créés sur `@interactive-video-labs/core`, afin que tu puisses intégrer des lecteurs vidéo interactifs basés sur des repères et ramifiés dans des applications web modernes sans reconstruire l'orchestration de lecture depuis zéro.
+
+## Adaptateurs disponibles
+
+- **Adaptateur React (`@interactive-video-labs/react`) :** [interactive-video-react-wrapper](https://github.com/interactive-video-labs/interactive-video-react-wrapper) — Composant React déclaratif avec des propriétés typées (`videoUrl`, `cues`, `translations`, `protection` et options supplémentaires de `PlayerConfig`), des callbacks d'analyse (`onAnalyticsEvent`) et des hooks de synchronisation en direct (`onLiveSyncEvent`, `onLiveSyncStatus`)
+- **Adaptateur Vue (`@interactive-video-labs/vue`) :** [interactive-video-vue-wrapper](https://github.com/interactive-video-labs/interactive-video-vue-wrapper) — Composant Vue 3 avec Composition API prenant en charge les propriétés réactives, les événements typés, les repères/traductions dynamiques, les adaptateurs de décisions, la synchronisation de sessions en direct, les options de protection et l'accès direct au lecteur/référence (`syncToLive()`)
+- **Adaptateur Angular (`@interactive-video-labs/angular`) :** [interactive-video-angular-wrapper](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) — Composant autonome pour Angular (15+) utilisant les liaisons `@Input()`, les émetteurs d'événements `@Output()`, la prise en charge de la synchronisation en direct et les adaptateurs de décisions
+- **Adaptateur Svelte (`@interactive-video-labs/svelte`) :** [interactive-video-svelte-wrapper](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper) — Adaptateur réactif pour Svelte / SvelteKit (action et propriétés/événements) avec repères/traductions dynamiques, synchronisation de sessions en direct, persistance des décisions et accès au lecteur/aux contrôles via `onPlayerReady`
+
+## Comment choisir un adaptateur
+
+- Choisis l'adaptateur correspondant au framework d'interface utilisateur et aux exigences de version de ton application, puis associe-le à `@interactive-video-labs/core`.
+- Consulte le `README.md`, `DEVELOPER.md` et le répertoire `examples/` de chaque dépôt d'adaptateur pour obtenir les tableaux complets des propriétés/événements, les guides de configuration et les exemples exécutables.
+- Consulte [Démarrage rapide](/docs/getting-started/quickstart) pour l'installation des packages et les premières étapes de configuration.

@@ -1,0 +1,42 @@
+---
+id: tech-stack
+title: Stack technique
+sidebar_label: Stack technique
+description: Langages, frameworks, outils de test et infrastructure de publication utilisés dans Interactive Video Labs.
+---
+
+# Stack technique
+
+**Interactive Video Labs** couvre des SDKs frontend TypeScript, des packages backend Python et des sites de documentation statiques afin que les équipes puissent intégrer la vidéo interactive dans des stacks web et de services modernes.
+
+## Stack frontend et SDK
+
+- **Moteur principal (`@interactive-video-labs/core`) :**
+  - **Langage et formats :** TypeScript indépendant du framework, compilé en ESM et CommonJS (CJS) avec des définitions de types centralisées
+  - **Environnement d'exécution et API :** HTML5 `<video>`, stockage du navigateur (`LocalStorageDecisionAdapter`), synchronisation fetch/JSON (`RemoteApiDecisionAdapter`) et synchronisation en direct via WebSocket (`WebSocketSyncTransport`)
+  - **Tests :** Tests unitaires avec **Vitest** et une démo HTML autonome (`examples/index.html`)
+- **Adaptateurs pour frameworks :**
+  - **React (`@interactive-video-labs/react`) :** Composant React déclaratif avec des propriétés typées et des callbacks d'analyse
+  - **Vue 3 (`@interactive-video-labs/vue`) :** Composant adaptateur Vue 3 avec Composition API, propriétés et événements
+  - **Angular 15+ (`@interactive-video-labs/angular`) :** Composant adaptateur Angular utilisant des liaisons `@Input()` et des émetteurs `@Output()`
+  - **Svelte (`@interactive-video-labs/svelte`) :** Adaptateur réactif pour Svelte et SvelteKit
+
+## Stack backend Python
+
+- **Stockage et modèles (`interactive-video-labs-core`) :** Couche de persistance relationnelle en Python et **SQLAlchemy** pour les repères vidéo interactifs et les définitions de leçons
+- **Adaptateur FastAPI (`interactive-video-labs-fastapi`) :** Routes **FastAPI** et intégration avec les services backend pour servir les repères, métadonnées, décisions, états de session et validations de transitions de nœuds
+- **Adaptateur Flask (`interactive-video-labs-flask`) :** Endpoints HTTP **Flask** pour les décisions, l'état de session et la validation des transitions de nœuds
+
+## Sites de documentation et de démos
+
+- **Hub de l'organisation et extraits d'exemple (`interactive-video-labs.github.io`) :** HTML et CSS statiques hébergés sur GitHub Pages avec des ressources vidéo lisibles dans le navigateur
+- **Site de documentation (`interactive-video-labs-docs`) :** Créé avec **Docusaurus** (TypeScript + MDX) et déployé sur GitHub Pages via GitHub Actions
+
+## Ingénierie du workspace, CI et publications
+
+- **Gestion des packages :** Workspaces `pnpm` pour les packages JavaScript/TypeScript et empaquetage `pip` / PyPI pour les bibliothèques Python
+- **Qualité et automatisation :** **Commitlint** pour les conventions de messages de commit, **Renovate** pour les mises à jour automatisées des dépendances et des flux automatisés de publication sur **npm** (avec provenance) et **PyPI**
+
+:::tip Où consulter les versions et scripts des packages
+Pour connaître les versions exactes prises en charge de Node.js/Python, les scripts de compilation et les commandes de test locales, consulte `package.json`, `pyproject.toml` et le README de chaque dépôt.
+:::

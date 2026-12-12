@@ -1,0 +1,25 @@
+---
+title: Moteur principal
+sidebar_label: Moteur principal
+description: Présentation du moteur TypeScript indépendant du framework @interactive-video-labs/core, de sa machine à états, de ses repères, de sa ramification de segments, de ses adaptateurs de décisions et de ses événements.
+---
+
+# Moteur principal
+
+Le moteur principal (`@interactive-video-labs/core`) est un SDK TypeScript sans dépendances qui coordonne la lecture vidéo interactive, les repères, les interactions de l'apprenant, les segments vidéo ramifiés, la persistance des décisions, la synchronisation des sessions en direct, la localisation et la télémétrie dans tout l'écosystème **Interactive Video Labs**.
+
+## Sous-systèmes principaux
+
+- **Contrôleur du lecteur (`IVLabsPlayer`) :** Orchestre l'initialisation, la lecture vidéo, l'évaluation des repères, la gestion des interactions et les hooks d'analyse dans les adaptateurs de frameworks ou les configurations HTML/JS simples.
+- **Machine à états du lecteur :** Suit des états explicites du lecteur (comme `idle`, `playing` et `waitingForInteraction`) afin que les couches d'interface utilisateur et les listeners d'événements répondent de manière prévisible lorsque la lecture s'interrompt pour recevoir une saisie du spectateur.
+- **Gestionnaire de repères et génération de repères de sous-titres :** Évalue les repères temporels pendant la lecture et compare les repères au texte des sous-titres, tout en conservant les horodatages configurés pour les repères non liés aux sous-titres.
+- **Gestionnaire d'interactions :** Présente et traite les interactions du spectateur, notamment les invites de choix, les saisies texte et les changements de segment vidéo ramifié (`choice-video-segment-change`).
+- **Gestionnaire de segments :** Passe sans difficulté entre les segments vidéo ou les parcours (comme les extraits débutant, intermédiaire ou avancé) et reprend la chronologie de la leçon sans quitter le lecteur.
+- **Adaptateurs de décisions et de synchronisation :** Découple le stockage des décisions et la lecture entre plusieurs participants via `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter` (ou des adaptateurs personnalisés), ainsi que la synchronisation en direct via un adaptateur enfichable ou `WebSocketSyncTransport`.
+- **Analyse, localisation et débogueur de chronologie :** Émet des événements structurés de cycle de vie et d'interaction (`PLAYER_LOADED`, `VIDEO_STARTED`, `VIDEO_PAUSED`, `VIDEO_ENDED`, `CUE_TRIGGERED`, `INTERACTION_COMPLETED`, `ERROR`), prend en charge les dictionnaires de traduction et les locales, et fournit un débogueur facultatif de chronologie avec des vues d'état et de transition de segments ainsi qu'une exportation des journaux JSON.
+
+## Dépôt et références
+
+- **Dépôt du moteur principal :** [interactive-video-core](https://github.com/interactive-video-labs/interactive-video-core)
+- **README du SDK principal :** [README du SDK principal](https://github.com/interactive-video-labs/interactive-video-core#readme)
+- **Démarrage rapide :** Consulte [Démarrage rapide](/docs/getting-started/quickstart) pour installer et initialiser les packages.

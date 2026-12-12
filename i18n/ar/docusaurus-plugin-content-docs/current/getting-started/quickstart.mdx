@@ -1,0 +1,210 @@
+---
+id: quickstart
+title: البدء السريع
+sidebar_label: البدء السريع
+description: ثبّت حزم Interactive Video Labs، وتهيئ IVLabsPlayer، وادمجه مع واجهة أمامية أو واجهة خلفية Python.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# البدء السريع
+
+ابدأ العمل مع **Interactive Video Labs** بتثبيت `@interactive-video-labs/core`، وضبط الإشارات ومحول القرارات، وإضافة واجهة لأطر العمل الأمامية أو واجهة خلفية Python اختياريًا.
+
+## 1. ثبّت الحزم
+
+اختر تبويب حزمة أدناه، ثم اختر مدير الحزم (`pnpm` أو `npm` أو `yarn` لحزم الواجهة الأمامية؛ و`pip` أو `poetry` لحزم Python).
+
+### حزم الواجهة الأمامية
+
+#### المحرك الأساسي (`@interactive-video-labs/core`)
+
+<Tabs groupId="core-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### واجهة React (`@interactive-video-labs/react`)
+
+<Tabs groupId="react-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/react @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/react @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/react @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### واجهة Vue 3 (`@interactive-video-labs/vue`)
+
+<Tabs groupId="vue-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/vue @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/vue @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/vue @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### واجهة Angular 15+ (`@interactive-video-labs/angular`)
+
+<Tabs groupId="angular-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### واجهة Svelte (`@interactive-video-labs/svelte`)
+
+<Tabs groupId="svelte-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/svelte @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/svelte @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/svelte @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+### حزم الواجهة الخلفية (Python)
+
+#### نواة Python وتخزين SQLAlchemy (`interactive-video-labs-core`)
+
+<Tabs groupId="py-core-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    pip install interactive-video-labs-core
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    poetry add interactive-video-labs-core
+    ```
+  </TabItem>
+</Tabs>
+
+#### محول FastAPI (`interactive-video-labs-fastapi`)
+
+<Tabs groupId="py-fastapi-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    pip install interactive-video-labs-fastapi
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    poetry add interactive-video-labs-fastapi
+    ```
+  </TabItem>
+</Tabs>
+
+#### محول Flask (`interactive-video-labs-flask`)
+
+<Tabs groupId="py-flask-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    # تحقق من اسم الحزمة الدقيق في README الخاص بـ interactive-video-labs-flask
+    pip install interactive-video-labs-flask
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    # تحقق من اسم الحزمة الدقيق في README الخاص بـ interactive-video-labs-flask
+    poetry add interactive-video-labs-flask
+    ```
+  </TabItem>
+</Tabs>
+
+## 2. هيئ `IVLabsPlayer` (محرك TypeScript)
+
+أنشئ نسخة من `IVLabsPlayer` مع حاوية مستهدفة وعنوان URL للفيديو ومحول قرارات وتعريفات إشارات، ثم اشترك في الأحداث واستدعِ `init()`.
+
+```ts
+import { IVLabsPlayer, LocalStorageDecisionAdapter } from '@interactive-video-labs/core';
+
+const player = new IVLabsPlayer({
+  container: '#player',
+  videoUrl: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+  decisionAdapter: new LocalStorageDecisionAdapter(),
+  cues: [
+    {
+      id: 'path-select',
+      time: 15,
+      type: 'choice-video-segment-change',
+      question: 'أي شرح تود أن تشاهد؟',
+      options: [
+        {
+          level: 'مبتدئ',
+          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+        },
+        {
+          level: 'متقدم',
+          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4)',
+        },
+      ],
+    },
+  ],
+});
+
+player.on('CUE_TRIGGERED', (payload) => {
+  console.log('تم تشغيل الإشارة:', payload);
+});
+
+player.on('INTERACTION_COMPLETED', (payload) => {
+  console.log('اكتمل التفاعل:', payload);
+});
+
+await player.init();
+```

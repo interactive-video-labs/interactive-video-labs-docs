@@ -23,7 +23,7 @@ const config: Config = {
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'es', 'fr'],
+    locales: ['en', 'es', 'fr', 'ar', 'ta'],
     localeConfigs: {
       en: {
         label: 'English',
@@ -33,6 +33,13 @@ const config: Config = {
       },
       fr: {
         label: 'Français',
+      },
+      ar: {
+        label: 'العربية',
+        direction: 'rtl',
+      },
+      ta: {
+        label: 'தமிழ்',
       },
     },
   },
@@ -44,8 +51,14 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: 'docs',
-          editUrl:
-            'https://github.com/interactive-video-labs/interactive-video-labs-docs/tree/main/',
+          editUrl: ({locale, docPath}) => {
+            const sourcePath =
+              locale === 'en'
+                ? `docs/${docPath}`
+                : `i18n/${locale}/docusaurus-plugin-content-docs/current/${docPath}`;
+
+            return `https://github.com/interactive-video-labs/interactive-video-labs-docs/tree/main/${sourcePath}`;
+          },
         },
         blog: false,
         theme: {

@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
@@ -16,17 +17,32 @@ function HomepageHeader() {
         <Heading as="h1" className="hero__title">
           {siteConfig.title}
         </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
+        <p className="hero__subtitle">
+          <Translate
+            id="homepage.tagline"
+            description="The homepage hero tagline">
+            Cue-driven, adaptive, and branching interactive video SDKs and backend
+            packages
+          </Translate>
+        </p>
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"
             to="/docs/getting-started/quickstart">
-            Get Started with Quickstart
+            <Translate
+              id="homepage.quickstartButton"
+              description="The homepage quickstart button label">
+              Get Started with Quickstart
+            </Translate>
           </Link>
           <Link
             className="button button--outline button--secondary button--lg"
             to="/docs/overview/architecture">
-            Explore Architecture
+            <Translate
+              id="homepage.architectureButton"
+              description="The homepage architecture button label">
+              Explore Architecture
+            </Translate>
           </Link>
         </div>
       </div>
@@ -39,7 +55,12 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Modular TypeScript SDKs, UI framework wrappers, and Python backend packages for cue-driven, adaptive, and branching interactive video.">
+      description={translate({
+        id: 'homepage.description',
+        message:
+          'Modular TypeScript SDKs, UI framework wrappers, and Python backend packages for cue-driven, adaptive, and branching interactive video.',
+        description: 'The homepage meta description',
+      })}>
       <HomepageHeader />
       <main>
         <HomepageFeatures />

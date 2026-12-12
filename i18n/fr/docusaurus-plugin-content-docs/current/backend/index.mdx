@@ -1,0 +1,25 @@
+---
+title: Backend Python
+sidebar_label: Backend Python
+description: Services backend et intégrations Python pour Interactive Video Labs.
+---
+
+# Backend Python
+
+Utilise les packages backend Python pour servir les données vidéo interactives, gérer les décisions et l'état de session, valider les transitions de nœuds et t'intégrer à des services web.
+
+## Packages et ressources backend
+
+* **Noyau backend / stockage :** [interactive-video-backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core) — Noyau backend Python indépendant du framework et adaptateurs de stockage pour synchroniser l'état vidéo interactif, les journaux de décisions et l'analyse avec `@interactive-video-labs/core`
+* **Adaptateur FastAPI :** [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) — Endpoints HTTP FastAPI pour les décisions, l'état de session et la validation des transitions de nœuds, s'appuyant sur SQLAlchemy 2.x
+* **Adaptateur Flask :** [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) — Endpoints HTTP Flask pour les décisions, l'état de session et la validation des transitions de nœuds
+* **Démarrage rapide :** Consulte [Démarrage rapide](/docs/getting-started/quickstart) pour connaître les étapes de configuration
+
+## Comment choisir un framework Python
+
+* **FastAPI (`interactive-video-labs-fastapi`) :** Idéal lorsque tu souhaites des flux async/ASGI, une validation avec Pydantic 2.x et des sessions de base de données async à portée de requête avec SQLAlchemy 2.x.
+* **Flask (`interactive-video-labs-flask`) :** Idéal lorsque tu intègres un service Python basé sur WSGI ou Flask qui nécessite des endpoints de décisions, d'état de session et de validation des transitions de nœuds.
+
+## Où consulter les détails des endpoints et des schémas
+
+Consulte le README de chaque dépôt (`interactive-video-labs-fastapi` et `interactive-video-labs-flask`) pour connaître les commandes exactes d'installation, les options de configuration et les schémas des endpoints.

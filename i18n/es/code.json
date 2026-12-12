@@ -325,5 +325,45 @@
   "theme.tags.tagsPageTitle": {
     "message": "Etiquetas",
     "description": "The title of the tag list page"
+  },
+  "homepage.tagline": {
+    "message": "SDKs y paquetes backend de vídeo interactivo basados en señales, adaptativos y ramificados",
+    "description": "The homepage hero tagline"
+  },
+  "homepage.quickstartButton": {
+    "message": "Comenzar con Inicio rápido",
+    "description": "The homepage quickstart button label"
+  },
+  "homepage.architectureButton": {
+    "message": "Explorar arquitectura",
+    "description": "The homepage architecture button label"
+  },
+  "homepage.description": {
+    "message": "SDKs TypeScript modulares, adaptadores para frameworks de interfaz de usuario y paquetes backend de Python para vídeo interactivo basado en señales, adaptativo y ramificado.",
+    "description": "The homepage meta description"
+  },
+  "homepage.feature.core.title": {
+    "message": "Motor independiente de frameworks",
+    "description": "The title of the framework-agnostic core feature"
+  },
+  "homepage.feature.core.description": {
+    "message": "Creado con TypeScript sin dependencias ({core}) y con {player}, una máquina de estados, ramificación de segmentos y adaptadores de decisiones conectables.",
+    "description": "The description of the framework-agnostic core feature"
+  },
+  "homepage.feature.wrappers.title": {
+    "message": "Adaptadores para varios frameworks",
+    "description": "The title of the multi-framework wrappers feature"
+  },
+  "homepage.feature.wrappers.description": {
+    "message": "Incorpora vídeo interactivo con propiedades, eventos y callbacks tipados en {react}, {vue}, {angular} y {svelte}.",
+    "description": "The description of the multi-framework wrappers feature"
+  },
+  "homepage.feature.backend.title": {
+    "message": "Persistencia de señales y APIs backend",
+    "description": "The title of the cue persistence and backend APIs feature"
+  },
+  "homepage.feature.backend.description": {
+    "message": "Combina la reproducción frontend con paquetes de Python, {sqlalchemy} y {fastapi} para almacenar señales, gestionar el estado de sesión y validar transiciones de nodos.",
+    "description": "The description of the cue persistence and backend APIs feature"
   }
 }

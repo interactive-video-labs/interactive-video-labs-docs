@@ -1,0 +1,210 @@
+---
+id: quickstart
+title: விரைவு தொடக்கம்
+sidebar_label: விரைவு தொடக்கம்
+description: Interactive Video Labs தொகுப்புகளை நிறுவி, IVLabsPlayer-ஐ துவக்கி, முன்பகுதி மேலுறை அல்லது Python பின்புலத்துடன் ஒருங்கிணைக்கவும்.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# விரைவு தொடக்கம்
+
+`@interactive-video-labs/core`-ஐ நிறுவி, குறிப்புகள் மற்றும் முடிவு மாற்றியை அமைத்து, விருப்பமாக முன்பகுதி கட்டமைப்பு மேலுறை அல்லது Python பின்புலத்தை சேர்த்து **Interactive Video Labs** உடன் தொடங்குங்கள்.
+
+## 1. தொகுப்புகளை நிறுவவும்
+
+கீழே ஒரு தொகுப்பு tab தேர்ந்தெடுத்து, பிறகு தொகுப்பு நிர்வாகியைத் தேர்வு செய்யவும் (`pnpm`, `npm` அல்லது `yarn` முன்பகுதி தொகுப்புகளுக்கு; `pip` அல்லது `poetry` Python தொகுப்புகளுக்கு).
+
+### முன்பகுதி தொகுப்புகள்
+
+#### மைய இயந்திரம் (`@interactive-video-labs/core`)
+
+<Tabs groupId="core-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### React மேலுறை (`@interactive-video-labs/react`)
+
+<Tabs groupId="react-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/react @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/react @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/react @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### Vue 3 மேலுறை (`@interactive-video-labs/vue`)
+
+<Tabs groupId="vue-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/vue @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/vue @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/vue @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### Angular 15+ மேலுறை (`@interactive-video-labs/angular`)
+
+<Tabs groupId="angular-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### Svelte மேலுறை (`@interactive-video-labs/svelte`)
+
+<Tabs groupId="svelte-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/svelte @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/svelte @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/svelte @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+### பின்புல தொகுப்புகள் (Python)
+
+#### Python மையம் மற்றும் SQLAlchemy சேமிப்பு (`interactive-video-labs-core`)
+
+<Tabs groupId="py-core-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    pip install interactive-video-labs-core
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    poetry add interactive-video-labs-core
+    ```
+  </TabItem>
+</Tabs>
+
+#### FastAPI மாற்றி (`interactive-video-labs-fastapi`)
+
+<Tabs groupId="py-fastapi-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    pip install interactive-video-labs-fastapi
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    poetry add interactive-video-labs-fastapi
+    ```
+  </TabItem>
+</Tabs>
+
+#### Flask மாற்றி (`interactive-video-labs-flask`)
+
+<Tabs groupId="py-flask-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    # interactive-video-labs-flask README-இல் துல்லியமான தொகுப்பு பெயரைச் சரிபார்க்கவும்
+    pip install interactive-video-labs-flask
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    # interactive-video-labs-flask README-இல் துல்லியமான தொகுப்பு பெயரைச் சரிபார்க்கவும்
+    poetry add interactive-video-labs-flask
+    ```
+  </TabItem>
+</Tabs>
+
+## 2. `IVLabsPlayer`-ஐ துவக்கவும் (TypeScript மையம்)
+
+இலக்கு container, வீடியோ URL, முடிவு மாற்றி மற்றும் குறிப்பு வரையறைகளுடன் `IVLabsPlayer` instance உருவாக்கி, நிகழ்வுகளுக்கு subscribe செய்து `init()` அழைக்கவும்.
+
+```ts
+import { IVLabsPlayer, LocalStorageDecisionAdapter } from '@interactive-video-labs/core';
+
+const player = new IVLabsPlayer({
+  container: '#player',
+  videoUrl: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+  decisionAdapter: new LocalStorageDecisionAdapter(),
+  cues: [
+    {
+      id: 'path-select',
+      time: 15,
+      type: 'choice-video-segment-change',
+      question: 'எந்த விளக்கத்தை பார்க்க விரும்புகிறீர்கள்?',
+      options: [
+        {
+          level: 'தொடக்கநிலை',
+          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+        },
+        {
+          level: 'மேம்பட்ட நிலை',
+          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4)',
+        },
+      ],
+    },
+  ],
+});
+
+player.on('CUE_TRIGGERED', (payload) => {
+  console.log('குறிப்பு செயல்படுத்தப்பட்டது:', payload);
+});
+
+player.on('INTERACTION_COMPLETED', (payload) => {
+  console.log('ஊடாடல் முடிந்தது:', payload);
+});
+
+await player.init();
+```

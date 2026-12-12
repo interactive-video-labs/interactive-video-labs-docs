@@ -1,0 +1,76 @@
+---
+id: overview
+title: Descripción general
+sidebar_label: Descripción general
+description: SDKs y paquetes backend modulares para crear experiencias de vídeo interactivo basadas en señales, adaptativas y ramificadas.
+---
+
+import Link from '@docusaurus/Link';
+
+export const EcosystemCard = ({ title, pkg, description, href }) => (
+  <div
+    style={{
+      border: '1px solid var(--ifm-color-emphasis-300)',
+      borderRadius: '8px',
+      padding: '1rem',
+      marginBottom: '0.75rem',
+    }}
+  >
+    <strong>{title}</strong>
+    {pkg && (
+      <div style={{ fontSize: '0.875rem', opacity: 0.85, marginTop: '0.15rem' }}>
+        <code>{pkg}</code>
+      </div>
+    )}
+    <p style={{ margin: '0.5rem 0 0.5rem' }}>{description}</p>
+    <Link to={href}>Más información →</Link>
+  </div>
+);
+
+# Interactive Video Labs
+
+**Interactive Video Labs** es un ecosistema de código abierto compuesto por SDKs TypeScript modulares, adaptadores para frameworks de interfaz de usuario y paquetes backend de Python para convertir vídeos lineales en **experiencias interactivas basadas en señales, adaptativas y ramificadas**.
+
+En lugar de tratar el vídeo únicamente como reproducción pasiva, Interactive Video Labs admite interacciones basadas en señales, seguimiento del estado del estudiante y flujos adaptativos en frontends web y servicios backend.
+
+:::tip Alcance de este sitio de documentación
+Este sitio de documentación se centra en la **arquitectura entre paquetes, conceptos, guías de extremo a extremo y navegación del ecosistema**. Los detalles de implementación específicos de cada paquete, la configuración de desarrollo y las políticas de contribución se encuentran en el README y la documentación de cada repositorio.
+:::
+
+## Capas del ecosistema
+
+<EcosystemCard
+  title="Motor principal"
+  pkg="@interactive-video-labs/core"
+  description="Motor TypeScript sin dependencias (ESM + CJS), creado con tsup y probado con Vitest, para vídeo interactivo basado en señales."
+  href="/docs/core"
+/>
+
+<EcosystemCard
+  title="Adaptadores para frameworks frontend"
+  pkg="@interactive-video-labs/react · @interactive-video-labs/vue · @interactive-video-labs/angular · @interactive-video-labs/svelte"
+  description="Componentes declarativos y con tipos seguros para React, Vue 3, Angular (15+) y Svelte."
+  href="/docs/wrappers"
+/>
+
+<EcosystemCard
+  title="Backend y almacenamiento en Python"
+  pkg="interactive-video-labs-core · interactive-video-labs-fastapi"
+  description="Paquetes Python, SQLAlchemy y FastAPI para persistencia de señales, metadatos de lecciones y APIs de reproducción."
+  href="/docs/backend"
+/>
+
+## Capacidades principales
+
+- **Activadores de señales y subtítulos:** Coordina activadores de señales temporales y de voz/subtítulos para momentos interactivos del vídeo.
+- **Compatibilidad con varios frameworks:** Usa el motor independiente de frameworks directamente o intégralo mediante adaptadores para React, Vue 3, Angular (15+) o Svelte.
+- **Controles de reproducción, decisiones y sesiones:** Trabaja con métodos principales de reproducción y estado (como `play`, `pause`, `getState`, `loadCues`, `getDecisionHistory`, `clearDecisionHistory`, `syncToLive`, `sendLiveSyncMessage`, `setLocale` y `loadTranslations`).
+- **Persistencia backend y APIs:** Guarda señales y metadatos de lecciones con SQLAlchemy y expone endpoints backend mediante FastAPI.
+- **Clips de muestra y demos:** Explora clips de muestra de lecciones e interacciones alojados en el sitio de la organización.
+
+## Qué consultar después
+
+- **Arquitectura:** Lee [Arquitectura](/docs/overview/architecture) para ver cómo se conectan el motor principal de TypeScript, los adaptadores y el backend de Python.
+- **Stack tecnológico:** Consulta [Stack tecnológico](/docs/overview/tech-stack) para conocer las herramientas de compilación, los ejecutores de pruebas, los gestores de paquetes y los flujos de CI.
+- **Inicio rápido:** Ve a [Inicio rápido](/docs/getting-started/quickstart) para instalar paquetes y ejecutar tu primera integración.
+- **Demos y centro:** Visita [interactive-video-labs.github.io](https://interactive-video-labs.github.io/) para acceder al centro de la organización y a los recursos de muestra.

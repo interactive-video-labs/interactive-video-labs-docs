@@ -1,0 +1,22 @@
+{
+  "title": {
+    "message": "Interactive Video Labs",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "شعار Interactive Video Labs",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "التوثيق",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Demos & Site": {
+    "message": "العروض التوضيحية والموقع",
+    "description": "Navbar item with label Demos & Site"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

@@ -1,0 +1,22 @@
+---
+title: واجهات أطر العمل للواجهة الأمامية
+sidebar_label: واجهات الواجهة الأمامية
+description: واجهات أطر عمل React وVue 3 وAngular وSvelte في Interactive Video Labs.
+---
+
+# واجهات أطر العمل للواجهة الأمامية
+
+يوفر **Interactive Video Labs** واجهات خفيفة وآمنة من حيث الأنواع لأطر العمل، مبنية فوق `@interactive-video-labs/core`، حتى تتمكن من تضمين مشغلات فيديو تفاعلي قائمة على الإشارات ومتفرعة في تطبيقات الويب الحديثة دون إعادة بناء تنظيم التشغيل من الصفر.
+
+## الواجهات المتاحة
+
+- **واجهة React (`@interactive-video-labs/react`)**: [interactive-video-react-wrapper](https://github.com/interactive-video-labs/interactive-video-react-wrapper) — مكون React تعريفي بخصائص مكتوبة (`videoUrl` و`cues` و`translations` و`protection` وخيارات إضافية من `PlayerConfig`)، ودوال تحليل (`onAnalyticsEvent`)، وخطافات مزامنة مباشرة (`onLiveSyncEvent` و`onLiveSyncStatus`)
+- **واجهة Vue (`@interactive-video-labs/vue`)**: [interactive-video-vue-wrapper](https://github.com/interactive-video-labs/interactive-video-vue-wrapper) — مكون Vue 3 باستخدام Composition API يدعم الخصائص التفاعلية والأحداث المكتوبة والإشارات/الترجمات الديناميكية ومحولات القرارات ومزامنة الجلسات المباشرة وخيارات الحماية والوصول المباشر إلى المشغل/المراجع (`syncToLive()`)
+- **واجهة Angular (`@interactive-video-labs/angular`)**: [interactive-video-angular-wrapper](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) — مكون مستقل لـ Angular (15+) يستخدم روابط `@Input()` ومُرسِلَات أحداث `@Output()` ودعم المزامنة المباشرة ومحولات القرارات
+- **واجهة Svelte (`@interactive-video-labs/svelte`)**: [interactive-video-svelte-wrapper](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper) — واجهة تفاعلية لـ Svelte / SvelteKit (إجراء وخصائص/أحداث) مع إشارات/ترجمات ديناميكية ومزامنة جلسات مباشرة واستمرار قرارات ووصول إلى المشغل/التحكمات عبر `onPlayerReady`
+
+## كيفية اختيار واجهة
+
+- اختر الواجهة التي تناسب إطار عمل واجهة المستخدم ومتطلبات الإصدار في تطبيقك، واربطها بـ `@interactive-video-labs/core`.
+- راجع `README.md` و`DEVELOPER.md` ودليل `examples/` في مستودع كل واجهة للحصول على جداول الخصائص/الأحداث الكاملة وأدلة الإعداد والأمثلة القابلة للتشغيل.
+- راجع [البدء السريع](/docs/getting-started/quickstart) لتثبيت الحزم وخطوات الإعداد الأولى.

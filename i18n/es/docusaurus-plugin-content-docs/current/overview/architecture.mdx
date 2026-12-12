@@ -1,0 +1,57 @@
+---
+title: Arquitectura
+sidebar_label: Arquitectura
+description: Cómo el motor principal de TypeScript, los adaptadores para frameworks de interfaz de usuario y los paquetes backend de Python separan la orquestación de reproducción, el estado, la persistencia y las APIs.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Arquitectura
+
+**Interactive Video Labs** utiliza una arquitectura modular que separa la orquestación de la reproducción interactiva y el estado del espectador de la representación de la interfaz de usuario y la persistencia backend. Esto permite que los equipos adopten directamente el motor TypeScript independiente de frameworks, lo combinen con un adaptador para un framework de interfaz de usuario y lo conecten con servicios de Python.
+
+## Capas arquitectónicas
+
+- **Motor principal (`@interactive-video-labs/core`)**: Un motor TypeScript sin dependencias (ESM y CJS) que actúa como controlador central de la reproducción, las señales, las interacciones, los segmentos ramificados, la persistencia de decisiones, la sincronización de sesiones en vivo, la localización y la depuración.
+- **Adaptadores para frameworks frontend**: Integraciones ligeras y declarativas para **React** (`@interactive-video-labs/react`), **Vue 3** (`@interactive-video-labs/vue`), **Angular 15+** (`@interactive-video-labs/angular`) y **Svelte** (`@interactive-video-labs/svelte`) que vinculan propiedades, eventos y callbacks del framework con el motor principal.
+- **Backend y almacenamiento en Python**: Persistencia relacional de señales y lecciones mediante `interactive-video-labs-core` (Python y SQLAlchemy), junto con endpoints HTTP para decisiones, estado de sesión y validación de transición de nodos mediante `interactive-video-labs-fastapi` y `interactive-video-labs-flask`.
+- **Centro y demos de muestra (`interactive-video-labs.github.io`)**: Aloja enlaces de documentación de la organización, recursos de vídeo de muestra y demos en el navegador.
+
+## Componentes internos del motor principal
+
+Dentro de `@interactive-video-labs/core`, las responsabilidades se dividen en subsistemas especializados coordinados por `IVLabsPlayer`:
+
+- **Controlador del reproductor (`IVLabsPlayer`)**: Coordina la inicialización, la carga de medios, la evaluación de tiempos y señales, el flujo de interacción y los hooks de analítica.
+- **Máquina de estados**: Realiza un seguimiento de estados explícitos del reproductor, como `idle`, `playing` y `waitingForInteraction`, para que las capas de interfaz de usuario y los listeners respondan de forma predecible cuando la reproducción se pausa para recibir información del espectador.
+- **Gestor de señales y generación de señales de subtítulos**: Evalúa señales temporales durante la reproducción y compara señales con el texto de los subtítulos, conservando los tiempos configurados para las señales que no están vinculadas a subtítulos.
+- **Gestor de interacciones**: Administra las solicitudes al espectador, incluidas las opciones, las entradas de texto y los cambios de segmento de vídeo, y procesa las respuestas.
+- **Gestor de segmentos**: Administra las transiciones entre lecciones de varios segmentos y rutas ramificadas para que los espectadores puedan cambiar de clip sin perder el flujo de la lección.
+- **Adaptadores de decisiones y sincronización**: Desacopla el almacenamiento de decisiones y progreso del espectador mediante adaptadores conectables (`InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter` o adaptadores personalizados), y admite la sincronización de reproducción entre varios participantes mediante un adaptador conectable o `WebSocketSyncTransport`.
+- **Analítica, localización y depurador**: Emite eventos estructurados del ciclo de vida y de interacción (`PLAYER_LOADED`, `VIDEO_STARTED`, `VIDEO_PAUSED`, `VIDEO_ENDED`, `CUE_TRIGGERED`, `INTERACTION_COMPLETED`, `ERROR`), admite diccionarios/locales localizados y ofrece un depurador de línea temporal opcional con vistas de estado y transición de segmentos, además de exportación de registros JSON.
+
+## Flujo típico en tiempo de ejecución
+
+1. **Inicialización y carga**: La aplicación anfitriona o el adaptador inicializa `IVLabsPlayer` con la configuración del reproductor, los ajustes de localización, las señales (temporales y/o coincidentes con subtítulos) y un adaptador de decisiones.
+2. **Reproducción y evaluación de señales**: A medida que avanza la reproducción del vídeo, el gestor de señales supervisa marcas de tiempo y señales de subtítulos y emite `CUE_TRIGGERED` cuando se activa una señal.
+3. **Pausa e interacción**: Cuando una señal requiere información, la máquina de estados pasa a `waitingForInteraction`, y el gestor de interacciones presenta la solicitud (opción, texto o cambio de segmento).
+4. **Persistencia y ramificación**: Las respuestas del espectador emiten `INTERACTION_COMPLETED`, registran decisiones mediante el adaptador configurado (local, remoto o en memoria) y, cuando existe ramificación, permiten que el gestor de segmentos pase al segmento de vídeo de destino.
+5. **Sincronización y persistencia del estado backend**: Las aplicaciones pueden sincronizar sesiones en vivo entre participantes y persistir señales, definiciones de lecciones o decisiones/estado de sesión mediante modelos SQLAlchemy y endpoints backend de FastAPI o Flask.
+
+:::note Límites entre repositorios y documentación
+Mantén las firmas de API de bajo nivel, los pasos de compilación y las guías de desarrollo específicas de cada paquete en el repositorio de cada paquete (por ejemplo, `interactive-video-core`) y usa este sitio de documentación para arquitectura entre paquetes, flujos de trabajo y guías de integración.
+:::
+
+## Patrones de integración con frameworks
+
+<Tabs>
+  <TabItem value="react-vue" label="React y Vue 3" default>
+    <code>@interactive-video-labs/react</code> proporciona un componente React declarativo con propiedades tipadas y callbacks de analítica, mientras que <code>@interactive-video-labs/vue</code> encapsula el motor en un componente Vue 3 con Composition API, propiedades y eventos.
+  </TabItem>
+  <TabItem value="angular-svelte" label="Angular 15+ y Svelte">
+    <code>@interactive-video-labs/angular</code> expone enlaces <code>@Input()</code> de Angular y emisores <code>@Output()</code>, mientras que <code>@interactive-video-labs/svelte</code> proporciona un adaptador reactivo para Svelte y SvelteKit.
+  </TabItem>
+  <TabItem value="plain-js" label="JavaScript puro / Motor">
+    Los equipos pueden importar <code>@interactive-video-labs/core</code> directamente, como se muestra en la demo HTML sin formato en <code>examples/index.html</code> dentro de <code>interactive-video-core</code>, cuando trabajan sin un framework de interfaz de usuario.
+  </TabItem>
+</Tabs>

@@ -1,0 +1,369 @@
+{
+  "theme.ErrorPageContent.title": {
+    "message": "இந்தப் பக்கம் செயலிழந்தது.",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "மேலே செல்",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "காப்பகம்",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "காப்பகம்",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "வலைப்பதிவு பட்டியல் பக்க வழிசெலுத்தல்",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "புதிய பதிவுகள்",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "பழைய பதிவுகள்",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "வலைப்பதிவு கட்டுரை பக்க வழிசெலுத்தல்",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "புதிய கட்டுரை",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "பழைய கட்டுரை",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "அனைத்து குறிச்சொற்களையும் காண்க",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "கணினி பயன்முறை",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "வெளிச்ச பயன்முறை",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "இருள் பயன்முறை",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "இருள் மற்றும் வெளிச்ச பயன்முறைகளுக்கு இடையே மாற்றவும் (தற்போது {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "பreadcrumbs",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "ஆவணப் பக்கங்கள்",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "முந்தையது",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "அடுத்தது",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "ஒரு ஆவணம் குறிக்கப்பட்டது|{count} ஆவணங்கள் குறிக்கப்பட்டன",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "\"{tagName}\" உடன் {nDocsTagged}",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "பதிப்பு: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "இது {siteTitle} {versionLabel} பதிப்பிற்கான வெளியிடப்படாத ஆவணம்.",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "இது {siteTitle} {versionLabel} ஆவணம்; இது இனி செயலில் பராமரிக்கப்படவில்லை.",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "சமீபத்திய ஆவணங்களுக்கு {latestVersionLink} ({versionLabel}) பார்க்கவும்.",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "சமீபத்திய பதிப்பு",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "இந்தப் பக்கத்தைத் திருத்து",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading}க்கான நேரடி இணைப்பு",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date} அன்று",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " {user} மூலம்",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "கடைசியாக புதுப்பிக்கப்பட்டது{atDate}{byUser}",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "பதிப்புகள்",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "பக்கம் கிடைக்கவில்லை",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "குறிச்சொற்கள்:",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "எச்சரிக்கை",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "ஆபத்து",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "தகவல்",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "குறிப்பு",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "உதவிக்குறிப்பு",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "எச்சரிக்கை",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "மூடு",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "சமீபத்திய வலைப்பதிவு கட்டுரைகள் வழிசெலுத்தல்",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "பக்கப்பட்டி வகை '{label}' விரிவாக்கு",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "பக்கப்பட்டி வகை '{label}' சுருக்கு",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(புதிய தாவலில் திறக்கும்)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "முக்கிய வழிசெலுத்தல்",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "மொழிகள்",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.NotFound.p1": {
+    "message": "நீங்கள் தேடியதை கண்டுபிடிக்க முடியவில்லை.",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "அசல் URL-க்கு இணைத்த தள உரிமையாளரைத் தொடர்பு கொண்டு, அவர்களின் இணைப்பு முறிந்துள்ளது என்பதைத் தெரிவிக்கவும்.",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "இந்தப் பக்கத்தில்",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "ஒரு நிமிட வாசிப்பு|{readingTime} நிமிட வாசிப்பு",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.post.readMore": {
+    "message": "மேலும் படிக்க",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "{title} பற்றி மேலும் படிக்க",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "சொல் மடிப்பை மாற்று",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "நகலெடு",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "நகலெடுக்கப்பட்டது",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "குறியீட்டை கிளிப்போர்டுக்கு நகலெடு",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "முகப்புப் பக்கம்",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "பக்கப்பட்டியைச் சுருக்கு",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "பக்கப்பட்டியைச் சுருக்கு",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "ஆவணப் பக்கப்பட்டி",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "வழிசெலுத்தல் பட்டியை மூடு",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← முக்கிய மெனுவுக்குத் திரும்பு",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "வழிசெலுத்தல் பட்டியை மாற்று",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "கீழ்தோன்றும் மெனுவை விரிவாக்கு",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "கீழ்தோன்றும் மெனுவைச் சுருக்கு",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "பக்கப்பட்டியை விரிவாக்கு",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "பக்கப்பட்டியை விரிவாக்கு",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.blog.post.plurals": {
+    "message": "ஒரு கட்டுரை|{count} கட்டுரைகள்",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "\"{tagName}\" உடன் குறிக்கப்பட்ட {nPosts}",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "ஆசிரியர்கள்",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "அனைத்து ஆசிரியர்களையும் காண்க",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "இந்த ஆசிரியர் இன்னும் கட்டுரைகள் எழுதவில்லை.",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "பட்டியலிடப்படாத பக்கம்",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "இந்தப் பக்கம் பட்டியலிடப்படாதது. தேடுபொறிகள் இதை அட்டவணைப்படுத்தாது, நேரடி இணைப்பு உள்ள பயனர்களால் மட்டுமே அணுகலாம்.",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "வரைவு பக்கம்",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "இந்தப் பக்கம் வரைவு. இது மேம்பாட்டு நிலையில் மட்டுமே தெரியும், தயாரிப்பு உருவாக்கத்தில் சேர்க்கப்படாது.",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 உருப்படி|{count} உருப்படிகள்",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "மீண்டும் முயற்சி செய்",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "முக்கிய உள்ளடக்கத்திற்குச் செல்",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "குறிச்சொற்கள்",
+    "description": "The title of the tag list page"
+  },
+  "homepage.tagline": {
+    "message": "குறிப்புகள் அடிப்படையிலான, தழுவும், கிளைக்கும் ஊடாடும் வீடியோ SDKகள் மற்றும் பின்புல தொகுப்புகள்",
+    "description": "The homepage hero tagline"
+  },
+  "homepage.quickstartButton": {
+    "message": "விரைவு தொடக்கத்துடன் தொடங்குங்கள்",
+    "description": "The homepage quickstart button label"
+  },
+  "homepage.architectureButton": {
+    "message": "கட்டமைப்பை ஆராயுங்கள்",
+    "description": "The homepage architecture button label"
+  },
+  "homepage.description": {
+    "message": "குறிப்புகள் அடிப்படையிலான, தழுவும், கிளைக்கும் ஊடாடும் வீடியோவுக்கான தொகுதி TypeScript SDKகள், UI கட்டமைப்பு மேலுறைகள் மற்றும் Python பின்புல தொகுப்புகள்.",
+    "description": "The homepage meta description"
+  },
+  "homepage.feature.core.title": {
+    "message": "கட்டமைப்பு-சார்பற்ற மையம்",
+    "description": "The title of the framework-agnostic core feature"
+  },
+  "homepage.feature.core.description": {
+    "message": "சார்புகள் இல்லாத TypeScript ({core}) மூலம் உருவாக்கப்பட்டது; {player}, நிலை இயந்திரம், பகுதி கிளைப்பு மற்றும் இணைக்கக்கூடிய முடிவு மாற்றிகள் கொண்டது.",
+    "description": "The description of the framework-agnostic core feature"
+  },
+  "homepage.feature.wrappers.title": {
+    "message": "பல-கட்டமைப்பு மேலுறைகள்",
+    "description": "The title of the multi-framework wrappers feature"
+  },
+  "homepage.feature.wrappers.description": {
+    "message": "வகைபடுத்தப்பட்ட props, events மற்றும் callbacks கொண்டு {react}, {vue}, {angular}, {svelte} முழுவதும் ஊடாடும் வீடியோவை உட்படுத்துங்கள்.",
+    "description": "The description of the multi-framework wrappers feature"
+  },
+  "homepage.feature.backend.title": {
+    "message": "குறிப்பு நிலைத்தன்மை மற்றும் பின்புல APIகள்",
+    "description": "The title of the cue persistence and backend APIs feature"
+  },
+  "homepage.feature.backend.description": {
+    "message": "குறிப்பு சேமிப்பு, அமர்வு நிலை மற்றும் கணு மாற்ற சரிபார்ப்புக்காக முன்பகுதி இயக்கத்தை Python, {sqlalchemy} மற்றும் {fastapi} தொகுப்புகளுடன் இணைக்கவும்.",
+    "description": "The description of the cue persistence and backend APIs feature"
+  }
+}

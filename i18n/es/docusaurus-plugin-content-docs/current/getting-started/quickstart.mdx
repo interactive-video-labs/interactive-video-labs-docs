@@ -1,0 +1,210 @@
+---
+id: quickstart
+title: Inicio rápido
+sidebar_label: Inicio rápido
+description: Instala los paquetes de Interactive Video Labs, inicializa IVLabsPlayer y realiza la integración con un adaptador frontend o un backend Python.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Inicio rápido
+
+Empieza a trabajar con **Interactive Video Labs** instalando `@interactive-video-labs/core`, configurando señales y un adaptador de decisiones, y opcionalmente añadiendo un adaptador para un framework frontend o un backend Python.
+
+## 1. Instala los paquetes
+
+Selecciona una pestaña de paquete a continuación y luego elige tu gestor de paquetes (`pnpm`, `npm` o `yarn` para paquetes frontend; `pip` o `poetry` para paquetes Python).
+
+### Paquetes frontend
+
+#### Motor principal (`@interactive-video-labs/core`)
+
+<Tabs groupId="core-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### Adaptador de React (`@interactive-video-labs/react`)
+
+<Tabs groupId="react-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/react @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/react @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/react @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### Adaptador de Vue 3 (`@interactive-video-labs/vue`)
+
+<Tabs groupId="vue-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/vue @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/vue @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/vue @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### Adaptador de Angular 15+ (`@interactive-video-labs/angular`)
+
+<Tabs groupId="angular-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### Adaptador de Svelte (`@interactive-video-labs/svelte`)
+
+<Tabs groupId="svelte-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/svelte @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/svelte @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/svelte @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+### Paquetes backend (Python)
+
+#### Núcleo de Python y almacenamiento SQLAlchemy (`interactive-video-labs-core`)
+
+<Tabs groupId="py-core-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    pip install interactive-video-labs-core
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    poetry add interactive-video-labs-core
+    ```
+  </TabItem>
+</Tabs>
+
+#### Adaptador FastAPI (`interactive-video-labs-fastapi`)
+
+<Tabs groupId="py-fastapi-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    pip install interactive-video-labs-fastapi
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    poetry add interactive-video-labs-fastapi
+    ```
+  </TabItem>
+</Tabs>
+
+#### Adaptador Flask (`interactive-video-labs-flask`)
+
+<Tabs groupId="py-flask-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    # Verifica el nombre exacto del paquete en el README de interactive-video-labs-flask
+    pip install interactive-video-labs-flask
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    # Verifica el nombre exacto del paquete en el README de interactive-video-labs-flask
+    poetry add interactive-video-labs-flask
+    ```
+  </TabItem>
+</Tabs>
+
+## 2. Inicializa `IVLabsPlayer` (motor TypeScript)
+
+Crea una instancia de `IVLabsPlayer` con un contenedor de destino, una URL de vídeo, un adaptador de decisiones y definiciones de señales; luego suscríbete a los eventos y llama a `init()`.
+
+```ts
+import { IVLabsPlayer, LocalStorageDecisionAdapter } from '@interactive-video-labs/core';
+
+const player = new IVLabsPlayer({
+  container: '#player',
+  videoUrl: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+  decisionAdapter: new LocalStorageDecisionAdapter(),
+  cues: [
+    {
+      id: 'path-select',
+      time: 15,
+      type: 'choice-video-segment-change',
+      question: '¿Qué recorrido te gustaría ver?',
+      options: [
+        {
+          level: 'Principiante',
+          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+        },
+        {
+          level: 'Avanzado',
+          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4)',
+        },
+      ],
+    },
+  ],
+});
+
+player.on('CUE_TRIGGERED', (payload) => {
+  console.log('Señal activada:', payload);
+});
+
+player.on('INTERACTION_COMPLETED', (payload) => {
+  console.log('Interacción completada:', payload);
+});
+
+await player.init();
+```

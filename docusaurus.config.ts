@@ -9,7 +9,7 @@ const config: Config = {
   favicon: 'img/favicon.ico',
 
   url: 'https://interactive-video-labs.github.io',
-  baseUrl: '/',
+  baseUrl: '',
 
   organizationName: 'interactive-video-',
   projectName: 'interactive-video-labs-docs',

@@ -1,0 +1,62 @@
+{
+  "link.title.Documentation": {
+    "message": "Documentation",
+    "description": "The title of the footer links column with title=Documentation in the footer"
+  },
+  "link.title.Packages": {
+    "message": "Packages",
+    "description": "The title of the footer links column with title=Packages in the footer"
+  },
+  "link.title.Community & Demos": {
+    "message": "Community & Demos",
+    "description": "The title of the footer links column with title=Community & Demos in the footer"
+  },
+  "link.item.label.Overview": {
+    "message": "Overview",
+    "description": "The label of footer link with label=Overview linking to /docs/overview"
+  },
+  "link.item.label.Quickstart": {
+    "message": "Quickstart",
+    "description": "The label of footer link with label=Quickstart linking to /docs/getting-started/quickstart"
+  },
+  "link.item.label.Core Engine": {
+    "message": "Core Engine",
+    "description": "The label of footer link with label=Core Engine linking to /docs/core"
+  },
+  "link.item.label.Framework Wrappers": {
+    "message": "Framework Wrappers",
+    "description": "The label of footer link with label=Framework Wrappers linking to /docs/wrappers"
+  },
+  "link.item.label.Python Backend": {
+    "message": "Python Backend",
+    "description": "The label of footer link with label=Python Backend linking to /docs/backend"
+  },
+  "link.item.label.@interactive-video-labs/core (npm)": {
+    "message": "@interactive-video-labs/core (npm)",
+    "description": "The label of footer link with label=@interactive-video-labs/core (npm) linking to https://www.npmjs.com/package/@interactive-video-labs/core"
+  },
+  "link.item.label.interactive-video-labs-core (PyPI)": {
+    "message": "interactive-video-labs-core (PyPI)",
+    "description": "The label of footer link with label=interactive-video-labs-core (PyPI) linking to https://pypi.org/project/interactive-video-labs-core/"
+  },
+  "link.item.label.interactive-video-labs-fastapi (PyPI)": {
+    "message": "interactive-video-labs-fastapi (PyPI)",
+    "description": "The label of footer link with label=interactive-video-labs-fastapi (PyPI) linking to https://pypi.org/p/interactive-video-labs-fastapi"
+  },
+  "link.item.label.Interactive Video Labs Hub": {
+    "message": "Interactive Video Labs Hub",
+    "description": "The label of footer link with label=Interactive Video Labs Hub linking to https://interactive-video-labs.github.io/"
+  },
+  "link.item.label.GitHub Organization": {
+    "message": "GitHub Organization",
+    "description": "The label of footer link with label=GitHub Organization linking to https://github.com/interactive-video-labs"
+  },
+  "link.item.label.Contributing": {
+    "message": "Contributing",
+    "description": "The label of footer link with label=Contributing linking to /docs/contributing"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 Interactive Video Labs. Built with Docusaurus.",
+    "description": "The footer copyright"
+  }
+}

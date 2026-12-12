@@ -9,21 +9,32 @@ const config: Config = {
   favicon: 'img/favicon.ico',
 
   url: 'https://interactive-video-labs.github.io',
-  baseUrl: '',
+  baseUrl: '/',
 
-  organizationName: 'interactive-video-',
+  organizationName: 'interactive-video-labs',
   projectName: 'interactive-video-labs-docs',
 
   onBrokenLinks: 'throw',
   markdown: {
-      hooks: {
+    hooks: {
       onBrokenMarkdownLinks: 'warn',
-            },
-       },
+    },
+  },
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'es', 'fr'],
+    localeConfigs: {
+      en: {
+        label: 'English',
+      },
+      es: {
+        label: 'Español',
+      },
+      fr: {
+        label: 'Français',
+      },
+    },
   },
 
   presets: [
@@ -63,6 +74,10 @@ const config: Config = {
           href: 'https://interactive-video-labs.github.io/',
           label: 'Demos & Site',
           position: 'left',
+        },
+        {
+          type: 'localeDropdown',
+          position: 'right',
         },
         {
           href: 'https://github.com/interactive-video-labs',

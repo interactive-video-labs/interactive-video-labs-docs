@@ -325,5 +325,45 @@
   "theme.tags.tagsPageTitle": {
     "message": "الوسوم",
     "description": "The title of the tag list page"
+  },
+  "homepage.tagline": {
+    "message": "حزم SDK وواجهة خلفية للفيديو التفاعلي القائم على الإشارات والمتكيف والمتفرع",
+    "description": "The homepage hero tagline"
+  },
+  "homepage.quickstartButton": {
+    "message": "ابدأ مع البدء السريع",
+    "description": "The homepage quickstart button label"
+  },
+  "homepage.architectureButton": {
+    "message": "استكشف البنية المعمارية",
+    "description": "The homepage architecture button label"
+  },
+  "homepage.description": {
+    "message": "حزم SDK معيارية لـ TypeScript وواجهات أطر عمل UI وحزم خلفية Python للفيديو التفاعلي القائم على الإشارات والمتكيف والمتفرع.",
+    "description": "The homepage meta description"
+  },
+  "homepage.feature.core.title": {
+    "message": "محرك مستقل عن أطر العمل",
+    "description": "The title of the framework-agnostic core feature"
+  },
+  "homepage.feature.core.description": {
+    "message": "مبني باستخدام TypeScript بلا تبعيات ({core}) ويتميز بـ {player} وآلة حالات وتفرع قطاعات ومحولات قرارات قابلة للتوصيل.",
+    "description": "The description of the framework-agnostic core feature"
+  },
+  "homepage.feature.wrappers.title": {
+    "message": "واجهات عدة أطر عمل",
+    "description": "The title of the multi-framework wrappers feature"
+  },
+  "homepage.feature.wrappers.description": {
+    "message": "ادمج الفيديو التفاعلي بخصائص وأحداث ودوال مكتوبة عبر {react} و{vue} و{angular} و{svelte}.",
+    "description": "The description of the multi-framework wrappers feature"
+  },
+  "homepage.feature.backend.title": {
+    "message": "استمرار الإشارات وواجهات API الخلفية",
+    "description": "The title of the cue persistence and backend APIs feature"
+  },
+  "homepage.feature.backend.description": {
+    "message": "اربط تشغيل الواجهة الأمامية بـ Python و{sqlalchemy} و{fastapi} لتخزين الإشارات وحالة الجلسة والتحقق من انتقال العقد.",
+    "description": "The description of the cue persistence and backend APIs feature"
   }
 }

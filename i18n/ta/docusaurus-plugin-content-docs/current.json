@@ -1,0 +1,10 @@
+{
+  "version.label": {
+    "message": "அடுத்தது",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Overview": {
+    "message": "மேலோட்டம்",
+    "description": "The label for category 'Overview' in sidebar 'docsSidebar'"
+  }
+}

@@ -1,0 +1,76 @@
+---
+id: overview
+title: மேலோட்டம்
+sidebar_label: மேலோட்டம்
+description: குறிப்புகள் அடிப்படையிலான, தழுவும், கிளைக்கும் ஊடாடும் வீடியோ அனுபவங்களை உருவாக்கத் தேவையான தொகுதி SDKகள் மற்றும் பின்புல தொகுப்புகள்.
+---
+
+import Link from '@docusaurus/Link';
+
+export const EcosystemCard = ({ title, pkg, description, href }) => (
+  <div
+    style={{
+      border: '1px solid var(--ifm-color-emphasis-300)',
+      borderRadius: '8px',
+      padding: '1rem',
+      marginBottom: '0.75rem',
+    }}
+  >
+    <strong>{title}</strong>
+    {pkg && (
+      <div style={{ fontSize: '0.875rem', opacity: 0.85, marginTop: '0.15rem' }}>
+        <code>{pkg}</code>
+      </div>
+    )}
+    <p style={{ margin: '0.5rem 0 0.5rem' }}>{description}</p>
+    <Link to={href}>மேலும் அறிக →</Link>
+  </div>
+);
+
+# Interactive Video Labs
+
+**Interactive Video Labs** என்பது நேரியல் வீடியோவை **குறிப்புகள் அடிப்படையிலான, தழுவும், கிளைக்கும் ஊடாடும் அனுபவங்களாக** மாற்றும், தொகுதி TypeScript SDKகள், UI கட்டமைப்பு மேலுறைகள் மற்றும் Python பின்புல தொகுப்புகளைக் கொண்ட திறந்த மூல சூழல் அமைப்பு.
+
+வீடியோவை செயல்படாத இயக்கமாக மட்டுமே கருதுவதற்குப் பதிலாக, Interactive Video Labs குறிப்புகள் அடிப்படையிலான ஊடாடல்கள், கற்பவரின் நிலை கண்காணிப்பு மற்றும் இணைய முன்பகுதி மற்றும் பின்புல சேவைகளில் தழுவும் ஓட்டங்களை ஆதரிக்கிறது.
+
+:::tip இந்த ஆவணத் தளத்தின் நோக்கம்
+இந்த ஆவணத் தளம் **தொகுப்புகளுக்கிடையேயான கட்டமைப்பு, கருத்துகள், முழு வழிகாட்டிகள் மற்றும் சூழல் அமைப்பு வழிசெலுத்தல்** மீது கவனம் செலுத்துகிறது. தொகுப்புக்கு தனித்துவமான செயல்பாட்டு விவரங்கள், மேம்பாட்டுத் அமைப்பு மற்றும் பங்களிப்பு கொள்கைகள் ஒவ்வொரு களஞ்சியத்தின் README மற்றும் ஆவணங்களில் உள்ளன.
+:::
+
+## சூழல் அமைப்பு அடுக்குகள்
+
+<EcosystemCard
+  title="மைய இயந்திரம்"
+  pkg="@interactive-video-labs/core"
+  description="tsup மூலம் உருவாக்கப்பட்டு Vitest மூலம் சோதிக்கப்பட்ட, குறிப்புகள் அடிப்படையிலான ஊடாடும் வீடியோவுக்கான சார்புகள் இல்லாத TypeScript இயந்திரம் (ESM + CJS)."
+  href="/docs/core"
+/>
+
+<EcosystemCard
+  title="முன்பகுதி கட்டமைப்பு மேலுறைகள்"
+  pkg="@interactive-video-labs/react · @interactive-video-labs/vue · @interactive-video-labs/angular · @interactive-video-labs/svelte"
+  description="React, Vue 3, Angular (15+) மற்றும் Svelte ஆகியவற்றுக்கான அறிவிப்பு முறையிலான, வகை-பாதுகாப்பான கூறுகள்."
+  href="/docs/wrappers"
+/>
+
+<EcosystemCard
+  title="Python பின்புலம் மற்றும் சேமிப்பு"
+  pkg="interactive-video-labs-core · interactive-video-labs-fastapi"
+  description="குறிப்புகள் நிலைத்தன்மை, பாடத் தரவு மற்றும் இயக்க APIகளுக்கான Python, SQLAlchemy மற்றும் FastAPI தொகுப்புகள்."
+  href="/docs/backend"
+/>
+
+## முக்கிய திறன்கள்
+
+- **குறிப்பு மற்றும் வசனத் தூண்டிகள்:** ஊடாடும் வீடியோ நொடிகளுக்கான கால-அடிப்படையிலான மற்றும் பேச்சு/வசனக் குறிப்பு தூண்டிகளை ஒருங்கிணைக்கிறது.
+- **பல கட்டமைப்பு ஆதரவு:** கட்டமைப்பு-சார்பற்ற மையத்தை நேரடியாகப் பயன்படுத்துங்கள் அல்லது React, Vue 3, Angular (15+) அல்லது Svelte மேலுறைகள் மூலம் ஒருங்கிணைக்கவும்.
+- **இயக்கம், முடிவுகள் மற்றும் அமர்வு கட்டுப்பாடுகள்:** `play`, `pause`, `getState`, `loadCues`, `getDecisionHistory`, `clearDecisionHistory`, `syncToLive`, `sendLiveSyncMessage`, `setLocale` மற்றும் `loadTranslations` போன்ற மைய இயக்க மற்றும் நிலை முறைகளைப் பயன்படுத்துங்கள்.
+- **பின்புல நிலைத்தன்மை மற்றும் APIகள்:** SQLAlchemy மூலம் குறிப்புகள் மற்றும் பாடத் தரவுகளைச் சேமித்து, FastAPI மூலம் பின்புல முடிவுப்புள்ளிகளை வெளிப்படுத்துங்கள்.
+- **மாதிரி கிளிப்புகள் மற்றும் ஆர்ப்பாட்டங்கள்:** அமைப்பு தளத்தில் வழங்கப்படும் பாடம் மற்றும் ஊடாடல் கிளிப்புகளை ஆராயுங்கள்.
+
+## அடுத்து எங்கு செல்லலாம்
+
+- **கட்டமைப்பு:** TypeScript மையம், மேலுறைகள் மற்றும் Python பின்புலம் எவ்வாறு இணைகின்றன என்பதை [கட்டமைப்பு](/docs/overview/architecture) மூலம் பார்க்கவும்.
+- **தொழில்நுட்ப அடுக்கு:** உருவாக்கக் கருவிகள், சோதனை இயக்கிகள், தொகுப்பு நிர்வாகிகள் மற்றும் CI பணிப்போக்குகள் பற்றி [தொழில்நுட்ப அடுக்கு](/docs/overview/tech-stack) பார்க்கவும்.
+- **விரைவு தொடக்கம்:** தொகுப்புகளை நிறுவி முதல் ஒருங்கிணைப்பை இயக்க [விரைவு தொடக்கம்](/docs/getting-started/quickstart) செல்லவும்.
+- **ஆர்ப்பாட்டங்கள் மற்றும் மையம்:** அமைப்பு மையம் மற்றும் மாதிரி வளங்களுக்கு [interactive-video-labs.github.io](https://interactive-video-labs.github.io/) பார்க்கவும்.

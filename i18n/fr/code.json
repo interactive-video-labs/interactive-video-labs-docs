@@ -325,5 +325,45 @@
   "theme.tags.tagsPageTitle": {
     "message": "Tags",
     "description": "The title of the tag list page"
+  },
+  "homepage.tagline": {
+    "message": "SDKs et packages backend pour une vidéo interactive basée sur des repères, adaptative et ramifiée",
+    "description": "The homepage hero tagline"
+  },
+  "homepage.quickstartButton": {
+    "message": "Commencer avec le démarrage rapide",
+    "description": "The homepage quickstart button label"
+  },
+  "homepage.architectureButton": {
+    "message": "Explorer l’architecture",
+    "description": "The homepage architecture button label"
+  },
+  "homepage.description": {
+    "message": "SDKs TypeScript modulaires, adaptateurs pour frameworks d’interface utilisateur et packages backend Python pour une vidéo interactive basée sur des repères, adaptative et ramifiée.",
+    "description": "The homepage meta description"
+  },
+  "homepage.feature.core.title": {
+    "message": "Moteur indépendant du framework",
+    "description": "The title of the framework-agnostic core feature"
+  },
+  "homepage.feature.core.description": {
+    "message": "Créé avec TypeScript sans dépendances ({core}) avec {player}, une machine à états, une ramification de segments et des adaptateurs de décisions enfichables.",
+    "description": "The description of the framework-agnostic core feature"
+  },
+  "homepage.feature.wrappers.title": {
+    "message": "Adaptateurs pour plusieurs frameworks",
+    "description": "The title of the multi-framework wrappers feature"
+  },
+  "homepage.feature.wrappers.description": {
+    "message": "Intègre une vidéo interactive avec des propriétés, événements et callbacks typés dans {react}, {vue}, {angular} et {svelte}.",
+    "description": "The description of the multi-framework wrappers feature"
+  },
+  "homepage.feature.backend.title": {
+    "message": "Persistance des repères et API backend",
+    "description": "The title of the cue persistence and backend APIs feature"
+  },
+  "homepage.feature.backend.description": {
+    "message": "Associe la lecture frontend à Python, {sqlalchemy} et {fastapi} pour le stockage des repères, l’état de session et la validation des transitions de nœuds.",
+    "description": "The description of the cue persistence and backend APIs feature"
   }
 }

@@ -1,0 +1,42 @@
+---
+id: tech-stack
+title: தொழில்நுட்ப அடுக்கு
+sidebar_label: தொழில்நுட்ப அடுக்கு
+description: Interactive Video Labs-இல் பயன்படுத்தப்படும் மொழிகள், கட்டமைப்புகள், சோதனை கருவிகள் மற்றும் வெளியீட்டு உள்கட்டமைப்பு.
+---
+
+# தொழில்நுட்ப அடுக்கு
+
+**Interactive Video Labs** TypeScript முன்பகுதி SDKகள், Python பின்புல தொகுப்புகள் மற்றும் நிலையான ஆவணத் தளங்களை உள்ளடக்குகிறது; இதனால் குழுக்கள் நவீன இணைய மற்றும் சேவை அடுக்குகளில் ஊடாடும் வீடியோவை ஒருங்கிணைக்கலாம்.
+
+## முன்பகுதி மற்றும் SDK அடுக்கு
+
+- **மைய இயந்திரம் (`@interactive-video-labs/core`):**
+  - **மொழி மற்றும் வடிவங்கள்:** கட்டமைப்பு-சார்பற்ற TypeScript, மையப்படுத்தப்பட்ட வகை வரையறைகளுடன் ESM மற்றும் CommonJS (CJS)-ஆக தொகுக்கப்படுகிறது
+  - **இயக்க நேரம் மற்றும் APIகள்:** HTML5 `<video>`, உலாவி சேமிப்பு (`LocalStorageDecisionAdapter`), fetch/JSON ஒத்திசைவு (`RemoteApiDecisionAdapter`) மற்றும் WebSocket நேரடி ஒத்திசைவு (`WebSocketSyncTransport`)
+  - **சோதனை:** **Vitest** மூலம் அலகு சோதனைகள் மற்றும் தனி HTML ஆர்ப்பாட்டம் (`examples/index.html`)
+- **கட்டமைப்பு மேலுறைகள்:**
+  - **React (`@interactive-video-labs/react`):** வகைபடுத்தப்பட்ட props மற்றும் பகுப்பாய்வு callbacks கொண்ட அறிவிப்பு React கூறு
+  - **Vue 3 (`@interactive-video-labs/vue`):** Composition API props மற்றும் events கொண்ட Vue 3 மேலுறை
+  - **Angular 15+ (`@interactive-video-labs/angular`):** `@Input()` bindings மற்றும் `@Output()` emitters பயன்படுத்தும் Angular கூறு மேலுறை
+  - **Svelte (`@interactive-video-labs/svelte`):** Svelte மற்றும் SvelteKit-க்கான தழுவும் மேலுறை
+
+## Python பின்புல அடுக்கு
+
+- **சேமிப்பு மற்றும் மாதிரிகள் (`interactive-video-labs-core`):** ஊடாடும் வீடியோ குறிப்புகள் மற்றும் பாட வரையறைகளுக்கான Python மற்றும் **SQLAlchemy** தொடர்பு நிலைத்தன்மை அடுக்கு
+- **FastAPI மாற்றி (`interactive-video-labs-fastapi`):** குறிப்புகள், தரவு, முடிவுகள், அமர்வு நிலை மற்றும் கணு மாற்ற சரிபார்ப்பை வழங்கும் **FastAPI** routes மற்றும் பின்புல ஒருங்கிணைப்பு
+- **Flask மாற்றி (`interactive-video-labs-flask`):** முடிவுகள், அமர்வு நிலை மற்றும் கணு மாற்ற சரிபார்ப்புக்கான **Flask** HTTP முடிவுப்புள்ளிகள்
+
+## ஆவண மற்றும் ஆர்ப்பாட்டத் தளங்கள்
+
+- **அமைப்பு மையம் மற்றும் மாதிரி கிளிப்புகள் (`interactive-video-labs.github.io`)**: GitHub Pages-இல் உலாவியில் இயக்கக்கூடிய மாதிரி வீடியோ வளங்களுடன் நிலையான HTML மற்றும் CSS
+- **ஆவணத் தளம் (`interactive-video-labs-docs`)**: **Docusaurus** (TypeScript + MDX) மூலம் உருவாக்கப்பட்டு GitHub Actions மூலம் GitHub Pages-க்கு வெளியிடப்படுகிறது
+
+## workspace, CI மற்றும் வெளியீட்டு பொறியியல்
+
+- **தொகுப்பு நிர்வாகம்:** JavaScript/TypeScript தொகுப்புகளுக்கு `pnpm` workspaces மற்றும் Python நூலகங்களுக்கு `pip` / PyPI தொகுப்பு
+- **தரம் மற்றும் தானியக்கம்:** commit செய்தி மரபுகளுக்கு **Commitlint**, தானியங்கி சார்பு புதுப்பிப்புகளுக்கு **Renovate**, மற்றும் **npm** (provenance உடன்) மற்றும் **PyPI** வெளியீட்டு பணிப்போக்குகள்
+
+:::tip தொகுப்பு பதிப்புகள் மற்றும் scripts எங்கே பார்க்கலாம்
+துல்லியமான ஆதரிக்கப்படும் Node.js/Python பதிப்புகள், உருவாக்க scripts மற்றும் உள்ளூர் சோதனை commands பற்றி ஒவ்வொரு களஞ்சியத்தின் `package.json`, `pyproject.toml` மற்றும் README பார்க்கவும்.
+:::

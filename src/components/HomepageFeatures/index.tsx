@@ -1,46 +1,91 @@
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
+import Translate from '@docusaurus/Translate';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
 
 type FeatureItem = {
-  title: string;
+  title: ReactNode;
   Svg: React.ComponentType<React.ComponentProps<'svg'>>;
   description: ReactNode;
 };
 
 const FeatureList: FeatureItem[] = [
   {
-    title: 'Framework-Agnostic Core',
+    title: (
+      <Translate
+        id="homepage.feature.core.title"
+        description="The title of the framework-agnostic core feature">
+        Framework-Agnostic Core
+      </Translate>
+    ),
     Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
     description: (
       <>
-        Built with zero-dependency TypeScript (<code>@interactive-video-labs/core</code>)
-        featuring <code>IVLabsPlayer</code>, a state machine, segment branching, and
-        pluggable decision adapters.
+        <Translate
+          id="homepage.feature.core.description"
+          description="The description of the framework-agnostic core feature"
+          values={{
+            core: <code>@interactive-video-labs/core</code>,
+            player: <code>IVLabsPlayer</code>,
+          }}>
+          {
+            'Built with zero-dependency TypeScript ({core}) featuring {player}, a state machine, segment branching, and pluggable decision adapters.'
+          }
+        </Translate>
       </>
     ),
   },
   {
-    title: 'Multi-Framework Wrappers',
+    title: (
+      <Translate
+        id="homepage.feature.wrappers.title"
+        description="The title of the multi-framework wrappers feature">
+        Multi-Framework Wrappers
+      </Translate>
+    ),
     Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
     description: (
       <>
-        Embed interactive video with typed props, events, and callbacks across{' '}
-        <strong>React</strong>, <strong>Vue 3</strong>,{' '}
-        <strong>Angular (15+)</strong>, and <strong>Svelte</strong>.
+        <Translate
+          id="homepage.feature.wrappers.description"
+          description="The description of the multi-framework wrappers feature"
+          values={{
+            react: <strong>React</strong>,
+            vue: <strong>Vue 3</strong>,
+            angular: <strong>Angular (15+)</strong>,
+            svelte: <strong>Svelte</strong>,
+          }}>
+          {
+            'Embed interactive video with typed props, events, and callbacks across {react}, {vue}, {angular}, and {svelte}.'
+          }
+        </Translate>
       </>
     ),
   },
   {
-    title: 'Cue Persistence & Backend APIs',
+    title: (
+      <Translate
+        id="homepage.feature.backend.title"
+        description="The title of the cue persistence and backend APIs feature">
+        Cue Persistence &amp; Backend APIs
+      </Translate>
+    ),
     Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
     description: (
       <>
-        Pair frontend playback with Python, <strong>SQLAlchemy</strong>, and{' '}
-        <strong>FastAPI</strong> packages for cue storage, session state, and
-        node-transition validation.
+        <Translate
+          id="homepage.feature.backend.description"
+          description="The description of the cue persistence and backend APIs feature"
+          values={{
+            sqlalchemy: <strong>SQLAlchemy</strong>,
+            fastapi: <strong>FastAPI</strong>,
+          }}>
+          {
+            'Pair frontend playback with Python, {sqlalchemy}, and {fastapi} packages for cue storage, session state, and node-transition validation.'
+          }
+        </Translate>
       </>
     ),
   },

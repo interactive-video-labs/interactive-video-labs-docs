@@ -1,0 +1,57 @@
+---
+title: Architecture
+sidebar_label: Architecture
+description: How the TypeScript core engine, UI framework wrappers, and Python backend packages separate playback orchestration, state, persistence, and APIs.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Architecture
+
+**Interactive Video Labs** uses a modular architecture that separates interactive playback orchestration and viewer state from UI rendering and backend persistence. This allows teams to adopt the framework-agnostic TypeScript engine directly, pair it with a UI framework wrapper, and connect it to Python services.
+
+## Architectural Layers
+
+- **Core Engine (`@interactive-video-labs/core`)**: A zero-dependency TypeScript engine (ESM and CJS) that acts as the central controller for playback, cues, interactions, branching segments, decision persistence, live session sync, localization, and debugging.
+- **Frontend Framework Wrappers**: Thin, declarative UI integrations for **React** (`@interactive-video-labs/react`), **Vue 3** (`@interactive-video-labs/vue`), **Angular 15+** (`@interactive-video-labs/angular`), and **Svelte** (`@interactive-video-labs/svelte`) that bind framework props, events, and callbacks to the underlying core engine.
+- **Python Backend & Storage**: Relational cue and lesson persistence via `interactive-video-labs-core` (Python and SQLAlchemy) paired with HTTP endpoints for decisions, session state, and node-transition validation via `interactive-video-labs-fastapi` and `interactive-video-labs-flask`.
+- **Hub & Sample Demos (`interactive-video-labs.github.io`)**: Hosts organization documentation links, sample video assets, and browser demos.
+
+## Core Engine Internals
+
+Inside `@interactive-video-labs/core`, responsibilities are divided across focused subsystems coordinated by `IVLabsPlayer`:
+
+- **Player Controller (`IVLabsPlayer`)**: Coordinates initialization, media loading, time/cue evaluation, interaction flow, and analytics hooks.
+- **State Machine**: Tracks explicit player states—such as `idle`, `playing`, and `waitingForInteraction`—so UI layers and listeners respond predictably when playback pauses for viewer input.
+- **Cue Handler & Subtitle Cue Generation**: Evaluates time-based cues during playback and matches cues against subtitle text while preserving configured times for cues not tied to subtitles.
+- **Interaction Manager**: Manages viewer prompts—including choice prompts, text inputs, and video segment changes—and handles responses.
+- **Segment Manager**: Handles transitions across multi-segment lessons and branching paths so viewers can move between clips while maintaining lesson flow.
+- **Decision Adapters & Sync**: Decouples viewer decision and progress storage via pluggable adapters (`InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter`, or custom adapters), and supports multi-participant playback synchronization via a pluggable adapter or `WebSocketSyncTransport`.
+- **Analytics, Localization & Debugger**: Emits structured lifecycle and interaction events (`PLAYER_LOADED`, `VIDEO_STARTED`, `VIDEO_PAUSED`, `VIDEO_ENDED`, `CUE_TRIGGERED`, `INTERACTION_COMPLETED`, `ERROR`), supports localized dictionaries/locales, and provides an opt-in timeline debugger with state/segment transition views and JSON log export.
+
+## Typical Runtime Flow
+
+1. **Initialize & Load**: The host app or wrapper initializes `IVLabsPlayer` with player configuration, localization settings, cues (time-based and/or subtitle-matched), and a decision adapter.
+2. **Play & Evaluate Cues**: As video playback advances, the cue handler monitors timestamps and subtitle cues and emits `CUE_TRIGGERED` when a cue fires.
+3. **Pause & Interact**: When a cue requires input, the state machine transitions into `waitingForInteraction`, and the interaction manager presents the prompt (choice, text, or segment change).
+4. **Persist & Branch**: Viewer responses emit `INTERACTION_COMPLETED`, record decisions through the configured decision adapter (locally, remotely, or in memory), and—when branching—let the segment manager transition to the target video segment.
+5. **Sync & Persist Backend State**: Applications can sync live sessions across participants and persist cues, lesson definitions, or decision/session state through SQLAlchemy models and FastAPI or Flask backend endpoints.
+
+:::note Repository & Docs Boundaries
+Keep low-level API signatures, build steps, and per-package developer guides in each package repository (such as `interactive-video-core`), while using this docs site for cross-package architecture, workflows, and integration guides.
+:::
+
+## Framework Integration Patterns
+
+<Tabs>
+  <TabItem value="react-vue" label="React & Vue 3" default>
+    <code>@interactive-video-labs/react</code> provides a declarative React component with typed props and analytics callbacks, while <code>@interactive-video-labs/vue</code> wraps the engine in a Vue 3 Composition API component with props and events.
+  </TabItem>
+  <TabItem value="angular-svelte" label="Angular 15+ & Svelte">
+    <code>@interactive-video-labs/angular</code> exposes Angular <code>@Input()</code> bindings and <code>@Output()</code> emitters, and <code>@interactive-video-labs/svelte</code> provides a reactive wrapper for Svelte and SvelteKit.
+  </TabItem>
+  <TabItem value="plain-js" label="Plain JS / Core">
+    Teams can import <code>@interactive-video-labs/core</code> directly—as shown in the raw HTML demo under <code>examples/index.html</code> in <code>interactive-video-core</code>—when working without a UI framework.
+  </TabItem>
+</Tabs>

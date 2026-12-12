@@ -1,0 +1,132 @@
+import type { Config } from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+import { themes as prismThemes } from 'prism-react-renderer';
+
+const config: Config = {
+  title: 'Interactive Video Labs',
+  tagline:
+    'Cue-driven, adaptive, and branching interactive video SDKs and backend packages',
+  favicon: 'img/favicon.ico',
+
+  url: 'https://interactive-video-labs.github.io',
+  baseUrl: '/',
+
+  organizationName: 'interactive-video-',
+  projectName: 'interactive-video-labs-docs',
+
+  onBrokenLinks: 'throw',
+  markdown: {
+      hooks: {
+      onBrokenMarkdownLinks: 'warn',
+            },
+       },
+
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en'],
+  },
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          sidebarPath: './sidebars.ts',
+          routeBasePath: 'docs',
+          editUrl:
+            'https://github.com/interactive-video-labs/interactive-video-labs-docs/tree/main/',
+        },
+        blog: false,
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  themeConfig: {
+    image: 'img/social-card.png',
+    navbar: {
+      title: 'Interactive Video Labs',
+      logo: {
+        alt: 'Interactive Video Labs Logo',
+        src: 'img/logo.svg',
+      },
+      items: [
+        {
+          type: 'docSidebar',
+          sidebarId: 'docsSidebar',
+          position: 'left',
+          label: 'Docs',
+        },
+        {
+          href: 'https://interactive-video-labs.github.io/',
+          label: 'Demos & Site',
+          position: 'left',
+        },
+        {
+          href: 'https://github.com/interactive-video-labs',
+          label: 'GitHub',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'dark',
+      links: [
+        {
+          title: 'Documentation',
+          items: [
+            { label: 'Overview', to: '/docs/overview' },
+            { label: 'Quickstart', to: '/docs/getting-started/quickstart' },
+            { label: 'Core Engine', to: '/docs/core' },
+            { label: 'Framework Wrappers', to: '/docs/wrappers' },
+            { label: 'Python Backend', to: '/docs/backend' },
+          ],
+        },
+        {
+          title: 'Packages',
+          items: [
+            {
+              label: '@interactive-video-labs/core (npm)',
+              href: 'https://www.npmjs.com/package/@interactive-video-labs/core',
+            },
+            {
+              label: 'interactive-video-labs-core (PyPI)',
+              href: 'https://pypi.org/project/interactive-video-labs-core/',
+            },
+            {
+              label: 'interactive-video-labs-fastapi (PyPI)',
+              href: 'https://pypi.org/p/interactive-video-labs-fastapi',
+            },
+          ],
+        },
+        {
+          title: 'Community & Demos',
+          items: [
+            {
+              label: 'Interactive Video Labs Hub',
+              href: 'https://interactive-video-labs.github.io/',
+            },
+            {
+              label: 'GitHub Organization',
+              href: 'https://github.com/interactive-video-labs',
+            },
+            {
+              label: 'Contributing',
+              to: '/docs/contributing',
+            },
+          ],
+        },
+      ],
+      copyright: `Copyright © ${new Date().getFullYear()} Interactive Video Labs. Built with Docusaurus.`,
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.dracula,
+      additionalLanguages: ['bash', 'python', 'yaml'],
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

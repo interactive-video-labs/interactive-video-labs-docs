@@ -172,7 +172,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Interactive Video Labs`,
+      copyright: `Copyright © ${new Date().getFullYear()} Interactive Video Labs.`,
     },
     prism: {
       theme: prismThemes.github,

@@ -84,8 +84,8 @@ const config: Config = {
           label: 'Docs',
         },
         {
-          href: 'https://interactive-video-labs.github.io/',
-          label: 'Demos & Site',
+          href: 'https://interactive-video-labs.github.io/demo',
+          label: 'Demos',
           position: 'left',
         },
         {

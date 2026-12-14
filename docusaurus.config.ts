@@ -113,19 +113,44 @@ const config: Config = {
           ],
         },
         {
-          title: 'Packages',
+          title: 'npm',
           items: [
             {
-              label: '@interactive-video-labs/core (npm)',
+              label: '@interactive-video-labs/core',
               href: 'https://www.npmjs.com/package/@interactive-video-labs/core',
             },
             {
-              label: 'interactive-video-labs-core (PyPI)',
+              label: '@interactive-video-labs/react',
+              href: 'https://www.npmjs.com/package/@interactive-video-labs/react',
+            },
+            {
+              label: '@interactive-video-labs/vue',
+              href: 'https://www.npmjs.com/package/@interactive-video-labs/vue',
+            },
+            {
+              label: '@interactive-video-labs/angular',
+              href: 'https://www.npmjs.com/package/@interactive-video-labs/angular',
+            },
+            {
+              label: '@interactive-video-labs/svelte',
+              href: 'https://www.npmjs.com/package/@interactive-video-labs/svelte',
+            },
+          ],
+        },
+        {
+          title: 'PyPI',
+          items: [
+            {
+              label: 'interactive-video-labs-core',
               href: 'https://pypi.org/project/interactive-video-labs-core/',
             },
             {
-              label: 'interactive-video-labs-fastapi (PyPI)',
+              label: 'interactive-video-labs-fastapi',
               href: 'https://pypi.org/p/interactive-video-labs-fastapi',
+            },
+            {
+              label: 'interactive-video-labs-flask',
+              href: 'https://pypi.org/project/interactive-video-labs-flask/',
             },
           ],
         },
@@ -133,8 +158,8 @@ const config: Config = {
           title: 'Community & Demos',
           items: [
             {
-              label: 'Interactive Video Labs Hub',
-              href: 'https://interactive-video-labs.github.io/',
+              label: 'Interactive Video Labs Demos',
+              href: 'https://interactive-video-labs.github.io/demo',
             },
             {
               label: 'GitHub Organization',
@@ -147,7 +172,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Interactive Video Labs. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Interactive Video Labs.`,
     },
     prism: {
       theme: prismThemes.github,

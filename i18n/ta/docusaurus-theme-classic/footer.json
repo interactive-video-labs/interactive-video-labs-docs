@@ -56,7 +56,7 @@
     "description": "The label of footer link with label=Contributing linking to /docs/contributing"
   },
   "copyright": {
-    "message": "பதிப்புரிமை © 2026 Interactive Video Labs. Docusaurus மூலம் உருவாக்கப்பட்டது.",
+    "message": "பதிப்புரிமை © 2026 Interactive Video Labs.",
     "description": "The footer copyright"
   }
 }

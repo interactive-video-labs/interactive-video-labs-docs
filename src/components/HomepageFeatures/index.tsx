@@ -95,7 +95,11 @@ function Feature({title, Svg, description}: FeatureItem) {
   return (
     <div className={clsx('col col--4')}>
       <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
+        <Svg
+          className={styles.featureSvg}
+          aria-hidden="true"
+          focusable="false"
+        />
       </div>
       <div className="text--center padding-horiz--md">
         <Heading as="h3">{title}</Heading>
@@ -107,8 +111,20 @@ function Feature({title, Svg, description}: FeatureItem) {
 
 export default function HomepageFeatures(): ReactNode {
   return (
-    <section className={styles.features}>
+    <section
+      className={styles.features}
+      aria-labelledby="homepage-features-title">
       <div className="container">
+        <Heading
+          as="h2"
+          id="homepage-features-title"
+          className={styles.visuallyHidden}>
+          <Translate
+            id="homepage.features.title"
+            description="The accessible title for the homepage features section">
+            Key Features
+          </Translate>
+        </Heading>
         <div className="row">
           {FeatureList.map((props, idx) => (
             <Feature key={idx} {...props} />

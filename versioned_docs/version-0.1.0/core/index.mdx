@@ -1,0 +1,25 @@
+---
+title: Core Engine
+sidebar_label: Core Engine
+description: Overview of the framework-agnostic @interactive-video-labs/core TypeScript engine, state machine, cues, segment branching, decision adapters, and events.
+---
+
+# Core Engine
+
+The core engine (`@interactive-video-labs/core`) is a zero-dependency TypeScript SDK that coordinates interactive video playback, cues, learner interactions, branching video segments, decision persistence, live session sync, localization, and telemetry across the **Interactive Video Labs** ecosystem.
+
+## Key Subsystems
+
+- **Player Controller (`IVLabsPlayer`):** Orchestrates initialization, video playback, cue evaluation, interaction handling, and analytics hooks across framework wrappers or plain HTML/JS setups.
+- **Player State Machine:** Tracks explicit player states (such as `idle`, `playing`, and `waitingForInteraction`) so UI layers and event listeners respond predictably when playback pauses for viewer input.
+- **Cue Handler & Subtitle Cue Generation:** Evaluates time-based cues during playback and matches cues against subtitle text while preserving configured timestamps for cues not tied to subtitles.
+- **Interaction Manager:** Presents and handles viewer interactions—including choice prompts, text inputs, and branching video segment changes (`choice-video-segment-change`).
+- **Segment Manager:** Switches smoothly between video segments or walkthrough paths (such as beginner, intermediate, or advanced clips) and resumes the lesson timeline without leaving the player.
+- **Decision & Sync Adapters:** Decouples decision storage and multi-participant playback via `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter` (or custom adapters), and live session sync via a pluggable adapter or `WebSocketSyncTransport`.
+- **Analytics, Localization & Timeline Debugger:** Emits structured lifecycle and interaction events (`PLAYER_LOADED`, `VIDEO_STARTED`, `VIDEO_PAUSED`, `VIDEO_ENDED`, `CUE_TRIGGERED`, `INTERACTION_COMPLETED`, `ERROR`), supports translation dictionaries and locales, and provides an opt-in timeline debugger with state/segment transition views and JSON log export.
+
+## Repository & Reference
+
+- **Core Engine Repository:** [interactive-video-core](https://github.com/interactive-video-labs/interactive-video-core)
+- **Core SDK README:** [Core SDK README](https://github.com/interactive-video-labs/interactive-video-core#readme)
+- **Quickstart:** See [Quickstart](/docs/getting-started/quickstart) to install and initialize packages

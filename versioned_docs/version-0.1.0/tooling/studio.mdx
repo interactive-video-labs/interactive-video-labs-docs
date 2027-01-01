@@ -1,0 +1,40 @@
+---
+title: Studio Authoring
+sidebar_label: Studio
+description: Use the Interactive Video Studio to author branching segments, timed cues, graphs, previews, and portable bundles.
+---
+
+# Studio Authoring
+
+[Interactive Video Studio](https://github.com/interactive-video-labs/interactive-video-studio) is an active browser-based authoring application for branching video projects.
+
+## What Studio Provides
+
+- Create and edit video segments and entry segments
+- Configure timed cues and branching choices
+- Inspect timeline and branch graphs
+- Validate projects
+- Preview the player and interaction event log
+- Import/export/copy portable project JSON
+- Import remote player configuration
+- Synchronize with host-owned backend services
+
+## Run Locally
+
+```bash
+pnpm install
+pnpm dev
+```
+
+The Studio package is private and is not an npm package. The repository README is authoritative for current Node/pnpm requirements and commands.
+
+## Authoring Workflow
+
+1. Create or select a segment and set its video URL.
+2. Add a cue and configure its prompt/options/branch target.
+3. Set the entry segment and inspect the branch graph.
+4. Run validation and fix errors/warnings.
+5. Preview the project and inspect interaction events.
+6. Export/copy the portable project bundle or import a remote player configuration.
+
+Studio's backend synchronization routes are host-service contracts. The repository does not include a complete backend service; production CORS, reverse proxy, authentication, and persistence remain application responsibilities.

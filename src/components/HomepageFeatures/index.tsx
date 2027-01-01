@@ -54,7 +54,7 @@ const FeatureList: FeatureItem[] = [
           values={{
             react: <strong>React</strong>,
             vue: <strong>Vue 3</strong>,
-            angular: <strong>Angular (15+)</strong>,
+            angular: <strong>Angular (19-22)</strong>,
             svelte: <strong>Svelte</strong>,
           }}>
           {

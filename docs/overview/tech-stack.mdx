@@ -18,18 +18,24 @@ description: Languages, frameworks, testing tools, and release infrastructure us
 - **Framework Wrappers:**
   - **React (`@interactive-video-labs/react`):** Declarative React component with typed props and analytics callbacks
   - **Vue 3 (`@interactive-video-labs/vue`):** Vue 3 Composition API component wrapper with props and events
-  - **Angular 15+ (`@interactive-video-labs/angular`):** Angular component wrapper using `@Input()` bindings and `@Output()` emitters
+  - **Angular 19-22 (`@interactive-video-labs/angular`):** Angular component wrapper using `@Input()` bindings and `@Output()` emitters
   - **Svelte (`@interactive-video-labs/svelte`):** Reactive wrapper for Svelte and SvelteKit
 
 ## Python Backend Stack
 
-- **Storage & Models (`interactive-video-labs-core`):** Python and **SQLAlchemy** relational persistence layer for interactive video cues and lesson definitions
-- **FastAPI Adapter (`interactive-video-labs-fastapi`):** **FastAPI** routes and backend service integration for serving cues, metadata, decisions, session state, and node-transition validation
-- **Flask Adapter (`interactive-video-labs-flask`):** **Flask** HTTP endpoints for decisions, session state, and node-transition validation
+- **Storage & Models (`interactive-video-labs-core`):** Python/Pydantic models, transition validation, decision ledger reconstruction, async SQLAlchemy storage, stream credentials, and live protocol helpers. The included ORM currently contains only the decision ledger.
+- **FastAPI Adapter (`interactive-video-labs-fastapi`):** **FastAPI** routes for decisions, session resume, transition validation, and stream-token issuance/refresh
+- **Flask Adapter (`interactive-video-labs-flask`):** **Flask** routes for decisions, session resume, transition validation, and stream-token issuance/refresh
+
+## CLI & Authoring
+
+- **Current CLI (`@interactive-video-labs/cli`):** TypeScript ESM/Commander CLI (`ivlabs`) for project scaffolding/migration, graph validation/simulation, bundle packing/diffing, backend sync, live watching, and diagnostics
+- **Studio (`interactive-video-studio`):** React/TypeScript/Vite browser application for branching segments, timed cues, graphs, validation, preview, and portable project bundles
+- **Legacy scaffolder (`ivlabs-create`):** Archived and superseded by the current CLI
 
 ## Documentation & Demo Sites
 
-- **Organization Hub & Sample Clips (`interactive-video-labs.github.io`):** Static HTML and CSS hosted on GitHub Pages with browser-playable sample video assets
+- **Generated Organization Site (`interactive-video-labs.github.io`):** GitHub Pages output generated from this Docusaurus source, with localized documentation, sample video/data assets, and static deployment files
 - **Documentation Site (`interactive-video-labs-docs`):** Built with **Docusaurus** (TypeScript + MDX) and deployed to GitHub Pages via GitHub Actions
 
 ## Workspace, CI & Release Engineering

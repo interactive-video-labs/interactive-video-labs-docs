@@ -8,6 +8,7 @@ The site explains the organization's cross-package ecosystem:
 - A framework-agnostic TypeScript core for cue-driven playback and branching
 - React, Vue 3, Angular, and Svelte UI wrappers
 - Python storage and backend packages
+- The current `ivlabs` CLI and visual Studio authoring application
 - Cross-package architecture, quickstart guides, and integration concepts
 
 The published documentation is available at
@@ -33,9 +34,9 @@ The site includes:
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 26 or newer
-- [pnpm](https://pnpm.io/) 12.29.0
+- [pnpm](https://pnpm.io/) 12.31.0
 
-The repository declares `pnpm@12.29.0` in
+The repository declares `pnpm@12.31.0` in
 [`package.json`](package.json), and the CI workflows use the same pnpm and Node.js
 versions.
 
@@ -43,7 +44,7 @@ If pnpm is not installed, enable it through Corepack:
 
 ```bash
 corepack enable
-corepack prepare pnpm@12.29.0 --activate
+corepack prepare pnpm@12.31.0 --activate
 ```
 
 ## Local Development
@@ -93,6 +94,7 @@ The English source documentation lives in [`docs/`](docs/):
 | `docs/core/` | Core engine concepts and capabilities |
 | `docs/wrappers/` | Frontend framework wrapper guidance |
 | `docs/backend/` | Python storage and backend integration |
+| `docs/tooling/` | Current CLI, scaffolding, and Studio authoring guides |
 | `docs/contributing/` | Contribution boundaries and repository guidance |
 
 The docs sidebar is configured in [`sidebars.ts`](sidebars.ts). Update that file

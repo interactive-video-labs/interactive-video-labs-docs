@@ -1,0 +1,33 @@
+---
+title: Python Backend
+sidebar_label: Python Backend
+description: Backend services and Python integrations for Interactive Video Labs.
+---
+
+# Python Backend
+
+Use the Python backend packages to serve interactive video data, manage decisions and session state, validate node transitions, and integrate with web services.
+
+## Backend Packages & Resources
+
+* **Backend Core:** [interactive-video-backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core) ([PyPI](https://pypi.org/project/interactive-video-labs-core/)) — Framework-agnostic Python models, transition validation, decision ledger reconstruction, async SQLAlchemy storage, stream credentials, and live protocol helpers
+* **FastAPI Adapter:** [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) — FastAPI HTTP endpoints for decisions, session resume, transition validation, and stream-token issuance/refresh
+* **Flask Adapter:** [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) ([PyPI](https://pypi.org/project/interactive-video-labs-flask/)) — Flask HTTP endpoints for decisions, session resume, transition validation, and stream-token issuance/refresh
+* **Quickstart:** See [Quickstart](/docs/getting-started/quickstart) for setup steps
+
+## Choosing a Python Framework
+
+* **FastAPI (`interactive-video-labs-fastapi`):** Best for async/ASGI workflows, Pydantic 2.x validation, and request-scoped async SQLAlchemy sessions.
+* **Flask (`interactive-video-labs-flask`):** Best for WSGI/Flask services. Async views use a NullPool engine and create core tables on first request; use a persistent database URL for production.
+
+## Core vs. Framework Adapter
+
+`interactive-video-labs-core` is framework-independent. Its included SQLAlchemy ORM schema currently contains only the `ivl_decision_ledger` decision table. Cue and lesson persistence remain application-owned unless your service adds its own models.
+
+The FastAPI and Flask packages wrap core models and storage with HTTP routes. They do not provide WebSocket room management. Applications that use the core live protocol models/helpers must add host-owned authentication, room membership, WebSocket handlers, ledger loading, and broadcasting.
+
+The Python package name is `interactive-video-labs-core`, but the import package is `interactive_video_backend_core`. The FastAPI and Flask import packages are `interactive_video_labs_fastapi` and `interactive_video_labs_flask`.
+
+## Where to Find Endpoint & Schema Details
+
+Check each repository's README (`interactive-video-labs-fastapi` and `interactive-video-labs-flask`) for exact installation commands, configuration options, and endpoint schemas.

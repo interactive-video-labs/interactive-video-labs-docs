@@ -15,7 +15,17 @@ const sidebars: SidebarsConfig = {
     'core/index',
     'wrappers/index',
     'backend/index',
-    'contributing/index',
+    {
+      type: 'category',
+      label: 'CLI & Studio',
+      items: ['tooling/cli', 'tooling/studio'],
+    },
+    {
+      type: 'category',
+      label: 'Contributing',
+      link: { type: 'doc', id: 'contributing/index' },
+      items: ['contributing/versioning'],
+    },
   ],
 };
 

@@ -6,5 +6,13 @@
   "sidebar.docsSidebar.category.Overview": {
     "message": "نظرة عامة",
     "description": "The label for category 'Overview' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Contributing": {
+    "message": "المساهمة",
+    "description": "The label for category 'Contributing' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.doc.contributing/versioning": {
+    "message": "إدارة الإصدارات",
+    "description": "The label for doc 'contributing/versioning' in sidebar 'docsSidebar'"
   }
 }

@@ -6,5 +6,13 @@
   "sidebar.docsSidebar.category.Overview": {
     "message": "Vue d'ensemble",
     "description": "The label for category 'Overview' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Contributing": {
+    "message": "Contribuer",
+    "description": "The label for category 'Contributing' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.doc.contributing/versioning": {
+    "message": "Gestion des versions",
+    "description": "The label for doc 'contributing/versioning' in sidebar 'docsSidebar'"
   }
 }

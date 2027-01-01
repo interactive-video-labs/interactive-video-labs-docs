@@ -1,0 +1,29 @@
+{
+  "docsSidebar": [
+    {
+      "type": "category",
+      "label": "Overview",
+      "link": {
+        "type": "doc",
+        "id": "overview/overview"
+      },
+      "items": [
+        "overview/architecture",
+        "overview/tech-stack"
+      ]
+    },
+    "getting-started/quickstart",
+    "core/index",
+    "wrappers/index",
+    "backend/index",
+    {
+      "type": "category",
+      "label": "CLI & Studio",
+      "items": [
+        "tooling/cli",
+        "tooling/studio"
+      ]
+    },
+    "contributing/index"
+  ]
+}

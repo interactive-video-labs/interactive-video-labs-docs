@@ -1,0 +1,25 @@
+---
+title: Backend Python
+sidebar_label: Backend Python
+description: Servicios backend e integraciones Python para Interactive Video Labs.
+---
+
+# Backend Python
+
+Usa los paquetes backend de Python para servir datos de vídeo interactivo, gestionar decisiones y estado de sesión, validar transiciones de nodos e integrarte con servicios web.
+
+## Paquetes y recursos backend
+
+* **Núcleo backend / almacenamiento:** [interactive-video-backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core) — Núcleo backend Python independiente de frameworks y adaptadores de almacenamiento para sincronizar el estado de vídeo interactivo, registros de decisiones y analítica con `@interactive-video-labs/core`
+* **Adaptador FastAPI:** [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) — Endpoints HTTP de FastAPI para decisiones, estado de sesión y validación de transición de nodos, respaldados por SQLAlchemy 2.x
+* **Adaptador Flask:** [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) — Endpoints HTTP de Flask para decisiones, estado de sesión y validación de transición de nodos
+* **Inicio rápido:** Consulta [Inicio rápido](/docs/getting-started/quickstart) para conocer los pasos de configuración
+
+## Cómo elegir un framework Python
+
+* **FastAPI (`interactive-video-labs-fastapi`):** Ideal cuando quieres flujos async/ASGI, validación con Pydantic 2.x y sesiones de base de datos async con alcance de solicitud mediante SQLAlchemy 2.x.
+* **Flask (`interactive-video-labs-flask`):** Ideal cuando integras un servicio Python basado en WSGI o Flask que necesita endpoints de decisiones, estado de sesión y validación de transición de nodos.
+
+## Dónde consultar los detalles de endpoints y esquemas
+
+Consulta el README de cada repositorio (`interactive-video-labs-fastapi` y `interactive-video-labs-flask`) para conocer los comandos exactos de instalación, las opciones de configuración y los esquemas de endpoints.

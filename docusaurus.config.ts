@@ -51,10 +51,12 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: 'docs',
-          editUrl: ({locale, docPath}) => {
+          editUrl: ({locale, docPath, version}) => {
             const sourcePath =
-              locale === 'en'
-                ? `docs/${docPath}`
+              locale === 'en' || version !== 'current'
+                ? version === 'current'
+                  ? `docs/${docPath}`
+                  : `versioned_docs/version-${version}/${docPath}`
                 : `i18n/${locale}/docusaurus-plugin-content-docs/current/${docPath}`;
 
             return `https://github.com/interactive-video-labs/interactive-video-labs-docs/tree/main/${sourcePath}`;
@@ -84,7 +86,12 @@ const config: Config = {
           label: 'Docs',
         },
         {
-          href: 'https://interactive-video-labs.github.io/demo',
+          type: 'docsVersionDropdown',
+          position: 'right',
+          dropdownActiveClassDisabled: true,
+        },
+        {
+          href: 'https://github.com/interactive-video-labs/demo',
           label: 'Demos',
           position: 'left',
         },
@@ -159,7 +166,7 @@ const config: Config = {
           items: [
             {
               label: 'Interactive Video Labs Demos',
-              href: 'https://interactive-video-labs.github.io/demo',
+              href: 'https://github.com/interactive-video-labs/demo',
             },
             {
               label: 'GitHub Organization',

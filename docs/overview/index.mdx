@@ -49,23 +49,23 @@ This documentation site focuses on **cross-package architecture, concepts, end-t
 <EcosystemCard
   title="Frontend Framework Wrappers"
   pkg="@interactive-video-labs/react · @interactive-video-labs/vue · @interactive-video-labs/angular · @interactive-video-labs/svelte"
-  description="Declarative, type-safe UI components for React, Vue 3, Angular (15+), and Svelte."
+  description="Declarative/action-based UI integrations for React, Vue 3, Angular 19-22, and Svelte."
   href="/docs/wrappers"
 />
 
 <EcosystemCard
   title="Python Backend & Storage"
   pkg="interactive-video-labs-core · interactive-video-labs-fastapi"
-  description="Python, SQLAlchemy, and FastAPI packages for cue persistence, lesson metadata, and playback APIs."
+  description="Python/Pydantic models, decision ledger storage, stream credentials, live protocol helpers, and FastAPI/Flask HTTP adapters."
   href="/docs/backend"
 />
 
 ## Key Capabilities
 
 - **Cue & Subtitle Triggers:** Coordinate time-based and speech/subtitle cue triggers for interactive video moments.
-- **Multi-Framework Support:** Use the framework-agnostic core directly or integrate via React, Vue 3, Angular (15+), or Svelte wrappers.
+- **Multi-Framework Support:** Use the framework-agnostic core directly or integrate via React, Vue 3, Angular 19-22, or Svelte wrappers.
 - **Playback, Decisions & Session Controls:** Work with core playback and state methods (such as `play`, `pause`, `getState`, `loadCues`, `getDecisionHistory`, `clearDecisionHistory`, `syncToLive`, `sendLiveSyncMessage`, `setLocale`, and `loadTranslations`).
-- **Backend Persistence & APIs:** Store cues and lesson metadata with SQLAlchemy and expose backend endpoints via FastAPI.
+- **Backend Persistence & APIs:** Store decision ledger/session state with core SQLAlchemy models and expose HTTP endpoints via FastAPI or Flask. Cue and lesson persistence remain application-owned.
 - **Sample Clips & Demos:** Explore sample lesson and interaction clips hosted through the organization site.
 
 ## Where to Go Next
@@ -73,4 +73,5 @@ This documentation site focuses on **cross-package architecture, concepts, end-t
 - **Architecture:** Read [Architecture](/docs/overview/architecture) to see how the TypeScript core, wrappers, and Python backend fit together.
 - **Tech Stack:** Check [Tech Stack](/docs/overview/tech-stack) for build tools, test runners, package managers, and CI workflows.
 - **Quickstart:** Jump to [Quickstart](/docs/getting-started/quickstart) to install packages and run your first integration.
+- **CLI & Studio:** Use the [current CLI](/docs/tooling/cli) for scaffolding and graph/bundle workflows, and [Studio](/docs/tooling/studio) for visual authoring.
 - **Demos & Hub:** Visit [interactive-video-labs.github.io](https://interactive-video-labs.github.io/) for the organization hub and sample assets.

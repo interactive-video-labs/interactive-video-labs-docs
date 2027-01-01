@@ -14,9 +14,10 @@ import TabItem from '@theme/TabItem';
 ## Architectural Layers
 
 - **Core Engine (`@interactive-video-labs/core`)**: A zero-dependency TypeScript engine (ESM and CJS) that acts as the central controller for playback, cues, interactions, branching segments, decision persistence, live session sync, localization, and debugging.
-- **Frontend Framework Wrappers**: Thin, declarative UI integrations for **React** (`@interactive-video-labs/react`), **Vue 3** (`@interactive-video-labs/vue`), **Angular 15+** (`@interactive-video-labs/angular`), and **Svelte** (`@interactive-video-labs/svelte`) that bind framework props, events, and callbacks to the underlying core engine.
-- **Python Backend & Storage**: Relational cue and lesson persistence via `interactive-video-labs-core` (Python and SQLAlchemy) paired with HTTP endpoints for decisions, session state, and node-transition validation via `interactive-video-labs-fastapi` and `interactive-video-labs-flask`.
-- **Hub & Sample Demos (`interactive-video-labs.github.io`)**: Hosts organization documentation links, sample video assets, and browser demos.
+- **Frontend Framework Wrappers**: Thin UI integrations for **React** (`@interactive-video-labs/react`), **Vue 3** (`@interactive-video-labs/vue`), **Angular 19-22** (`@interactive-video-labs/angular`), and **Svelte** (`@interactive-video-labs/svelte`) that bind framework props, events, and callbacks to the underlying core engine.
+- **Python Backend & Storage**: Framework-independent Python models, transition validation, decision ledger reconstruction, async SQLAlchemy storage, stream credentials, and live protocol helpers via `interactive-video-labs-core`; HTTP adapters via `interactive-video-labs-fastapi` and `interactive-video-labs-flask`.
+- **CLI & Studio**: The current `ivlabs` CLI scaffolds/migrates projects and operates graphs/bundles/backends; Interactive Video Studio provides browser-based branching authoring and preview.
+- **Hub & Generated Site (`interactive-video-labs.github.io`)**: GitHub Pages output generated from this documentation source, plus sample video/data assets. It is not the documentation source repository.
 
 ## Core Engine Internals
 
@@ -36,7 +37,7 @@ Inside `@interactive-video-labs/core`, responsibilities are divided across focus
 2. **Play & Evaluate Cues**: As video playback advances, the cue handler monitors timestamps and subtitle cues and emits `CUE_TRIGGERED` when a cue fires.
 3. **Pause & Interact**: When a cue requires input, the state machine transitions into `waitingForInteraction`, and the interaction manager presents the prompt (choice, text, or segment change).
 4. **Persist & Branch**: Viewer responses emit `INTERACTION_COMPLETED`, record decisions through the configured decision adapter (locally, remotely, or in memory), and—when branching—let the segment manager transition to the target video segment.
-5. **Sync & Persist Backend State**: Applications can sync live sessions across participants and persist cues, lesson definitions, or decision/session state through SQLAlchemy models and FastAPI or Flask backend endpoints.
+5. **Sync & Persist Backend State**: Applications can sync live sessions across participants and persist decision/session state through core SQLAlchemy models and FastAPI or Flask endpoints. The core ORM currently includes only the decision ledger; cue and lesson persistence remain application-owned.
 
 :::note Repository & Docs Boundaries
 Keep low-level API signatures, build steps, and per-package developer guides in each package repository (such as `interactive-video-core`), while using this docs site for cross-package architecture, workflows, and integration guides.
@@ -48,7 +49,7 @@ Keep low-level API signatures, build steps, and per-package developer guides in 
   <TabItem value="react-vue" label="React & Vue 3" default>
     <code>@interactive-video-labs/react</code> provides a declarative React component with typed props and analytics callbacks, while <code>@interactive-video-labs/vue</code> wraps the engine in a Vue 3 Composition API component with props and events.
   </TabItem>
-  <TabItem value="angular-svelte" label="Angular 15+ & Svelte">
+  <TabItem value="angular-svelte" label="Angular 19-22 & Svelte">
     <code>@interactive-video-labs/angular</code> exposes Angular <code>@Input()</code> bindings and <code>@Output()</code> emitters, and <code>@interactive-video-labs/svelte</code> provides a reactive wrapper for Svelte and SvelteKit.
   </TabItem>
   <TabItem value="plain-js" label="Plain JS / Core">

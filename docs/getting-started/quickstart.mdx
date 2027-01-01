@@ -43,17 +43,17 @@ Select a single package tab below, then choose your package manager (`pnpm`, `np
 <Tabs groupId="react-pm">
   <TabItem value="pnpm" label="pnpm" default>
     ```bash
-    pnpm add @interactive-video-labs/react @interactive-video-labs/core
+    pnpm add @interactive-video-labs/react @interactive-video-labs/core react react-dom
     ```
   </TabItem>
   <TabItem value="npm" label="npm">
     ```bash
-    npm install @interactive-video-labs/react @interactive-video-labs/core
+    npm install @interactive-video-labs/react @interactive-video-labs/core react react-dom
     ```
   </TabItem>
   <TabItem value="yarn" label="yarn">
     ```bash
-    yarn add @interactive-video-labs/react @interactive-video-labs/core
+    yarn add @interactive-video-labs/react @interactive-video-labs/core react react-dom
     ```
   </TabItem>
 </Tabs>
@@ -63,22 +63,22 @@ Select a single package tab below, then choose your package manager (`pnpm`, `np
 <Tabs groupId="vue-pm">
   <TabItem value="pnpm" label="pnpm" default>
     ```bash
-    pnpm add @interactive-video-labs/vue @interactive-video-labs/core
+    pnpm add @interactive-video-labs/vue @interactive-video-labs/core vue
     ```
   </TabItem>
   <TabItem value="npm" label="npm">
     ```bash
-    npm install @interactive-video-labs/vue @interactive-video-labs/core
+    npm install @interactive-video-labs/vue @interactive-video-labs/core vue
     ```
   </TabItem>
   <TabItem value="yarn" label="yarn">
     ```bash
-    yarn add @interactive-video-labs/vue @interactive-video-labs/core
+    yarn add @interactive-video-labs/vue @interactive-video-labs/core vue
     ```
   </TabItem>
 </Tabs>
 
-#### Angular 15+ Wrapper (`@interactive-video-labs/angular`)
+#### Angular 19-22 Wrapper (`@interactive-video-labs/angular`)
 
 <Tabs groupId="angular-pm">
   <TabItem value="pnpm" label="pnpm" default>
@@ -103,17 +103,17 @@ Select a single package tab below, then choose your package manager (`pnpm`, `np
 <Tabs groupId="svelte-pm">
   <TabItem value="pnpm" label="pnpm" default>
     ```bash
-    pnpm add @interactive-video-labs/svelte @interactive-video-labs/core
+    pnpm add @interactive-video-labs/svelte @interactive-video-labs/core svelte
     ```
   </TabItem>
   <TabItem value="npm" label="npm">
     ```bash
-    npm install @interactive-video-labs/svelte @interactive-video-labs/core
+    npm install @interactive-video-labs/svelte @interactive-video-labs/core svelte
     ```
   </TabItem>
   <TabItem value="yarn" label="yarn">
     ```bash
-    yarn add @interactive-video-labs/svelte @interactive-video-labs/core
+    yarn add @interactive-video-labs/svelte @interactive-video-labs/core svelte
     ```
   </TabItem>
 </Tabs>
@@ -155,13 +155,11 @@ Select a single package tab below, then choose your package manager (`pnpm`, `np
 <Tabs groupId="py-flask-pm">
   <TabItem value="pip" label="pip" default>
     ```bash
-    # Verify exact package name in interactive-video-labs-flask README
     pip install interactive-video-labs-flask
     ```
   </TabItem>
   <TabItem value="poetry" label="Poetry">
     ```bash
-    # Verify exact package name in interactive-video-labs-flask README
     poetry add interactive-video-labs-flask
     ```
   </TabItem>
@@ -169,41 +167,36 @@ Select a single package tab below, then choose your package manager (`pnpm`, `np
 
 ## 2. Initialize `IVLabsPlayer` (TypeScript Core)
 
-Create an `IVLabsPlayer` instance with a target container, video URL, decision adapter, and cue definitions, then subscribe to events and call `init()`.
+Create an `IVLabsPlayer` instance with a target container ID and player configuration. The constructor initializes the player; call `play()` when your application is ready to start playback.
 
 ```ts
 import { IVLabsPlayer, LocalStorageDecisionAdapter } from '@interactive-video-labs/core';
 
-const player = new IVLabsPlayer({
-  container: '#player',
-  videoUrl: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+const player = new IVLabsPlayer('player', {
+  videoUrl: 'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
   decisionAdapter: new LocalStorageDecisionAdapter(),
   cues: [
     {
       id: 'path-select',
       time: 15,
-      type: 'choice-video-segment-change',
-      question: 'Which walkthrough would you like to see?',
-      options: [
-        {
-          level: 'Beginner',
-          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+      payload: {
+        interaction: {
+          type: 'choice-video-segment-change',
+          question: 'Which walkthrough would you like to see?',
+          options: [
+            {
+              level: 'Beginner',
+              video: 'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
+            },
+            {
+              level: 'Advanced',
+              video: 'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
+            },
+          ],
         },
-        {
-          level: 'Advanced',
-          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4)',
-        },
-      ],
+      },
     },
   ],
 });
 
-player.on('CUE_TRIGGERED', (payload) => {
-  console.log('Cue triggered:', payload);
-});
-
-player.on('INTERACTION_COMPLETED', (payload) => {
-  console.log('Interaction completed:', payload);
-});
-
-await player.init();
+player.play();

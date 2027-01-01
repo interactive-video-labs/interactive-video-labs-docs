@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ## Capas arquitectónicas
 
 - **Motor principal (`@interactive-video-labs/core`)**: Un motor TypeScript sin dependencias (ESM y CJS) que actúa como controlador central de la reproducción, las señales, las interacciones, los segmentos ramificados, la persistencia de decisiones, la sincronización de sesiones en vivo, la localización y la depuración.
-- **Adaptadores para frameworks frontend**: Integraciones ligeras y declarativas para **React** (`@interactive-video-labs/react`), **Vue 3** (`@interactive-video-labs/vue`), **Angular 15+** (`@interactive-video-labs/angular`) y **Svelte** (`@interactive-video-labs/svelte`) que vinculan propiedades, eventos y callbacks del framework con el motor principal.
+- **Adaptadores para frameworks frontend**: Integraciones ligeras y declarativas para **React** (`@interactive-video-labs/react`), **Vue 3** (`@interactive-video-labs/vue`), **Angular 19-22** (`@interactive-video-labs/angular`) y **Svelte** (`@interactive-video-labs/svelte`) que vinculan propiedades, eventos y callbacks del framework con el motor principal.
 - **Backend y almacenamiento en Python**: Persistencia relacional de señales y lecciones mediante `interactive-video-labs-core` (Python y SQLAlchemy), junto con endpoints HTTP para decisiones, estado de sesión y validación de transición de nodos mediante `interactive-video-labs-fastapi` y `interactive-video-labs-flask`.
 - **Centro y demos de muestra (`interactive-video-labs.github.io`)**: Aloja enlaces de documentación de la organización, recursos de vídeo de muestra y demos en el navegador.
 
@@ -48,7 +48,7 @@ Mantén las firmas de API de bajo nivel, los pasos de compilación y las guías 
   <TabItem value="react-vue" label="React y Vue 3" default>
     <code>@interactive-video-labs/react</code> proporciona un componente React declarativo con propiedades tipadas y callbacks de analítica, mientras que <code>@interactive-video-labs/vue</code> encapsula el motor en un componente Vue 3 con Composition API, propiedades y eventos.
   </TabItem>
-  <TabItem value="angular-svelte" label="Angular 15+ y Svelte">
+  <TabItem value="angular-svelte" label="Angular 19-22 y Svelte">
     <code>@interactive-video-labs/angular</code> expone enlaces <code>@Input()</code> de Angular y emisores <code>@Output()</code>, mientras que <code>@interactive-video-labs/svelte</code> proporciona un adaptador reactivo para Svelte y SvelteKit.
   </TabItem>
   <TabItem value="plain-js" label="JavaScript puro / Motor">

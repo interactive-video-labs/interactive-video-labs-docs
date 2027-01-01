@@ -1,0 +1,25 @@
+---
+title: Python பின்புலம்
+sidebar_label: Python பின்புலம்
+description: Interactive Video Labs-க்கான பின்புல சேவைகள் மற்றும் Python ஒருங்கிணைப்புகள்.
+---
+
+# Python பின்புலம்
+
+ஊடாடும் வீடியோ தரவை வழங்க, முடிவுகள் மற்றும் அமர்வு நிலையை நிர்வகிக்க, கணு மாற்றங்களை சரிபார்க்க மற்றும் இணைய சேவைகளுடன் ஒருங்கிணைக்க Python பின்புல தொகுப்புகளைப் பயன்படுத்துங்கள்.
+
+## பின்புல தொகுப்புகள் மற்றும் வளங்கள்
+
+* **பின்புல மையம் / சேமிப்பு:** [interactive-video-backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core) — `@interactive-video-labs/core`-உடன் ஊடாடும் வீடியோ நிலை, முடிவு பதிவுகள் மற்றும் பகுப்பாய்வுகளை ஒத்திசைக்கும் கட்டமைப்பு-சார்பற்ற Python பின்புல மையம் மற்றும் சேமிப்பு மாற்றிகள்
+* **FastAPI மாற்றி:** [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) — SQLAlchemy 2.x மூலம் முடிவுகள், அமர்வு நிலை மற்றும் கணு மாற்ற சரிபார்ப்புக்கான FastAPI HTTP முடிவுப்புள்ளிகள்
+* **Flask மாற்றி:** [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) — முடிவுகள், அமர்வு நிலை மற்றும் கணு மாற்ற சரிபார்ப்புக்கான Flask HTTP முடிவுப்புள்ளிகள்
+* **விரைவு தொடக்கம்:** அமைப்பு படிகளுக்கு [விரைவு தொடக்கம்](/docs/getting-started/quickstart) பார்க்கவும்
+
+## Python கட்டமைப்பை எவ்வாறு தேர்வு செய்வது
+
+* **FastAPI (`interactive-video-labs-fastapi`)**: async/ASGI ஓட்டங்கள், Pydantic 2.x சரிபார்ப்பு மற்றும் SQLAlchemy 2.x மூலம் கோரிக்கை-அளவு async தரவுத்தள அமர்வுகள் தேவைப்படும்போது சிறந்தது.
+* **Flask (`interactive-video-labs-flask`)**: முடிவு, அமர்வு நிலை மற்றும் கணு மாற்ற சரிபார்ப்பு முடிவுப்புள்ளிகள் தேவைப்படும் WSGI அல்லது Flask அடிப்படையிலான Python சேவையுடன் ஒருங்கிணைக்கும்போது சிறந்தது.
+
+## முடிவுப்புள்ளி மற்றும் schema விவரங்கள் எங்கே கிடைக்கும்
+
+துல்லியமான நிறுவல் commands, அமைப்பு விருப்பங்கள் மற்றும் முடிவுப்புள்ளி schemas பற்றி ஒவ்வொரு களஞ்சியத்தின் README (`interactive-video-labs-fastapi` மற்றும் `interactive-video-labs-flask`) பார்க்கவும்.

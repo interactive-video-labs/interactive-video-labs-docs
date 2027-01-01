@@ -1,0 +1,63 @@
+---
+title: Gestion des versions
+sidebar_label: Gestion des versions
+description: Politique SemVer et flux de travail des versions de documentation Docusaurus.
+---
+
+# Gestion des versions
+
+Interactive Video Labs utilise deux systèmes de gestion des versions distincts :
+
+1. Les **versions logicielles** utilisent le versionnage sémantique (SemVer).
+2. Les **versions de documentation** représentent les lignes de publication prises en charge du produit.
+
+Ce dépôt de documentation ne publie pas les SDK, lecteurs, API ou packages backend. Ces packages conservent leurs propres versions de publication dans leurs dépôts. La `version` du `package.json` de ce site de documentation est la version du site, et non la version d’un produit.
+
+## SemVer logiciel
+
+Chaque package publié indépendamment suit SemVer :
+
+- **Major** (`2.0.0`) : changements incompatibles ou ruptures.
+- **Minor** (`1.4.0`) : fonctionnalités compatibles avec les versions précédentes.
+- **Patch** (`1.4.1`) : corrections compatibles avec les versions précédentes.
+- **Pre-release** (`2.0.0-beta.1`) : version instable destinée aux tests.
+
+Les dépôts de chaque package sont responsables de leur automatisation de publication, de leur journal des modifications et de leur politique de compatibilité. Un package ne doit pas changer sa version major uniquement parce que le site de documentation a changé.
+
+## Versions de documentation
+
+Le répertoire `docs/` de Docusaurus est la documentation **actuelle/suivante**. Elle décrit le comportement à venir et peut changer avant une publication.
+
+`versioned_docs/` contient des instantanés des lignes de publication prises en charge du produit. La documentation versionnée doit être créée pour une ligne de publication dont les utilisateurs ont encore besoin, et non pour chaque version patch.
+
+Exemples :
+
+- `1.x` peut couvrir la ligne de publication 1.x prise en charge.
+- `2.x` peut couvrir la ligne de publication 2.x prise en charge.
+- `2.1` peut être utilisé lorsque le comportement 2.1 doit rester distinct de 2.2.
+
+Le premier instantané de documentation de ce dépôt est `0.1.0`. Il a été créé à partir de la documentation existante lorsque le flux de travail de versionnage a été activé.
+
+## Créer une version de documentation
+
+Lorsqu’une nouvelle ligne de publication prise en charge est prête :
+
+1. Vérifie que `docs/` représente cette ligne de publication.
+2. Exécute :
+
+   ```bash
+   pnpm docusaurus docs:version <release-line>
+   ```
+
+   Par exemple :
+
+   ```bash
+   pnpm docusaurus docs:version 1.x
+   ```
+
+3. Vérifie que `versions.json` contient la nouvelle version.
+4. Vérifie que `versioned_docs/version-<release-line>/` et `versioned_sidebars/version-<release-line>-sidebars.json` ont été créés.
+5. Mets à jour les traductions de la nouvelle version lorsque la documentation traduite est maintenue.
+6. Exécute `pnpm run typecheck` et `pnpm run build`.
+
+Ne crée pas une nouvelle version Docusaurus pour chaque publication patch. Les publications patch mettent généralement à jour la documentation existante de la ligne de publication. Les corrections d’une page versionnée sont autorisées lorsqu’elles corrigent une erreur ; n’ajoute pas de comportement non publié à une version figée.

@@ -1,0 +1,25 @@
+---
+title: الواجهة الخلفية Python
+sidebar_label: الواجهة الخلفية Python
+description: خدمات الواجهة الخلفية وتكاملات Python لـ Interactive Video Labs.
+---
+
+# الواجهة الخلفية Python
+
+استخدم حزم الواجهة الخلفية Python لتقديم بيانات الفيديو التفاعلي وإدارة القرارات وحالة الجلسة والتحقق من انتقال العقد والتكامل مع خدمات الويب.
+
+## حزم ومصادر الواجهة الخلفية
+
+* **نواة الواجهة الخلفية / التخزين:** [interactive-video-backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core) — نواة خلفية Python مستقلة عن أطر العمل ومحولات تخزين لمزامنة حالة الفيديو التفاعلي وسجلات القرارات والتحليلات مع `@interactive-video-labs/core`
+* **محول FastAPI:** [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) — نقاط نهاية HTTP لـ FastAPI للقرارات وحالة الجلسة والتحقق من انتقال العقد مدعومة بـ SQLAlchemy 2.x
+* **محول Flask:** [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) — نقاط نهاية HTTP لـ Flask للقرارات وحالة الجلسة والتحقق من انتقال العقد
+* **البدء السريع:** راجع [البدء السريع](/docs/getting-started/quickstart) لمعرفة خطوات الإعداد
+
+## كيفية اختيار إطار عمل Python
+
+* **FastAPI (`interactive-video-labs-fastapi`)**: الأفضل عندما تريد مسارات async/ASGI والتحقق باستخدام Pydantic 2.x وجلسات قاعدة بيانات async بنطاق الطلب عبر SQLAlchemy 2.x.
+* **Flask (`interactive-video-labs-flask`)**: الأفضل عند دمج خدمة Python مبنية على WSGI أو Flask تحتاج إلى نقاط نهاية للقرارات وحالة الجلسة والتحقق من انتقال العقد.
+
+## أين تجد تفاصيل نقاط النهاية والمخططات
+
+راجع README لكل مستودع (`interactive-video-labs-fastapi` و`interactive-video-labs-flask`) لمعرفة أوامر التثبيت الدقيقة وخيارات الإعداد ومخططات نقاط النهاية.

@@ -1,0 +1,25 @@
+---
+title: Motor principal
+sidebar_label: Motor principal
+description: Descripción general del motor TypeScript independiente de frameworks @interactive-video-labs/core, su máquina de estados, señales, ramificación de segmentos, adaptadores de decisiones y eventos.
+---
+
+# Motor principal
+
+El motor principal (`@interactive-video-labs/core`) es un SDK TypeScript sin dependencias que coordina la reproducción de vídeo interactivo, las señales, las interacciones del estudiante, los segmentos de vídeo ramificados, la persistencia de decisiones, la sincronización de sesiones en vivo, la localización y la telemetría en todo el ecosistema **Interactive Video Labs**.
+
+## Subsistemas principales
+
+- **Controlador del reproductor (`IVLabsPlayer`):** Orquesta la inicialización, la reproducción de vídeo, la evaluación de señales, la gestión de interacciones y los hooks de analítica en adaptadores de frameworks o configuraciones HTML/JS simples.
+- **Máquina de estados del reproductor:** Realiza un seguimiento de estados explícitos del reproductor (como `idle`, `playing` y `waitingForInteraction`) para que las capas de interfaz de usuario y los listeners de eventos respondan de forma predecible cuando la reproducción se pausa para recibir información del espectador.
+- **Gestor de señales y generación de señales de subtítulos:** Evalúa señales temporales durante la reproducción y compara señales con el texto de los subtítulos, conservando las marcas de tiempo configuradas para las señales que no están vinculadas a subtítulos.
+- **Gestor de interacciones:** Presenta y procesa interacciones del espectador, incluidas solicitudes de opción, entradas de texto y cambios de segmento de vídeo ramificado (`choice-video-segment-change`).
+- **Gestor de segmentos:** Cambia sin problemas entre segmentos de vídeo o rutas de recorrido (como clips para principiantes, intermedios o avanzados) y reanuda la línea de tiempo de la lección sin salir del reproductor.
+- **Adaptadores de decisiones y sincronización:** Desacopla el almacenamiento de decisiones y la reproducción entre varios participantes mediante `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter` (o adaptadores personalizados), y la sincronización en vivo mediante un adaptador conectable o `WebSocketSyncTransport`.
+- **Analítica, localización y depurador de línea temporal:** Emite eventos estructurados del ciclo de vida y de interacción (`PLAYER_LOADED`, `VIDEO_STARTED`, `VIDEO_PAUSED`, `VIDEO_ENDED`, `CUE_TRIGGERED`, `INTERACTION_COMPLETED`, `ERROR`), admite diccionarios de traducción y locales, y ofrece un depurador de línea temporal opcional con vistas de estado y transición de segmentos y exportación de registros JSON.
+
+## Repositorio y referencias
+
+- **Repositorio del motor principal:** [interactive-video-core](https://github.com/interactive-video-labs/interactive-video-core)
+- **README del SDK principal:** [README del SDK principal](https://github.com/interactive-video-labs/interactive-video-core#readme)
+- **Inicio rápido:** Consulta [Inicio rápido](/docs/getting-started/quickstart) para instalar e inicializar los paquetes.

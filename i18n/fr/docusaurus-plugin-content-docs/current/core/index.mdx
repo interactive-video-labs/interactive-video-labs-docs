@@ -1,25 +1,38 @@
 ---
 title: Moteur principal
 sidebar_label: Moteur principal
-description: Présentation du moteur TypeScript indépendant du framework @interactive-video-labs/core, de sa machine à états, de ses repères, de sa ramification de segments, de ses adaptateurs de décisions et de ses événements.
+description: Vue d'ensemble du moteur TypeScript @interactive-video-labs/core, de la machine à états, des cues, du branching, des adaptateurs de décision, de la synchro en direct et de la protection de flux.
 ---
 
 # Moteur principal
 
-Le moteur principal (`@interactive-video-labs/core`) est un SDK TypeScript sans dépendances qui coordonne la lecture vidéo interactive, les repères, les interactions de l'apprenant, les segments vidéo ramifiés, la persistance des décisions, la synchronisation des sessions en direct, la localisation et la télémétrie dans tout l'écosystème **Interactive Video Labs**.
+Le moteur principal (`@interactive-video-labs/core` `0.4.0`) est un SDK TypeScript sans dépendance coordonnant lecture interactive, cues, segments ramifiés, persistance des décisions, synchronisation en direct, localisation, télémétrie et diffusion résiliente de flux signés.
 
-## Sous-systèmes principaux
+## Sous-systèmes clés
 
-- **Contrôleur du lecteur (`IVLabsPlayer`) :** Orchestre l'initialisation, la lecture vidéo, l'évaluation des repères, la gestion des interactions et les hooks d'analyse dans les adaptateurs de frameworks ou les configurations HTML/JS simples.
-- **Machine à états du lecteur :** Suit des états explicites du lecteur (comme `idle`, `playing` et `waitingForInteraction`) afin que les couches d'interface utilisateur et les listeners d'événements répondent de manière prévisible lorsque la lecture s'interrompt pour recevoir une saisie du spectateur.
-- **Gestionnaire de repères et génération de repères de sous-titres :** Évalue les repères temporels pendant la lecture et compare les repères au texte des sous-titres, tout en conservant les horodatages configurés pour les repères non liés aux sous-titres.
-- **Gestionnaire d'interactions :** Présente et traite les interactions du spectateur, notamment les invites de choix, les saisies texte et les changements de segment vidéo ramifié (`choice-video-segment-change`).
-- **Gestionnaire de segments :** Passe sans difficulté entre les segments vidéo ou les parcours (comme les extraits débutant, intermédiaire ou avancé) et reprend la chronologie de la leçon sans quitter le lecteur.
-- **Adaptateurs de décisions et de synchronisation :** Découple le stockage des décisions et la lecture entre plusieurs participants via `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter` (ou des adaptateurs personnalisés), ainsi que la synchronisation en direct via un adaptateur enfichable ou `WebSocketSyncTransport`.
-- **Analyse, localisation et débogueur de chronologie :** Émet des événements structurés de cycle de vie et d'interaction (`PLAYER_LOADED`, `VIDEO_STARTED`, `VIDEO_PAUSED`, `VIDEO_ENDED`, `CUE_TRIGGERED`, `INTERACTION_COMPLETED`, `ERROR`), prend en charge les dictionnaires de traduction et les locales, et fournit un débogueur facultatif de chronologie avec des vues d'état et de transition de segments ainsi qu'une exportation des journaux JSON.
+- **Contrôleur (`IVLabsPlayer`) :** Instancié via `new IVLabsPlayer('player-container', config)` avec nettoyage via `player.destroy()`.
+- **Machine à états :** États explicites (`idle`, `playing`, `waitingForInteraction`).
+- **Cues et sous-titres :** Cues temporels et correspondance de sous-titres.
+- **Interactions :** `choice`, `text` et `choice-video-segment-change`.
+- **Adaptateurs de décision :** `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter` et `RemoteApiDecisionAdapter` (`GET|POST|DELETE /sessions/{sessionId}/decisions`, `GET|PUT /sessions/{sessionId}/progress`).
+- **Synchro en direct :** `LiveSyncAdapter` ou `WebSocketSyncTransport`.
+- **Analytique, localisation et débogueur :** Événements structurés, dictionnaires de traduction et export JSON.
 
-## Dépôt et références
+## Protection de flux et résilience (`0.4.0`)
 
-- **Dépôt du moteur principal :** [interactive-video-core](https://github.com/interactive-video-labs/interactive-video-core)
-- **README du SDK principal :** [README du SDK principal](https://github.com/interactive-video-labs/interactive-video-core#readme)
-- **Démarrage rapide :** Consulte [Démarrage rapide](/docs/getting-started/quickstart) pour installer et initialiser les packages.
+Configurez `protection` (`PlayerProtectionConfig` / `ProtectionConfig`) pour :
+
+- **Dissuasion côté client :** `preventContextMenu`, `disableDownloadAttribute`, `disablePictureInPicture`, `blockSaveShortcut` et `watermark`.
+- **Pré-rafraîchissement :** `expiresAt`, `refreshBeforeExpiryMs` et `prefetchLeadMs`.
+- **Basculement multi-CDN :** `fallbackUrls` et `cdnCooldownMs`.
+- **Reprise `401`/`403` bornée :** `maxUnauthorizedRetries`.
+- **Hooks découplés :** `onStreamTokenExpiring`, `resolveMediaRequest` et `onProtectionEvent`.
+
+:::note Limite de sécurité
+Les mesures côté client ne remplacent pas la validation serveur des jetons, les contrôles de droits ou les DRM. Associez `protection` aux routes du [Backend Python](/docs/backend).
+:::
+
+## Références
+
+- **Dépôt :** [interactive-video-core](https://github.com/interactive-video-labs/interactive-video-core)
+- **Paquet :** [@interactive-video-labs/core sur npm](https://www.npmjs.com/package/@interactive-video-labs/core)

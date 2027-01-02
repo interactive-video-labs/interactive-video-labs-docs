@@ -1,0 +1,55 @@
+---
+title: Architecture
+sidebar_label: Architecture
+description: Comment le moteur TypeScript, les wrappers UI, les backends Python, la CLI et le studio visuel s'articulent ensemble.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Architecture
+
+**Interactive Video Labs** repose sur une architecture modulaire qui sépare l'orchestration de la lecture interactive, l'état du spectateur et la résilience de diffusion du rendu UI, de la persistance backend et des outils d'édition.
+
+## Couches architecturales
+
+- **Moteur principal (`@interactive-video-labs/core`)** : Moteur TypeScript sans dépendance (ESM et CJS) gérant lecture, cues, interactions, segments ramifiés, persistance des décisions, synchro en direct, localisation, débogage et diffusion résiliente de flux signés.
+- **Wrappers frontend** : Intégrations légères et typées pour **React**, **Vue 3**, **Angular 19–22** et **Svelte**.
+- **Backend et stockage Python** : `interactive-video-labs-core` (Python, Pydantic 2.x, SQLAlchemy 2.x) avec les adaptateurs HTTP `interactive-video-labs-fastapi` et `interactive-video-labs-flask`.
+- **CLI (`@interactive-video-labs/cli`)** : Outil `ivlabs` pour la génération de projets, migration, validation/simulation de graphes, bundles, synchro backend, surveillance WebSocket et diagnostic.
+- **Édition et démos (`interactive-video-studio`, `interactive-video-labs-demo`)** : Éditeur visuel dans le navigateur et vitrine Storybook partageant `https://interactive-video-labs.github.io/data/ivlabs-player-config.json`.
+
+## Fonctionnement interne du moteur
+
+Dans `@interactive-video-labs/core`, `IVLabsPlayer` coordonne :
+
+- **Contrôleur (`IVLabsPlayer`)** : Initialisé via `new IVLabsPlayer(containerId, playerConfig)` avec nettoyage via `destroy()`.
+- **Machine à états** : États explicites (`idle`, `playing`, `waitingForInteraction`).
+- **Gestionnaire de cues et sous-titres** : Évalue les cues temporels et liés aux sous-titres.
+- **Gestionnaire d'interactions** : Invite à choix (`choice`), saisie texte (`text`) et changement de segment (`choice-video-segment-change`).
+- **Gestionnaire de segments** : Transitions fluides entre segments ramifiés.
+- **Adaptateurs de décision et synchro en direct** : `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter`, `LiveSyncAdapter` et `WebSocketSyncTransport`.
+- **Protection de flux et résilience** : Mesures dissuasives, filigrane, pré-rafraîchissement (`prefetchLeadMs`, `refreshBeforeExpiryMs`), basculement multi-CDN (`fallbackUrls`, `cdnCooldownMs`), reprise bornée `401`/`403` (`maxUnauthorizedRetries`) et hooks (`onStreamTokenExpiring`, `resolveMediaRequest`, `onProtectionEvent`).
+
+## Flux d'exécution typique
+
+1. **Initialiser et charger** : Instanciation de `IVLabsPlayer` avec conteneur, vidéo, cues, localisation et `protection` optionnels.
+2. **Lire et évaluer les cues** : Émission de `CUE_TRIGGERED` et programmation du pré-rafraîchissement si `protection.expiresAt` est défini.
+3. **Mettre en pause et interagir** : Passage à l'état `waitingForInteraction`.
+4. **Persister et embrancher** : Émission de `INTERACTION_COMPLETED` et transition de segment.
+5. **Récupérer et basculer** : Basculement sur `fallbackUrls` en cas d'erreur réseau/timeout/`5xx` et renouvellement borné sur `401`/`403`.
+6. **Synchroniser avec le backend** : FastAPI ou Flask persiste les décisions et renvoie les jetons sérialisés avec `by_alias=True` (`expiresAt`, `fallbackUrls`).
+
+## Modèles d'intégration
+
+<Tabs>
+  <TabItem value="react-vue" label="React et Vue 3" default>
+    <code>@interactive-video-labs/react</code> expose un composant déclaratif avec ref impérative <code>InteractiveVideoHandle</code>. <code>@interactive-video-labs/vue</code> fournit un composant Composition API Vue 3 avec hooks synchronisés par <code>ref</code>.
+  </TabItem>
+  <TabItem value="angular-svelte" label="Angular 19–22 et Svelte">
+    <code>@interactive-video-labs/angular</code> expose le composant standalone <code>iv-interactive-video</code>. <code>@interactive-video-labs/svelte</code> exporte l'action <code>use:InteractiveVideo</code> avec événements DOM et <code>onPlayerReady</code>.
+  </TabItem>
+  <TabItem value="plain-js" label="JS pur / Core">
+    Importez <code>@interactive-video-labs/core</code> directement (voir <code>examples/index.html</code> dans <code>interactive-video-core</code>).
+  </TabItem>
+</Tabs>

@@ -1,0 +1,101 @@
+---
+id: quickstart
+title: விரைவுத் தொடக்கம்
+sidebar_label: விரைவுத் தொடக்கம்
+description: ivlabs CLI மூலம் திட்டத்தை உருவாக்கவும் அல்லது தொகுப்புகளை நேரடியாக நிறுவவும்.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# விரைவுத் தொடக்கம்
+
+## விருப்பம் A: `ivlabs` CLI மூலம் திட்டம் உருவாக்குதல் (பரிந்துரைக்கப்படுகிறது)
+
+```bash
+pnpm add -g @interactive-video-labs/cli
+ivlabs init
+```
+
+நேரடியாகக் கட்டளையிட:
+
+```bash
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+```
+
+மேலும் விவரங்களுக்கு [CLI (`ivlabs`)](/docs/tooling/cli) பக்கத்தைப் பார்க்கவும்.
+
+## விருப்பம் B: நேரடியாக நிறுவுதல்
+
+```bash
+pnpm add @interactive-video-labs/core
+pnpm add @interactive-video-labs/react @interactive-video-labs/core react react-dom
+pnpm add @interactive-video-labs/vue @interactive-video-labs/core vue
+pnpm add @interactive-video-labs/angular @interactive-video-labs/core
+pnpm add @interactive-video-labs/svelte @interactive-video-labs/core svelte
+```
+
+### Python தொகுப்புகள்
+
+```bash
+pip install interactive-video-labs-core
+pip install interactive-video-labs-fastapi
+pip install interactive-video-labs-flask
+```
+
+## `IVLabsPlayer`-ஐத் தொடங்குதல்
+
+```ts
+import {
+  IVLabsPlayer,
+  LocalStorageDecisionAdapter,
+} from '@interactive-video-labs/core';
+
+const player = new IVLabsPlayer('player-container', {
+  videoUrl:
+    'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
+  decisionAdapter: new LocalStorageDecisionAdapter(),
+  cues: [
+    {
+      id: 'segmentChange',
+      time: 10,
+      label: 'Segment Change',
+      payload: {
+        interaction: {
+          type: 'choice-video-segment-change',
+          title: 'Choose your path',
+          description: 'Select a video segment to jump to.',
+          question: 'Where would you like to go?',
+          options: [
+            {
+              level: 'Segment A',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-1.mp4',
+            },
+            {
+              level: 'Segment B',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-2.mp4',
+            },
+          ],
+        },
+      },
+    },
+  ],
+});
+
+player.play();
+```
+
+## Python பின்தளச் சேவையகம்
+
+```bash
+poetry run ivlabs-server
+```
+
+## அடுத்த படிகள்
+
+- [மைய இயந்திரம்](/docs/core)
+- [முன்தள ரேப்பர்கள்](/docs/wrappers)
+- [Python பின்தளம்](/docs/backend)
+- [Studio மற்றும் டெமோக்கள்](/docs/tooling/studio)

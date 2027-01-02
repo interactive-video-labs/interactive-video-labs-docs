@@ -1,0 +1,24 @@
+---
+id: tech-stack
+title: حزمة التقنيات
+sidebar_label: حزمة التقنيات
+description: اللغات وأطر العمل وأدوات الاختبار وبنية النشر المستخدمة في Interactive Video Labs.
+---
+
+# حزمة التقنيات
+
+- **المحرك الأساسي (`@interactive-video-labs/core` `0.4.0`):** TypeScript بدون تبعيات (ESM + CJS عبر **tsup**) وHTML5 `<video>` و**Vitest**.
+- **الأغلفة (متوافقة مع `^0.4.0`):**
+  - **React (`0.3.2`):** React 17+/18+ ومرجع أمري.
+  - **Vue 3 (`0.4.0`):** Composition API وأحداث محددة الأنواع.
+  - **Angular (`0.4.0`):** Angular 19–22 (`iv-interactive-video`).
+  - **Svelte (`0.4.0`):** إجراء `use:InteractiveVideo` متوافق مع Svelte 5 (Node >=18).
+- **الخلفية بلغة Python:**
+  - `interactive-video-labs-core` (`0.4.0`): Python `^3.10` و**Pydantic 2.x** و**SQLAlchemy 2.x** (async).
+  - `interactive-video-labs-fastapi` (`0.4.0`): **FastAPI** (`>=0.115`) و**Uvicorn** وأداة `ivlabs-server`.
+  - `interactive-video-labs-flask` (`0.2.0`): **Flask** (`>=3.0`, async) وأداة `ivlabs-server`.
+- **أداة CLI والاستوديو والعروض:**
+  - `@interactive-video-labs/cli` (`0.2.7`): **Commander** و**Zod** و**tsup** و**Vitest** (Node >=22).
+  - `interactive-video-studio`: **React 19** و**TypeScript** و**Vite** و**Tailwind CSS**.
+  - `interactive-video-labs-demo`: **Vite** و**Storybook 11** و**MSW** و**Playwright** و**Chromatic**.
+- **التوثيق والنشر:** **Docusaurus 3** بخمس لغات (`en`, `es`, `fr`, `ar`, `ta`) على GitHub Pages.

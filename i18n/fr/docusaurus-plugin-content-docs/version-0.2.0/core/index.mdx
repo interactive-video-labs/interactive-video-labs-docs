@@ -1,0 +1,38 @@
+---
+title: Moteur principal
+sidebar_label: Moteur principal
+description: Vue d'ensemble du moteur TypeScript @interactive-video-labs/core, de la machine à états, des cues, du branching, des adaptateurs de décision, de la synchro en direct et de la protection de flux.
+---
+
+# Moteur principal
+
+Le moteur principal (`@interactive-video-labs/core` `0.4.0`) est un SDK TypeScript sans dépendance coordonnant lecture interactive, cues, segments ramifiés, persistance des décisions, synchronisation en direct, localisation, télémétrie et diffusion résiliente de flux signés.
+
+## Sous-systèmes clés
+
+- **Contrôleur (`IVLabsPlayer`) :** Instancié via `new IVLabsPlayer('player-container', config)` avec nettoyage via `player.destroy()`.
+- **Machine à états :** États explicites (`idle`, `playing`, `waitingForInteraction`).
+- **Cues et sous-titres :** Cues temporels et correspondance de sous-titres.
+- **Interactions :** `choice`, `text` et `choice-video-segment-change`.
+- **Adaptateurs de décision :** `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter` et `RemoteApiDecisionAdapter` (`GET|POST|DELETE /sessions/{sessionId}/decisions`, `GET|PUT /sessions/{sessionId}/progress`).
+- **Synchro en direct :** `LiveSyncAdapter` ou `WebSocketSyncTransport`.
+- **Analytique, localisation et débogueur :** Événements structurés, dictionnaires de traduction et export JSON.
+
+## Protection de flux et résilience (`0.4.0`)
+
+Configurez `protection` (`PlayerProtectionConfig` / `ProtectionConfig`) pour :
+
+- **Dissuasion côté client :** `preventContextMenu`, `disableDownloadAttribute`, `disablePictureInPicture`, `blockSaveShortcut` et `watermark`.
+- **Pré-rafraîchissement :** `expiresAt`, `refreshBeforeExpiryMs` et `prefetchLeadMs`.
+- **Basculement multi-CDN :** `fallbackUrls` et `cdnCooldownMs`.
+- **Reprise `401`/`403` bornée :** `maxUnauthorizedRetries`.
+- **Hooks découplés :** `onStreamTokenExpiring`, `resolveMediaRequest` et `onProtectionEvent`.
+
+:::note Limite de sécurité
+Les mesures côté client ne remplacent pas la validation serveur des jetons, les contrôles de droits ou les DRM. Associez `protection` aux routes du [Backend Python](/docs/backend).
+:::
+
+## Références
+
+- **Dépôt :** [interactive-video-core](https://github.com/interactive-video-labs/interactive-video-core)
+- **Paquet :** [@interactive-video-labs/core sur npm](https://www.npmjs.com/package/@interactive-video-labs/core)

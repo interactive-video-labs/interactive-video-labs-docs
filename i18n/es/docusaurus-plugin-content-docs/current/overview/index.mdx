@@ -2,7 +2,7 @@
 id: overview
 title: Descripción general
 sidebar_label: Descripción general
-description: SDKs y paquetes backend modulares para crear experiencias de vídeo interactivo basadas en señales, adaptativas y ramificadas.
+description: SDKs modulares, adaptadores de frameworks, backends en Python, herramientas CLI y un estudio visual para crear experiencias de video interactivo basadas en cues, adaptativas y ramificadas.
 ---
 
 import Link from '@docusaurus/Link';
@@ -29,12 +29,12 @@ export const EcosystemCard = ({ title, pkg, description, href }) => (
 
 # Interactive Video Labs
 
-**Interactive Video Labs** es un ecosistema de código abierto compuesto por SDKs TypeScript modulares, adaptadores para frameworks de interfaz de usuario y paquetes backend de Python para convertir vídeos lineales en **experiencias interactivas basadas en señales, adaptativas y ramificadas**.
+**Interactive Video Labs** es un ecosistema de código abierto de SDKs modulares en TypeScript, adaptadores de frameworks de interfaz, paquetes de backend en Python, herramientas CLI y un estudio en el navegador para convertir el video lineal en **experiencias interactivas basadas en cues, adaptativas y ramificadas**.
 
-En lugar de tratar el vídeo únicamente como reproducción pasiva, Interactive Video Labs admite interacciones basadas en señales, seguimiento del estado del estudiante y flujos adaptativos en frontends web y servicios backend.
+En lugar de tratar el video únicamente como reproducción pasiva, Interactive Video Labs admite interacciones basadas en cues, seguimiento del estado del estudiante, sincronización de sesiones en vivo, entrega resiliente de streams firmados y flujos ramificados en frontends web y servicios backend.
 
 :::tip Alcance de este sitio de documentación
-Este sitio de documentación se centra en la **arquitectura entre paquetes, conceptos, guías de extremo a extremo y navegación del ecosistema**. Los detalles de implementación específicos de cada paquete, la configuración de desarrollo y las políticas de contribución se encuentran en el README y la documentación de cada repositorio.
+Este sitio se centra en la **arquitectura entre paquetes, los conceptos, las guías de extremo a extremo y la navegación del ecosistema**. Los detalles de API específicos de cada paquete, la configuración de desarrollo y las políticas de contribución residen en el README y la documentación de cada repositorio.
 :::
 
 ## Capas del ecosistema
@@ -42,35 +42,50 @@ Este sitio de documentación se centra en la **arquitectura entre paquetes, conc
 <EcosystemCard
   title="Motor principal"
   pkg="@interactive-video-labs/core"
-  description="Motor TypeScript sin dependencias (ESM + CJS), creado con tsup y probado con Vitest, para vídeo interactivo basado en señales."
+  description="Motor TypeScript sin dependencias (ESM + CJS) para reproducción basada en cues, gestión de estado, segmentos ramificados, adaptadores de decisión, sincronización en vivo y entrega resiliente de streams firmados."
   href="/docs/core"
 />
 
 <EcosystemCard
-  title="Adaptadores para frameworks frontend"
+  title="Adaptadores de frameworks frontend"
   pkg="@interactive-video-labs/react · @interactive-video-labs/vue · @interactive-video-labs/angular · @interactive-video-labs/svelte"
-  description="Componentes declarativos y con tipos seguros para React, Vue 3, Angular (19-22) y Svelte."
+  description="Adaptadores ligeros y tipados para React, Vue 3, Angular (19–22) y Svelte con props reactivas, eventos, sincronización en vivo y hooks de protección sincronizados por ref."
   href="/docs/wrappers"
 />
 
 <EcosystemCard
   title="Backend y almacenamiento en Python"
-  pkg="interactive-video-labs-core · interactive-video-labs-fastapi"
-  description="Paquetes Python, SQLAlchemy y FastAPI para persistencia de señales, metadatos de lecciones y APIs de reproducción."
+  pkg="interactive-video-labs-core · interactive-video-labs-fastapi · interactive-video-labs-flask"
+  description="Paquetes en Python, Pydantic 2.x, SQLAlchemy 2.x, FastAPI y Flask para registros de decisiones, reanudación de sesiones, validación de transiciones y credenciales de stream verificadas por permisos."
   href="/docs/backend"
 />
 
-## Capacidades principales
+<EcosystemCard
+  title="CLI y generación de proyectos"
+  pkg="@interactive-video-labs/cli (ivlabs)"
+  description="CLI oficial para crear proyectos, migrar configuraciones, validar y simular grafos ramificados, empaquetar y comparar bundles, verificar sincronización con el backend, telemetría en vivo y diagnóstico."
+  href="/docs/tooling/cli"
+/>
 
-- **Activadores de señales y subtítulos:** Coordina activadores de señales temporales y de voz/subtítulos para momentos interactivos del vídeo.
-- **Compatibilidad con varios frameworks:** Usa el motor independiente de frameworks directamente o intégralo mediante adaptadores para React, Vue 3, Angular (19-22) o Svelte.
-- **Controles de reproducción, decisiones y sesiones:** Trabaja con métodos principales de reproducción y estado (como `play`, `pause`, `getState`, `loadCues`, `getDecisionHistory`, `clearDecisionHistory`, `syncToLive`, `sendLiveSyncMessage`, `setLocale` y `loadTranslations`).
-- **Persistencia backend y APIs:** Guarda señales y metadatos de lecciones con SQLAlchemy y expone endpoints backend mediante FastAPI.
-- **Clips de muestra y demos:** Explora clips de muestra de lecciones e interacciones alojados en el sitio de la organización.
+<EcosystemCard
+  title="Estudio visual y demos multi-framework"
+  pkg="interactive-video-studio · interactive-video-labs-demo"
+  description="Editor visual de video ramificado en el navegador para crear bundles de proyecto, además de una demo en Storybook que muestra los cuatro adaptadores con una configuración remota compartida."
+  href="/docs/tooling/studio"
+/>
 
-## Qué consultar después
+## Capacidades clave
 
-- **Arquitectura:** Lee [Arquitectura](/docs/overview/architecture) para ver cómo se conectan el motor principal de TypeScript, los adaptadores y el backend de Python.
-- **Stack tecnológico:** Consulta [Stack tecnológico](/docs/overview/tech-stack) para conocer las herramientas de compilación, los ejecutores de pruebas, los gestores de paquetes y los flujos de CI.
-- **Inicio rápido:** Ve a [Inicio rápido](/docs/getting-started/quickstart) para instalar paquetes y ejecutar tu primera integración.
-- **Demos y centro:** Visita [interactive-video-labs.github.io](https://interactive-video-labs.github.io/) para acceder al centro de la organización y a los recursos de muestra.
+- **Disparadores de cues y subtítulos:** Coordina disparadores por tiempo y por texto de subtítulos para indicaciones interactivas (`choice`, `text`, `choice-video-segment-change`).
+- **Soporte multi-framework:** Usa `@interactive-video-labs/core` directamente o intégralo mediante los adaptadores para React, Vue 3, Angular (19–22) o Svelte.
+- **Protección de stream y resiliencia multi-CDN:** Configura medidas disuasorias en cliente, marcas de agua, pre-actualización proactiva de URLs firmadas (`prefetchLeadMs`), conmutación por error multi-CDN con `fallbackUrls` y enfriamiento, recuperación acotada ante `401`/`403` y hooks desacoplados del host.
+- **Persistencia en backend y credenciales de stream:** Almacena registros de decisiones y reconstruye sesiones con SQLAlchemy 2.x, y expone rutas HTTP para decisiones, transiciones y tokens de stream mediante FastAPI o Flask (`ivlabs-server`).
+- **CLI y edición visual:** Genera proyectos con `ivlabs init`, valida/simula grafos ramificados, empaqueta/compara bundles y edita visualmente en **Interactive Video Studio**.
+
+## Próximos pasos
+
+- **Arquitectura:** Lee [Arquitectura](/docs/overview/architecture) para ver cómo encajan el motor principal, los adaptadores, los backends en Python, la CLI y Studio.
+- **Stack tecnológico:** Consulta [Stack tecnológico](/docs/overview/tech-stack) para lenguajes, herramientas de compilación, pruebas e infraestructura de publicación.
+- **Inicio rápido:** Ve a [Inicio rápido](/docs/getting-started/quickstart) para generar un proyecto con `ivlabs init` o instalar paquetes manualmente.
+- **Referencia CLI:** Consulta [CLI (`ivlabs`)](/docs/tooling/cli) para flujos de scaffolding, grafos, bundles, sincronización, monitoreo y diagnóstico.
+- **Studio y demos:** Explora [Studio y demos](/docs/tooling/studio) para el editor visual y las demos en Storybook.

@@ -1,0 +1,105 @@
+---
+id: quickstart
+title: البدء السريع
+sidebar_label: البدء السريع
+description: أنشئ مشروعًا باستخدام أداة ivlabs أو ثبّت حزم Interactive Video Labs يدويًا.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# البدء السريع
+
+أسرع طريقة للبدء في مشروع جديد هي استخدام الأداة الرسمية `@interactive-video-labs/cli`.
+
+## الخيار أ: إنشاء مشروع عبر `ivlabs` (موصى به)
+
+```bash
+pnpm add -g @interactive-video-labs/cli
+ivlabs init
+```
+
+أو بدون وضع تفاعلي:
+
+```bash
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+```
+
+راجع دليل [CLI (`ivlabs`)](/docs/tooling/cli) لمعرفة جميع الخيارات.
+
+## الخيار ب: التثبيت اليدوي
+
+```bash
+pnpm add @interactive-video-labs/core
+pnpm add @interactive-video-labs/react @interactive-video-labs/core react react-dom
+pnpm add @interactive-video-labs/vue @interactive-video-labs/core vue
+pnpm add @interactive-video-labs/angular @interactive-video-labs/core
+pnpm add @interactive-video-labs/svelte @interactive-video-labs/core svelte
+```
+
+### حزم Python
+
+```bash
+pip install interactive-video-labs-core
+pip install interactive-video-labs-fastapi
+pip install interactive-video-labs-flask
+```
+
+## تهيئة `IVLabsPlayer`
+
+يقوم المُنشئ بتهيئة المشغل تلقائيًا؛ استدعِ `player.play()` لبدء التشغيل.
+
+```ts
+import {
+  IVLabsPlayer,
+  LocalStorageDecisionAdapter,
+} from '@interactive-video-labs/core';
+
+const player = new IVLabsPlayer('player-container', {
+  videoUrl:
+    'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
+  decisionAdapter: new LocalStorageDecisionAdapter(),
+  cues: [
+    {
+      id: 'segmentChange',
+      time: 10,
+      label: 'Segment Change',
+      payload: {
+        interaction: {
+          type: 'choice-video-segment-change',
+          title: 'Choose your path',
+          description: 'Select a video segment to jump to.',
+          question: 'Where would you like to go?',
+          options: [
+            {
+              level: 'Segment A',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-1.mp4',
+            },
+            {
+              level: 'Segment B',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-2.mp4',
+            },
+          ],
+        },
+      },
+    },
+  ],
+});
+
+player.play();
+```
+
+## تشغيل خادم Python اختياري
+
+```bash
+poetry run ivlabs-server
+```
+
+## الخطوات التالية
+
+- استكشف [المحرك الأساسي](/docs/core).
+- اختر [غلاف واجهة أمامية](/docs/wrappers).
+- راجع [الخلفية بلغة Python](/docs/backend).
+- استخدم [Studio والعروض التوضيحية](/docs/tooling/studio).

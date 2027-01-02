@@ -1,25 +1,48 @@
 ---
-title: Backend Python
-sidebar_label: Backend Python
-description: Servicios backend e integraciones Python para Interactive Video Labs.
+title: Backend en Python
+sidebar_label: Backend en Python
+description: Núcleo backend en Python, adaptador FastAPI y adaptador Flask para registros de decisiones, reanudación de sesiones, validación de transiciones y credenciales de stream verificadas por permisos.
 ---
 
-# Backend Python
+# Backend en Python
 
-Usa los paquetes backend de Python para servir datos de vídeo interactivo, gestionar decisiones y estado de sesión, validar transiciones de nodos e integrarte con servicios web.
+Usa los paquetes backend en Python (Python `3.10+`, Pydantic `2.x`, SQLAlchemy `2.x`) para persistir decisiones, reconstruir sesiones, validar transiciones ramificadas y emitir credenciales de stream de corta duración alineadas con `@interactive-video-labs/core`.
 
-## Paquetes y recursos backend
+## Paquetes backend
 
-* **Núcleo backend / almacenamiento:** [interactive-video-backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core) — Núcleo backend Python independiente de frameworks y adaptadores de almacenamiento para sincronizar el estado de vídeo interactivo, registros de decisiones y analítica con `@interactive-video-labs/core`
-* **Adaptador FastAPI:** [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) — Endpoints HTTP de FastAPI para decisiones, estado de sesión y validación de transición de nodos, respaldados por SQLAlchemy 2.x
-* **Adaptador Flask:** [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) — Endpoints HTTP de Flask para decisiones, estado de sesión y validación de transición de nodos
-* **Inicio rápido:** Consulta [Inicio rápido](/docs/getting-started/quickstart) para conocer los pasos de configuración
+| Paquete | Versión | Rol |
+| --- | --- | --- |
+| [`interactive-video-labs-core`](https://github.com/interactive-video-labs/interactive-video-backend-core) ([PyPI](https://pypi.org/project/interactive-video-labs-core/)) | `0.4.0` | Modelos agnósticos al framework, repositorio async SQLAlchemy (`interactive_video_backend_core`), modelos de protocolo en vivo y contratos de credenciales de stream. |
+| [`interactive-video-labs-fastapi`](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) | `0.4.0` | Adaptador FastAPI (`create_app`, `create_router`) con sesiones SQLAlchemy async y CLI `ivlabs-server`. |
+| [`interactive-video-labs-flask`](https://github.com/interactive-video-labs/interactive-video-labs-flask) ([PyPI](https://pypi.org/project/interactive-video-labs-flask/)) | `0.2.0` | Adaptador Flask `3.0+` (async) (`create_app`, `create_blueprint`) con sesiones SQLAlchemy async y CLI `ivlabs-server`. |
 
-## Cómo elegir un framework Python
+## Funciones principales (`interactive-video-labs-core`)
 
-* **FastAPI (`interactive-video-labs-fastapi`):** Ideal cuando quieres flujos async/ASGI, validación con Pydantic 2.x y sesiones de base de datos async con alcance de solicitud mediante SQLAlchemy 2.x.
-* **Flask (`interactive-video-labs-flask`):** Ideal cuando integras un servicio Python basado en WSGI o Flask que necesita endpoints de decisiones, estado de sesión y validación de transición de nodos.
+- **Registro de decisiones y sesiones:** Persiste `DecisionSubmission` mediante `SQLAlchemySessionRepository` y reconstruye `last_node_id`, `last_timestamp` y `decision_history`.
+- **Validación de transiciones:** Verifica si `choice_id` pertenece a `allowed_choices` para el nodo actual.
+- **Credenciales de stream de corta duración:** `AbstractStreamSigner`, `issue_stream_token()` y `refresh_stream_token()` validan permisos activos y límites de TTL (por defecto `30–900` segundos).
+- **Conmutación multi-CDN y normalización de `expiresAt` (`0.4.0`):** `CdnCandidate` / `fallback_urls` (`fallbackUrls` con `by_alias=True`), `normalize_expires_at_ms()`, y contexto de renovación opcional (`reason`, `failed_url`/`failedUrl`, `status_code`/`statusCode`, `current_time`/`currentTime`).
+- **Hooks de auditoría:** `AbstractStreamTokenAuditHook` registra eventos `issued` y `refreshed` sin almacenar credenciales, tokens, `fallbackUrls` ni `failed_url`.
 
-## Dónde consultar los detalles de endpoints y esquemas
+## Ejecutar los adaptadores
 
-Consulta el README de cada repositorio (`interactive-video-labs-fastapi` y `interactive-video-labs-flask`) para conocer los comandos exactos de instalación, las opciones de configuración y los esquemas de endpoints.
+Ambos adaptadores exponen el script de consola `ivlabs-server`:
+
+```bash
+poetry run ivlabs-server
+```
+
+### FastAPI (`interactive-video-labs-fastapi`)
+
+- `create_app("sqlite+aiosqlite:///./interactive_video.db")` crea las tablas automáticamente durante el lifespan.
+- Rutas estándar: `POST /decisions` y `GET /sessions/{user_id}/{session_id}`.
+- Monta `create_router(stream_signer=..., entitlement_checker=..., audit_hook=...)` para añadir `POST /stream-token` y `POST /stream-token/refresh` con `by_alias=True`.
+
+### Flask (`interactive-video-labs-flask`)
+
+- `create_app("sqlite+aiosqlite:///./interactive_video.db")`.
+- :::warning Base de datos persistente obligatoria
+  Flask ejecuta cada vista async en su propio event loop, por lo que no se admiten URLs SQLite en memoria.
+  :::
+- Rutas estándar: `GET /health`, `POST /decisions` (`201`), `GET /sessions/<user_id>/<session_id>` y `POST /transitions/validate`.
+- Registra `create_blueprint(stream_signer=..., entitlement_checker=..., audit_hook=...)` para añadir `POST /stream-token` y `POST /stream-token/refresh`.

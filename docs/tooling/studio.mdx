@@ -1,23 +1,22 @@
 ---
-title: Studio Authoring
-sidebar_label: Studio
-description: Use the Interactive Video Studio to author branching segments, timed cues, graphs, previews, and portable bundles.
+title: Studio & Demos
+sidebar_label: Studio & Demos
+description: Visual branching video editor (Interactive Video Studio) and cross-framework Storybook demo for Interactive Video Labs.
 ---
 
-# Studio Authoring
+# Studio & Demos
 
-[Interactive Video Studio](https://github.com/interactive-video-labs/interactive-video-studio) is an active browser-based authoring application for branching video projects.
+[Interactive Video Studio](https://github.com/interactive-video-labs/interactive-video-studio) is a browser-based authoring application (React, TypeScript, Vite, Tailwind CSS) for creating branching video projects for `IVLabsPlayer`.
 
 ## What Studio Provides
 
-- Create and edit video segments and entry segments
-- Configure timed cues and branching choices
-- Inspect timeline and branch graphs
-- Validate projects
-- Preview the player and interaction event log
-- Import/export/copy portable project JSON
-- Import remote player configuration
-- Synchronize with host-owned backend services
+- Create and edit video segments, choose an entry segment, and connect segments with branching choices.
+- Add timed cues (`text`, `choice`, `choice-video-segment-change`) while scrubbing and previewing video.
+- Inspect and arrange projects as a branch graph with validation warnings and errors (missing targets, unreachable segments).
+- Run a **Live Preview** and inspect player state and interaction event logs.
+- Import, edit, copy, and export portable project bundles (`version`, `entrySegmentId`, `segments`, `cues`, optional `translations`).
+- Load the shared remote player config from `https://interactive-video-labs.github.io/data/ivlabs-player-config.json`.
+- Synchronize with host-owned FastAPI or Flask backend services.
 
 ## Run Locally
 
@@ -26,15 +25,41 @@ pnpm install
 pnpm dev
 ```
 
-The Studio package is private and is not an npm package. The repository README is authoritative for current Node/pnpm requirements and commands.
+Other scripts: `pnpm build`, `pnpm preview`, `pnpm lint`, and `pnpm exec vitest run`. The Studio package is private and is not published to npm.
 
 ## Authoring Workflow
 
 1. Create or select a segment and set its video URL.
-2. Add a cue and configure its prompt/options/branch target.
-3. Set the entry segment and inspect the branch graph.
-4. Run validation and fix errors/warnings.
-5. Preview the project and inspect interaction events.
-6. Export/copy the portable project bundle or import a remote player configuration.
+2. Add a cue and configure its prompt, options, and any branch targets.
+3. Set the entry segment and inspect the timeline and branch graph.
+4. Run validation and fix errors or warnings.
+5. Preview the project in **Live Preview** and inspect interaction events.
+6. Export or copy the portable project bundle, or load a remote player configuration.
 
-Studio's backend synchronization routes are host-service contracts. The repository does not include a complete backend service; production CORS, reverse proxy, authentication, and persistence remain application responsibilities.
+## Backend Synchronization Routes
+
+In development, leave **Base URL** blank to use Vite's proxy to `http://localhost:8000` (optional bearer token supported):
+
+| Operation | Method & Path |
+| --- | --- |
+| Load project | `GET /api/v1/projects/{projectId}` |
+| Save project | `PUT /api/v1/projects/{projectId}` |
+| Validate transition | `POST /api/v1/transitions/validate` |
+| Record decision | `POST /api/v1/decisions` |
+| Fetch session state | `GET /api/v1/sessions/{sessionId}` |
+
+Studio's backend synchronization routes are host-service contracts. The repository does not include a backend service; production CORS, reverse proxy, authentication, and persistence remain application responsibilities.
+
+## Cross-Framework Demos
+
+[`interactive-video-labs-demo`](https://github.com/interactive-video-labs/interactive-video-labs-demo) is a Vite + Storybook 11 showcase mounting the same remote configuration (`https://interactive-video-labs.github.io/data/ivlabs-player-config.json`) across all four framework wrappers:
+
+- **React:** `Wrappers/React/InteractiveVideo`
+- **Angular:** `Wrappers/Angular/InteractiveVideo`
+- **Vue:** `Wrappers/Vue/InteractiveVideo`
+- **Svelte:** `Wrappers/Svelte/InteractiveVideo`
+
+```bash
+pnpm install
+pnpm storybook
+```

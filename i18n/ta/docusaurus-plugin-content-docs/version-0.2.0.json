@@ -1,0 +1,22 @@
+{
+  "version.label": {
+    "message": "அடுத்தது",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Overview": {
+    "message": "மேலோட்டம்",
+    "description": "The label for category 'Overview' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Contributing": {
+    "message": "பங்களித்தல்",
+    "description": "The label for category 'Contributing' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.CLI & Studio": {
+    "message": "CLI மற்றும் Studio",
+    "description": "The label for category 'CLI & Studio' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.doc.contributing/versioning": {
+    "message": "பதிப்பு மேலாண்மை",
+    "description": "The label for doc 'contributing/versioning' in sidebar 'docsSidebar'"
+  }
+}

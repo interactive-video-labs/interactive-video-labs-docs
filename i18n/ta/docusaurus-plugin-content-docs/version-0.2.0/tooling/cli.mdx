@@ -1,0 +1,40 @@
+---
+title: CLI மற்றும் திட்ட உருவாக்கம்
+sidebar_label: CLI & திட்ட உருவாக்கம்
+description: "@interactive-video-labs/cli மூலம் திட்ட உருவாக்கம், வரைபடச் சரிபார்ப்பு, பண்டில் கருவிகள் மற்றும் கண்டறிதல்."
+---
+
+# CLI மற்றும் திட்ட உருவாக்கம்
+
+அதிகாரப்பூர்வ CLI கருவி [`@interactive-video-labs/cli`](https://github.com/interactive-video-labs/interactive-video-cli) (`0.2.7`, `ivlabs`, Node.js `>=22`).
+
+:::info `ivlabs-create`-க்குப் பதிலானது
+பழைய [`ivlabs-create`](https://github.com/interactive-video-labs/ivlabs-create) காப்பகப்படுத்தப்பட்டு `@interactive-video-labs/cli` மூலம் மாற்றப்பட்டுள்ளது.
+:::
+
+## நிறுவல்
+
+```bash
+pnpm add -g @interactive-video-labs/cli
+```
+
+## கட்டளைக் குழுக்கள்
+
+- `ivlabs init [dir]` — திட்ட உருவாக்கம்.
+- `ivlabs migrate` — பழைய கட்டமைப்புகளை `ivlabs.config.json`-க்கு மாற்றுதல்.
+- `ivlabs graph validate` / `simulate` — கிளை வரைபடச் சரிபார்ப்பு மற்றும் உருவகப்படுத்துதல்.
+- `ivlabs bundle pack` / `diff` — பண்டில் தொகுப்பு மற்றும் ஒப்பீடு.
+- `ivlabs sync check` / `transition` / `session` / `replay` — பின்தள ஒத்திசைவு சோதனை.
+- `ivlabs watch room` / `debugger` — நேரலை WebSocket நிகழ்வுகள்.
+- `ivlabs doctor` — சூழல் கண்டறிதல்.
+
+## எடுத்துக்காட்டுகள்
+
+```bash
+ivlabs init
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+ivlabs graph validate ./bundle.json --strict
+ivlabs bundle pack ./editor-state.json --out ./dist/bundle.clean.json
+ivlabs sync check
+ivlabs doctor
+```

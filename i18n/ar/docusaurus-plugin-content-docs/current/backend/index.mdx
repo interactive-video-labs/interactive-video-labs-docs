@@ -1,25 +1,24 @@
 ---
-title: الواجهة الخلفية Python
-sidebar_label: الواجهة الخلفية Python
-description: خدمات الواجهة الخلفية وتكاملات Python لـ Interactive Video Labs.
+title: الخلفية بلغة Python
+sidebar_label: الخلفية بلغة Python
+description: النواة الخلفية ومحولا FastAPI وFlask لسجلات القرارات واستئناف الجلسات ورموز البث.
 ---
 
-# الواجهة الخلفية Python
+# الخلفية بلغة Python
 
-استخدم حزم الواجهة الخلفية Python لتقديم بيانات الفيديو التفاعلي وإدارة القرارات وحالة الجلسة والتحقق من انتقال العقد والتكامل مع خدمات الويب.
+تدعم حزم Python (Python `3.10+` وPydantic `2.x` وSQLAlchemy `2.x`) حفظ القرارات واستئناف الجلسات والتحقق من الانتقالات وإصدار رموز بث قصيرة العمر متوافقة مع `@interactive-video-labs/core`.
 
-## حزم ومصادر الواجهة الخلفية
+| الحزمة | الإصدار | الدور |
+| --- | --- | --- |
+| [`interactive-video-labs-core`](https://github.com/interactive-video-labs/interactive-video-backend-core) ([PyPI](https://pypi.org/project/interactive-video-labs-core/)) | `0.4.0` | النماذج ومستودع SQLAlchemy غير المتزامن وبروتوكول البث المباشر وعقود الرموز. |
+| [`interactive-video-labs-fastapi`](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) | `0.4.0` | محول FastAPI (`create_app` و`create_router`) وأداة `ivlabs-server`. |
+| [`interactive-video-labs-flask`](https://github.com/interactive-video-labs/interactive-video-labs-flask) ([PyPI](https://pypi.org/project/interactive-video-labs-flask/)) | `0.2.0` | محول Flask `3.0+` غير المتزامن (`create_app` و`create_blueprint`) وأداة `ivlabs-server`. |
 
-* **نواة الواجهة الخلفية / التخزين:** [interactive-video-backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core) — نواة خلفية Python مستقلة عن أطر العمل ومحولات تخزين لمزامنة حالة الفيديو التفاعلي وسجلات القرارات والتحليلات مع `@interactive-video-labs/core`
-* **محول FastAPI:** [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) — نقاط نهاية HTTP لـ FastAPI للقرارات وحالة الجلسة والتحقق من انتقال العقد مدعومة بـ SQLAlchemy 2.x
-* **محول Flask:** [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) — نقاط نهاية HTTP لـ Flask للقرارات وحالة الجلسة والتحقق من انتقال العقد
-* **البدء السريع:** راجع [البدء السريع](/docs/getting-started/quickstart) لمعرفة خطوات الإعداد
+## التشغيل
 
-## كيفية اختيار إطار عمل Python
+```bash
+poetry run ivlabs-server
+```
 
-* **FastAPI (`interactive-video-labs-fastapi`)**: الأفضل عندما تريد مسارات async/ASGI والتحقق باستخدام Pydantic 2.x وجلسات قاعدة بيانات async بنطاق الطلب عبر SQLAlchemy 2.x.
-* **Flask (`interactive-video-labs-flask`)**: الأفضل عند دمج خدمة Python مبنية على WSGI أو Flask تحتاج إلى نقاط نهاية للقرارات وحالة الجلسة والتحقق من انتقال العقد.
-
-## أين تجد تفاصيل نقاط النهاية والمخططات
-
-راجع README لكل مستودع (`interactive-video-labs-fastapi` و`interactive-video-labs-flask`) لمعرفة أوامر التثبيت الدقيقة وخيارات الإعداد ومخططات نقاط النهاية.
+- **FastAPI:** `create_app(...)` و`create_router(...)` (`POST /stream-token` و`POST /stream-token/refresh`) مع تسلسل `by_alias=True`.
+- **Flask:** يتطلب قاعدة بيانات دائمة (SQLite في الذاكرة غير مدعوم).

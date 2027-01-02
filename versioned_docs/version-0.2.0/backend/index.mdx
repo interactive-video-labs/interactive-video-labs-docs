@@ -1,0 +1,64 @@
+---
+title: Python Backend
+sidebar_label: Python Backend
+description: Python backend core, FastAPI adapter, and Flask adapter for decision ledgers, session resume, transition validation, and entitlement-checked stream credentials.
+---
+
+# Python Backend
+
+Use the Python backend packages (Python `3.10+`, Pydantic `2.x`, SQLAlchemy `2.x`) to persist interactive video decisions, reconstruct learner sessions, validate branching transitions, and issue short-lived, entitlement-checked stream credentials aligned with `@interactive-video-labs/core`.
+
+## Backend Packages
+
+| Package | Version | Role |
+| --- | --- | --- |
+| [`interactive-video-labs-core`](https://github.com/interactive-video-labs/interactive-video-backend-core) ([PyPI](https://pypi.org/project/interactive-video-labs-core/)) | `0.4.0` | Framework-agnostic core models, async SQLAlchemy repository (`interactive_video_backend_core`), live session protocol models, and stream credential contracts. |
+| [`interactive-video-labs-fastapi`](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) | `0.4.0` | FastAPI adapter (`create_app`, `create_router`) with request-scoped async SQLAlchemy sessions and `ivlabs-server` CLI. |
+| [`interactive-video-labs-flask`](https://github.com/interactive-video-labs/interactive-video-labs-flask) ([PyPI](https://pypi.org/project/interactive-video-labs-flask/)) | `0.2.0` | Flask `3.0+` (async) adapter (`create_app`, `create_blueprint`) with async SQLAlchemy sessions and `ivlabs-server` CLI. |
+
+## Core Backend Features (`interactive-video-labs-core`)
+
+- **Decision Ledger & Session Resume:** Persist `DecisionSubmission` records via `SQLAlchemySessionRepository` and reconstruct `last_node_id`, `last_timestamp`, and chronological `decision_history`.
+- **Transition Validation:** Verify whether a viewer's `choice_id` belongs to the `allowed_choices` for the current node.
+- **Short-Lived Stream Credentials:** Host-decoupled `AbstractStreamSigner`, `issue_stream_token()`, and `refresh_stream_token()` enforce active, unexpired entitlements and configurable TTL bounds (default `30–900` seconds).
+- **Multi-CDN Failover & `expiresAt` Normalization (`0.4.0`):**
+  - `CdnCandidate` (`{ id, url, expiresAt? }`) and `fallback_urls` (`fallbackUrls` with `by_alias=True`).
+  - `normalize_expires_at_ms()` and `expires_at_ms` (serialized as `expiresAt` in epoch ms). A signer can shorten expiry but never extend it beyond the entitlement/TTL limit.
+  - `StreamTokenRequest` accepts optional refresh/failover context: `reason` (`"prefetch" | "expiring" | "unauthorized" | "cdn_failover"`), `failed_url`/`failedUrl`, `status_code`/`statusCode`, and `current_time`/`currentTime`.
+- **Audit Hooks:** Implement `AbstractStreamTokenAuditHook` to record `issued` and `refreshed` `StreamTokenAuditEvent` entries. Raw credentials, tokens, fallback URLs, and `failed_url` are never included in audit events.
+- **Live Session Protocol:** Versioned WebSocket event schemas and tally helpers to compose with your own WebSocket handlers.
+
+## Running the Adapters
+
+Both adapters expose the `ivlabs-server` console script:
+
+```bash
+poetry run ivlabs-server
+```
+
+### FastAPI (`interactive-video-labs-fastapi`)
+
+- Create an app with `create_app("sqlite+aiosqlite:///./interactive_video.db")`. Tables are created automatically during the application lifespan.
+- Standard routes:
+  - `POST /decisions` — save a viewer decision (`{ "status": "saved" }`).
+  - `GET /sessions/{user_id}/{session_id}` — restore session state (or `null` if none exists).
+- Mount `create_router(stream_signer=..., entitlement_checker=..., audit_hook=...)` at a prefix such as `/api/ivl` to add `POST /stream-token` and `POST /stream-token/refresh`. Responses serialize with `by_alias=True` so `expiresAt` and `fallbackUrls` match `@interactive-video-labs/core`.
+
+### Flask (`interactive-video-labs-flask`)
+
+- Create an app with `create_app("sqlite+aiosqlite:///./interactive_video.db")`.
+- :::warning Persistent Database Required
+  Flask runs each async view on its own event loop, so in-memory SQLite URLs are not supported. Use a persistent database URL.
+  :::
+- Standard routes:
+  - `GET /health` — returns `{"status": "ok"}`.
+  - `POST /decisions` — saves a `DecisionSubmission` and returns HTTP `201`.
+  - `GET /sessions/<user_id>/<session_id>` — returns reconstructed session state or `null`.
+  - `POST /transitions/validate` — returns `{"valid": true|false}`.
+- Register `create_blueprint(stream_signer=..., entitlement_checker=..., audit_hook=...)` at a prefix such as `/api/ivl` to add `POST /stream-token` and `POST /stream-token/refresh`.
+
+## Choosing a Python Framework
+
+- **FastAPI:** Best for async/ASGI services, Pydantic `2.x` request validation, and automatic OpenAPI docs.
+- **Flask:** Best when integrating with an existing WSGI or Flask `3.0+` codebase.
+- **Backend Core Only:** Use `interactive-video-labs-core` directly with Django, Litestar, or another Python framework.

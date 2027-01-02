@@ -2,7 +2,7 @@
 id: quickstart
 title: Démarrage rapide
 sidebar_label: Démarrage rapide
-description: Installe les packages Interactive Video Labs, initialise IVLabsPlayer et intègre un adaptateur frontend ou un backend Python.
+description: Créez un projet avec la CLI ivlabs ou installez les paquets Interactive Video Labs manuellement.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -10,13 +10,26 @@ import TabItem from '@theme/TabItem';
 
 # Démarrage rapide
 
-Commence avec **Interactive Video Labs** en installant `@interactive-video-labs/core`, en configurant des repères et un adaptateur de décisions, puis, éventuellement, en ajoutant un adaptateur pour framework frontend ou un backend Python.
+La manière la plus rapide de démarrer avec **Interactive Video Labs** est d'utiliser la CLI officielle (`@interactive-video-labs/cli`).
 
-## 1. Installe les packages
+## Option A : Créer un projet avec `ivlabs` (recommandé)
 
-Sélectionne un onglet de package ci-dessous, puis choisis ton gestionnaire de paquets (`pnpm`, `npm` ou `yarn` pour les packages frontend ; `pip` ou `poetry` pour les packages Python).
+```bash
+pnpm add -g @interactive-video-labs/cli
+ivlabs init
+```
 
-### Packages frontend
+Ou en mode non interactif :
+
+```bash
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+```
+
+Consultez le guide [CLI (`ivlabs`)](/docs/tooling/cli) pour toutes les options.
+
+## Option B : Installation manuelle
+
+### Paquets frontend
 
 #### Moteur principal (`@interactive-video-labs/core`)
 
@@ -38,173 +51,93 @@ Sélectionne un onglet de package ci-dessous, puis choisis ton gestionnaire de p
   </TabItem>
 </Tabs>
 
-#### Adaptateur React (`@interactive-video-labs/react`)
+#### React (`@interactive-video-labs/react`)
 
-<Tabs groupId="react-pm">
-  <TabItem value="pnpm" label="pnpm" default>
-    ```bash
-    pnpm add @interactive-video-labs/react @interactive-video-labs/core
-    ```
-  </TabItem>
-  <TabItem value="npm" label="npm">
-    ```bash
-    npm install @interactive-video-labs/react @interactive-video-labs/core
-    ```
-  </TabItem>
-  <TabItem value="yarn" label="yarn">
-    ```bash
-    yarn add @interactive-video-labs/react @interactive-video-labs/core
-    ```
-  </TabItem>
-</Tabs>
+```bash
+pnpm add @interactive-video-labs/react @interactive-video-labs/core react react-dom
+```
 
-#### Adaptateur Vue 3 (`@interactive-video-labs/vue`)
+#### Vue 3 (`@interactive-video-labs/vue`)
 
-<Tabs groupId="vue-pm">
-  <TabItem value="pnpm" label="pnpm" default>
-    ```bash
-    pnpm add @interactive-video-labs/vue @interactive-video-labs/core
-    ```
-  </TabItem>
-  <TabItem value="npm" label="npm">
-    ```bash
-    npm install @interactive-video-labs/vue @interactive-video-labs/core
-    ```
-  </TabItem>
-  <TabItem value="yarn" label="yarn">
-    ```bash
-    yarn add @interactive-video-labs/vue @interactive-video-labs/core
-    ```
-  </TabItem>
-</Tabs>
+```bash
+pnpm add @interactive-video-labs/vue @interactive-video-labs/core vue
+```
 
-#### Adaptateur Angular 19-22 (`@interactive-video-labs/angular`)
+#### Angular (`@interactive-video-labs/angular`)
 
-<Tabs groupId="angular-pm">
-  <TabItem value="pnpm" label="pnpm" default>
-    ```bash
-    pnpm add @interactive-video-labs/angular @interactive-video-labs/core
-    ```
-  </TabItem>
-  <TabItem value="npm" label="npm">
-    ```bash
-    npm install @interactive-video-labs/angular @interactive-video-labs/core
-    ```
-  </TabItem>
-  <TabItem value="yarn" label="yarn">
-    ```bash
-    yarn add @interactive-video-labs/angular @interactive-video-labs/core
-    ```
-  </TabItem>
-</Tabs>
+```bash
+pnpm add @interactive-video-labs/angular @interactive-video-labs/core
+```
 
-#### Adaptateur Svelte (`@interactive-video-labs/svelte`)
+#### Svelte (`@interactive-video-labs/svelte`)
 
-<Tabs groupId="svelte-pm">
-  <TabItem value="pnpm" label="pnpm" default>
-    ```bash
-    pnpm add @interactive-video-labs/svelte @interactive-video-labs/core
-    ```
-  </TabItem>
-  <TabItem value="npm" label="npm">
-    ```bash
-    npm install @interactive-video-labs/svelte @interactive-video-labs/core
-    ```
-  </TabItem>
-  <TabItem value="yarn" label="yarn">
-    ```bash
-    yarn add @interactive-video-labs/svelte @interactive-video-labs/core
-    ```
-  </TabItem>
-</Tabs>
+```bash
+pnpm add @interactive-video-labs/svelte @interactive-video-labs/core svelte
+```
 
-### Packages backend (Python)
+### Paquets backend (Python)
 
-#### Noyau Python et stockage SQLAlchemy (`interactive-video-labs-core`)
+```bash
+pip install interactive-video-labs-core
+pip install interactive-video-labs-fastapi
+pip install interactive-video-labs-flask
+```
 
-<Tabs groupId="py-core-pm">
-  <TabItem value="pip" label="pip" default>
-    ```bash
-    pip install interactive-video-labs-core
-    ```
-  </TabItem>
-  <TabItem value="poetry" label="Poetry">
-    ```bash
-    poetry add interactive-video-labs-core
-    ```
-  </TabItem>
-</Tabs>
+## Initialiser `IVLabsPlayer` (TypeScript Core)
 
-#### Adaptateur FastAPI (`interactive-video-labs-fastapi`)
-
-<Tabs groupId="py-fastapi-pm">
-  <TabItem value="pip" label="pip" default>
-    ```bash
-    pip install interactive-video-labs-fastapi
-    ```
-  </TabItem>
-  <TabItem value="poetry" label="Poetry">
-    ```bash
-    poetry add interactive-video-labs-fastapi
-    ```
-  </TabItem>
-</Tabs>
-
-#### Adaptateur Flask (`interactive-video-labs-flask`)
-
-<Tabs groupId="py-flask-pm">
-  <TabItem value="pip" label="pip" default>
-    ```bash
-    # Vérifie le nom exact du package dans le README de interactive-video-labs-flask
-    pip install interactive-video-labs-flask
-    ```
-  </TabItem>
-  <TabItem value="poetry" label="Poetry">
-    ```bash
-    # Vérifie le nom exact du package dans le README de interactive-video-labs-flask
-    poetry add interactive-video-labs-flask
-    ```
-  </TabItem>
-</Tabs>
-
-## 2. Initialise `IVLabsPlayer` (moteur TypeScript)
-
-Crée une instance de `IVLabsPlayer` avec un conteneur cible, une URL vidéo, un adaptateur de décisions et des définitions de repères, puis abonne-toi aux événements et appelle `init()`.
+Le constructeur initialise le lecteur automatiquement ; appelez `player.play()` pour lancer la lecture.
 
 ```ts
-import { IVLabsPlayer, LocalStorageDecisionAdapter } from '@interactive-video-labs/core';
+import {
+  IVLabsPlayer,
+  LocalStorageDecisionAdapter,
+} from '@interactive-video-labs/core';
 
-const player = new IVLabsPlayer({
-  container: '#player',
-  videoUrl: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+const player = new IVLabsPlayer('player-container', {
+  videoUrl:
+    'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
   decisionAdapter: new LocalStorageDecisionAdapter(),
   cues: [
     {
-      id: 'path-select',
-      time: 15,
-      type: 'choice-video-segment-change',
-      question: 'Quel parcours souhaites-tu voir ?',
-      options: [
-        {
-          level: 'Débutant',
-          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4)',
+      id: 'segmentChange',
+      time: 10,
+      label: 'Segment Change',
+      payload: {
+        interaction: {
+          type: 'choice-video-segment-change',
+          title: 'Choose your path',
+          description: 'Select a video segment to jump to.',
+          question: 'Where would you like to go?',
+          options: [
+            {
+              level: 'Segment A',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-1.mp4',
+            },
+            {
+              level: 'Segment B',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-2.mp4',
+            },
+          ],
         },
-        {
-          level: 'Avancé',
-          video: '[https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4](https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4)',
-        },
-      ],
+      },
     },
   ],
 });
 
-player.on('CUE_TRIGGERED', (payload) => {
-  console.log('Repère déclenché :', payload);
-});
-
-player.on('INTERACTION_COMPLETED', (payload) => {
-  console.log('Interaction terminée :', payload);
-});
-
-await player.init();
+player.play();
 ```
+
+## Optionnel : Lancer un serveur backend Python
+
+```bash
+poetry run ivlabs-server
+```
+
+## Étapes suivantes
+
+- Explorez le [Moteur principal](/docs/core).
+- Choisissez un [Wrapper frontend](/docs/wrappers).
+- Configurez le [Backend Python](/docs/backend).
+- Utilisez [Studio et démos](/docs/tooling/studio).

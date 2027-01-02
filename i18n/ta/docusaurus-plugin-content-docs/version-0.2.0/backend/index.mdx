@@ -1,0 +1,22 @@
+---
+title: Python பின்தளம்
+sidebar_label: Python பின்தளம்
+description: முடிவுப் பதிவு, அமர்வு மீட்டமைப்பு மற்றும் ஸ்ட்ரீம் சான்றுகளுக்கான Python பின்தள தொகுப்புகள்.
+---
+
+# Python பின்தளம்
+
+Python `3.10+`, Pydantic `2.x` மற்றும் SQLAlchemy `2.x` ஆகியவற்றைப் பயன்படுத்தி `@interactive-video-labs/core` உடன் இணைந்து செயல்படும் தொகுப்புகள்:
+
+| தொகுப்பு | பதிப்பு | பங்கு |
+| --- | --- | --- |
+| [`interactive-video-labs-core`](https://github.com/interactive-video-labs/interactive-video-backend-core) ([PyPI](https://pypi.org/project/interactive-video-labs-core/)) | `0.4.0` | மாதிரிகள், SQLAlchemy async சேமிப்பகம், நேரலை நெறிமுறை மற்றும் ஸ்ட்ரீம் டோக்கன் ஒப்பந்தங்கள். |
+| [`interactive-video-labs-fastapi`](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) | `0.4.0` | FastAPI ஏற்பி (`create_app`, `create_router`) மற்றும் `ivlabs-server`. |
+| [`interactive-video-labs-flask`](https://github.com/interactive-video-labs/interactive-video-labs-flask) ([PyPI](https://pypi.org/project/interactive-video-labs-flask/)) | `0.2.0` | Flask `3.0+` async ஏற்பி (`create_app`, `create_blueprint`) மற்றும் `ivlabs-server`. |
+
+```bash
+poetry run ivlabs-server
+```
+
+- **FastAPI:** `POST /stream-token`, `POST /stream-token/refresh` (`by_alias=True`).
+- **Flask:** நிலையான தரவுத்தள URL அவசியம் (நினைவக SQLite ஆதரிக்கப்படாது).

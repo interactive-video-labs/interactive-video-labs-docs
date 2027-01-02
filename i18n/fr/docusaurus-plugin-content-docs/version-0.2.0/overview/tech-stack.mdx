@@ -1,0 +1,36 @@
+---
+id: tech-stack
+title: Stack technique
+sidebar_label: Stack technique
+description: Langages, frameworks, outils de test et infrastructure de publication utilisés dans Interactive Video Labs.
+---
+
+# Stack technique
+
+**Interactive Video Labs** couvre des SDK frontend TypeScript, des paquets backend Python, un outil CLI Node.js, un studio visuel React et des sites statiques.
+
+## Stack frontend et SDK
+
+- **Moteur principal (`@interactive-video-labs/core` `0.4.0`) :** TypeScript sans dépendance (ESM + CJS, **tsup**), HTML5 `<video>`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter`, `WebSocketSyncTransport`, **Vitest**.
+- **Wrappers (suivent core `^0.4.0`) :**
+  - **React (`0.3.2`)** : React 17+/18+, props typées et ref impérative.
+  - **Vue 3 (`0.4.0`)** : Composition API, emits tipés et hooks par ref.
+  - **Angular (`0.4.0`)** : Composant standalone Angular 19–22 (`iv-interactive-video`).
+  - **Svelte (`0.4.0`)** : Action `use:InteractiveVideo` compatible Svelte 5 (Node >=18).
+
+## Stack backend Python
+
+- **`interactive-video-labs-core` (`0.4.0`) :** Python `^3.10`, **Pydantic 2.x**, **SQLAlchemy 2.x** (async).
+- **`interactive-video-labs-fastapi` (`0.4.0`) :** **FastAPI** (`>=0.115`), **Uvicorn**, CLI `ivlabs-server`.
+- **`interactive-video-labs-flask` (`0.2.0`) :** **Flask** (`>=3.0`, async), CLI `ivlabs-server`.
+
+## CLI, Studio et démos
+
+- **CLI (`@interactive-video-labs/cli` `0.2.7`) :** TypeScript, **Commander**, **Zod**, **tsup**, **Vitest** (Node >=22).
+- **Studio (`interactive-video-studio`) :** **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**.
+- **Démos (`interactive-video-labs-demo`) :** **Vite**, **Storybook 11**, **MSW**, **Playwright**, **Chromatic**.
+
+## Documentation et CI/CD
+
+- **Documentation (`interactive-video-labs-docs`) :** **Docusaurus 3** (5 langues : `en`, `es`, `fr`, `ar`, `ta`), déployé sur GitHub Pages via GitHub Actions.
+- **Outillage :** Workspaces `pnpm`, **Poetry** / `pip` / `uv`, **ESLint**, **Prettier**, **Vitest**, **pytest**, **Commitlint**, pipelines **npm** et **PyPI**.

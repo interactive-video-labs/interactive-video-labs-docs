@@ -1,0 +1,25 @@
+---
+title: Wrappers frontend
+sidebar_label: Wrappers frontend
+description: Wrappers UI pour React, Vue 3, Angular et Svelte dans Interactive Video Labs.
+---
+
+# Wrappers frontend
+
+**Interactive Video Labs** fournit des wrappers légers et typés au-dessus de `@interactive-video-labs/core` (`^0.4.0`) sans recréer `IVLabsPlayer` lorsque l'identité des callbacks change.
+
+## Wrappers disponibles
+
+| Framework | Paquet | Version | Prérequis peer | Modèle |
+| --- | --- | --- | --- | --- |
+| **React** | [`@interactive-video-labs/react`](https://github.com/interactive-video-labs/interactive-video-react-wrapper) | `0.3.2` | `react` / `react-dom` `>=17 \|\| >=18` | Composant (`<InteractiveVideo />`) + ref impérative |
+| **Vue 3** | [`@interactive-video-labs/vue`](https://github.com/interactive-video-labs/interactive-video-vue-wrapper) | `0.4.0` | `vue` `^3.0.0` | Composant Composition API |
+| **Angular** | [`@interactive-video-labs/angular`](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) | `0.4.0` | `@angular/core` / `common` `~19.x – ~22.x` | Composant standalone (`<iv-interactive-video>`) |
+| **Svelte** | [`@interactive-video-labs/svelte`](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper) | `0.4.0` | `@interactive-video-labs/core` `^0.4.0` | Action Svelte (`use:InteractiveVideo`) |
+
+- **React :** Props typées, callbacks d'analytique et synchro en direct, hooks de protection via ref et ref impérative `InteractiveVideoHandle`.
+- **Vue 3 :** Props réactives, emits tipés, `syncToLive()` via template ref et hooks par `ref`.
+- **Angular :** Composant standalone `iv-interactive-video` avec `@Input()`, `@Output()` et `decisionAdapterType`.
+- **Svelte :** Action `use:InteractiveVideo`, événements DOM, `onPlayerReady(player, controls)` et exemples dans `examples/`.
+
+Consultez le [Démarrage rapide](/docs/getting-started/quickstart) et la [démo Storybook](/docs/tooling/studio).

@@ -1,0 +1,43 @@
+---
+title: البنية المعمارية
+sidebar_label: البنية المعمارية
+description: كيف تعمل نواة TypeScript وأغلفة الواجهة وخلفيات Python وأداة CLI والاستوديو المرئي معًا.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# البنية المعمارية
+
+تعتمد **Interactive Video Labs** بنية معيارية تفصل تنسيق التشغيل التفاعلي وحالة المشاهد ومرونة تسليم البث عن عرض الواجهة وتخزين البيانات وأدوات التأليف.
+
+## الطبقات المعمارية
+
+- **المحرك الأساسي (`@interactive-video-labs/core`)**: محرك TypeScript بدون تبعيات (ESM وCJS) يدير التشغيل والإشارات والتفاعلات والمقاطع المتشعبة وتخزين القرارات والمزامنة المباشرة وحماية البث.
+- **أغلفة الواجهة الأمامية**: تكاملات خفيفة لـ **React** و**Vue 3** و**Angular 19–22** و**Svelte**.
+- **الخلفية بلغة Python**: `interactive-video-labs-core` (Python وPydantic 2.x وSQLAlchemy 2.x) مع محولي `interactive-video-labs-fastapi` و`interactive-video-labs-flask`.
+- **أداة CLI (`@interactive-video-labs/cli`)**: أداة `ivlabs` لإنشاء المشاريع وترحيل الإعدادات والتحقق من المخططات والحزم والمزامنة والتشخيص.
+- **التأليف والعروض (`interactive-video-studio` و`interactive-video-labs-demo`)**: محرر مرئي في المتصفح وعرض Storybook يعتمد على `https://interactive-video-labs.github.io/data/ivlabs-player-config.json`.
+
+## مكونات المحرك الأساسي
+
+- **وحدة التحكم (`IVLabsPlayer`)**: تُنشأ عبر `new IVLabsPlayer(containerId, playerConfig)` مع تنظيف كامل عبر `destroy()`.
+- **آلة الحالة**: حالات واضحة (`idle` و`playing` و`waitingForInteraction`).
+- **معالج الإشارات والترجمة النصية**: تقييم الإشارات الزمنية والمطابقة مع الترجمات.
+- **مدير التفاعلات والمقاطع**: يدعم `choice` و`text` و`choice-video-segment-change`.
+- **محولات القرارات والمزامنة**: `InMemoryDecisionAdapter` و`LocalStorageDecisionAdapter` و`RemoteApiDecisionAdapter` و`WebSocketSyncTransport`.
+- **حماية البث والمرونة**: التحديث المسبق للروابط الموقعة (`prefetchLeadMs`) والتبديل التلقائي بين شبكات CDN (`fallbackUrls` و`cdnCooldownMs`) والاسترداد المحدود لأخطاء `401`/`403` (`maxUnauthorizedRetries`) وخطافات `onStreamTokenExpiring` و`resolveMediaRequest` و`onProtectionEvent`.
+
+## أنماط التكامل
+
+<Tabs>
+  <TabItem value="react-vue" label="React وVue 3" default>
+    يوفر <code>@interactive-video-labs/react</code> مكونًا تصريحيًا مع مرجع <code>InteractiveVideoHandle</code>، بينما يوفر <code>@interactive-video-labs/vue</code> مكون Composition API مع خطافات محدثة عبر <code>ref</code>.
+  </TabItem>
+  <TabItem value="angular-svelte" label="Angular 19–22 وSvelte">
+    يوفر <code>@interactive-video-labs/angular</code> المكون المستقل <code>iv-interactive-video</code>، ويوفر <code>@interactive-video-labs/svelte</code> الإجراء <code>use:InteractiveVideo</code> مع أحداث DOM و<code>onPlayerReady</code>.
+  </TabItem>
+  <TabItem value="plain-js" label="JS الصافي / Core">
+    يمكن استيراد <code>@interactive-video-labs/core</code> مباشرةً كما في <code>examples/index.html</code>.
+  </TabItem>
+</Tabs>

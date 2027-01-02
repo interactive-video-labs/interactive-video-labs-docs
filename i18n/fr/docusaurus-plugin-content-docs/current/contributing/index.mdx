@@ -1,20 +1,20 @@
 ---
 title: Contribuer
 sidebar_label: Contribuer
-description: Comment contribuer à la documentation, aux démos et aux dépôts SDK d'Interactive Video Labs.
+description: Comment contribuer à la documentation, aux SDK, aux wrappers, aux backends Python, à la CLI, au Studio et aux démos.
 ---
 
 # Contribuer
 
-Les contributions à la documentation, aux démos d'exemple et aux packages SDK d'**Interactive Video Labs** sont les bienvenues.
+Les contributions à l'écosystème **Interactive Video Labs** sont les bienvenues.
 
 ## Où contribuer
 
-- **Documentation et site web :** Utilise le [référentiel source de documentation](https://github.com/interactive-video-labs/interactive-video-labs-docs) pour les guides inter-paquets, la configuration Docusaurus et les fichiers source traduits. Le [référentiel github.io](https://github.com/interactive-video-labs/interactive-video-labs.github.io) contient la sortie générée GitHub Pages et ne doit pas être modifié comme source de documentation.
-- **Moteur principal et adaptateurs :** Ouvre des incidents ou des demandes de tirage dans le dépôt du package concerné ([moteur principal](https://github.com/interactive-video-labs/interactive-video-core), [adaptateur React](https://github.com/interactive-video-labs/interactive-video-react-wrapper), [adaptateur Vue](https://github.com/interactive-video-labs/interactive-video-vue-wrapper), [adaptateur Angular](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) ou [adaptateur Svelte](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper)).
-- **Backends Python (FastAPI et Flask) :** Consulte [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) et [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) pour connaître leurs politiques `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` et `SECURITY.md`.
+- **Documentation :** [interactive-video-labs-docs](https://github.com/interactive-video-labs/interactive-video-labs-docs). Mettez à jour `docs/` (source anglaise), `sidebars.ts` si nécessaire, puis exécutez `pnpm run typecheck && pnpm run build`.
+- **Moteur principal et wrappers :** [core](https://github.com/interactive-video-labs/interactive-video-core), [react](https://github.com/interactive-video-labs/interactive-video-react-wrapper), [vue](https://github.com/interactive-video-labs/interactive-video-vue-wrapper), [angular](https://github.com/interactive-video-labs/interactive-video-angular-wrapper), [svelte](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper).
+- **Backends Python :** [backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core), [fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi), [flask](https://github.com/interactive-video-labs/interactive-video-labs-flask).
+- **CLI, Studio et démos :** [cli](https://github.com/interactive-video-labs/interactive-video-cli), [studio](https://github.com/interactive-video-labs/interactive-video-studio), [demo](https://github.com/interactive-video-labs/interactive-video-labs-demo).
 
-## Règles générales
+## Recommandations
 
-- Suis le `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` et `SECURITY.md` de chaque dépôt (ainsi que `DEVELOPER.md`, lorsqu'il est fourni) lors de l'ouverture d'incidents ou de demandes de tirage.
-- Conserve les guides et flux de travail inter-paquets sur le site de documentation, tout en gardant la configuration propre à chaque package, les détails de référence de l'API et les notes de version près du dépôt de chaque package.
+- Respectez les fichiers `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` et `SECURITY.md` de chaque dépôt.

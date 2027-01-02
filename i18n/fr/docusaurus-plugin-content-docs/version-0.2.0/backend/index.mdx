@@ -1,0 +1,33 @@
+---
+title: Backend Python
+sidebar_label: Backend Python
+description: Cœur backend Python, adaptateurs FastAPI et Flask pour le journal des décisions, la reprise de session, la validation des transitions et les jetons de flux.
+---
+
+# Backend Python
+
+Les paquets Python (Python `3.10+`, Pydantic `2.x`, SQLAlchemy `2.x`) gèrent la persistance des décisions, la reprise de session, la validation des transitions et l'émission de jetons de flux compatibles avec `@interactive-video-labs/core`.
+
+## Paquets
+
+| Paquet | Version | Rôle |
+| --- | --- | --- |
+| [`interactive-video-labs-core`](https://github.com/interactive-video-labs/interactive-video-backend-core) ([PyPI](https://pypi.org/project/interactive-video-labs-core/)) | `0.4.0` | Modèles, dépôt async SQLAlchemy (`interactive_video_backend_core`), protocole en direct et contrats de jetons. |
+| [`interactive-video-labs-fastapi`](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) | `0.4.0` | Adaptateur FastAPI (`create_app`, `create_router`) et CLI `ivlabs-server`. |
+| [`interactive-video-labs-flask`](https://github.com/interactive-video-labs/interactive-video-labs-flask) ([PyPI](https://pypi.org/project/interactive-video-labs-flask/)) | `0.2.0` | Adaptateur Flask `3.0+` async (`create_app`, `create_blueprint`) et CLI `ivlabs-server`. |
+
+## Fonctionnalités clés
+
+- **Journal des décisions et reprise :** `DecisionSubmission` et `SQLAlchemySessionRepository`.
+- **Jetons de flux :** `AbstractStreamSigner`, `issue_stream_token()` et `refresh_stream_token()` (TTL `30–900` s).
+- **Multi-CDN et `expiresAt` (`0.4.0`) :** `fallback_urls` (`fallbackUrls` via `by_alias=True`), `normalize_expires_at_ms()` et contexte de rafraîchissement (`reason`, `failed_url`/`failedUrl`, `status_code`/`statusCode`, `current_time`/`currentTime`).
+- **Audit :** `AbstractStreamTokenAuditHook` sans enregistrer de jetons ni d'URLs de secours.
+
+## Lancer le serveur
+
+```bash
+poetry run ivlabs-server
+```
+
+- **FastAPI :** `create_app(...)` et `create_router(...)` (`POST /stream-token`, `POST /stream-token/refresh`).
+- **Flask :** `create_app(...)` (base de données persistante requise ; SQLite en mémoire non supporté) et `create_blueprint(...)`.

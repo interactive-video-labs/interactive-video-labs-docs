@@ -1,0 +1,22 @@
+{
+  "version.label": {
+    "message": "التالي",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Overview": {
+    "message": "نظرة عامة",
+    "description": "The label for category 'Overview' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Contributing": {
+    "message": "المساهمة",
+    "description": "The label for category 'Contributing' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.CLI & Studio": {
+    "message": "أداة CLI وStudio",
+    "description": "The label for category 'CLI & Studio' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.doc.contributing/versioning": {
+    "message": "إدارة الإصدارات",
+    "description": "The label for doc 'contributing/versioning' in sidebar 'docsSidebar'"
+  }
+}

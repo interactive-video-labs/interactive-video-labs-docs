@@ -1,0 +1,258 @@
+---
+id: quickstart
+title: Quickstart
+sidebar_label: Quickstart
+description: Scaffold a project with the ivlabs CLI or install Interactive Video Labs packages manually to initialize IVLabsPlayer and integrate a frontend wrapper or Python backend.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Quickstart
+
+The fastest way to start a new **Interactive Video Labs** project is with the official CLI (`@interactive-video-labs/cli`). You can also install packages manually into an existing frontend or Python backend project.
+
+## Option A: Scaffold a Project with `ivlabs` (Recommended)
+
+Install `@interactive-video-labs/cli` globally and run the interactive wizard:
+
+```bash
+pnpm add -g @interactive-video-labs/cli
+ivlabs init
+```
+
+Or scaffold non-interactively with flags:
+
+```bash
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+```
+
+See the [CLI (`ivlabs`) guide](/docs/tooling/cli) for all flags, graph validation, bundle workflows, and diagnostics.
+
+## Option B: Install Packages Manually
+
+### Frontend Packages
+
+#### Core Engine (`@interactive-video-labs/core`)
+
+<Tabs groupId="core-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### React Wrapper (`@interactive-video-labs/react`)
+
+<Tabs groupId="react-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/react @interactive-video-labs/core react react-dom
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/react @interactive-video-labs/core react react-dom
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/react @interactive-video-labs/core react react-dom
+    ```
+  </TabItem>
+</Tabs>
+
+#### Vue 3 Wrapper (`@interactive-video-labs/vue`)
+
+<Tabs groupId="vue-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/vue @interactive-video-labs/core vue
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/vue @interactive-video-labs/core vue
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/vue @interactive-video-labs/core vue
+    ```
+  </TabItem>
+</Tabs>
+
+#### Angular Wrapper (`@interactive-video-labs/angular`)
+
+<Tabs groupId="angular-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/angular @interactive-video-labs/core
+    ```
+  </TabItem>
+</Tabs>
+
+#### Svelte Wrapper (`@interactive-video-labs/svelte`)
+
+<Tabs groupId="svelte-pm">
+  <TabItem value="pnpm" label="pnpm" default>
+    ```bash
+    pnpm add @interactive-video-labs/svelte @interactive-video-labs/core svelte
+    ```
+  </TabItem>
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm install @interactive-video-labs/svelte @interactive-video-labs/core svelte
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add @interactive-video-labs/svelte @interactive-video-labs/core svelte
+    ```
+  </TabItem>
+</Tabs>
+
+### Backend Packages (Python)
+
+#### Backend Core (`interactive-video-labs-core`)
+
+<Tabs groupId="py-core-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    pip install interactive-video-labs-core
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    poetry add interactive-video-labs-core
+    ```
+  </TabItem>
+</Tabs>
+
+#### FastAPI Adapter (`interactive-video-labs-fastapi`)
+
+<Tabs groupId="py-fastapi-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    pip install interactive-video-labs-fastapi
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    poetry add interactive-video-labs-fastapi
+    ```
+  </TabItem>
+</Tabs>
+
+#### Flask Adapter (`interactive-video-labs-flask`)
+
+<Tabs groupId="py-flask-pm">
+  <TabItem value="pip" label="pip" default>
+    ```bash
+    pip install interactive-video-labs-flask
+    ```
+  </TabItem>
+  <TabItem value="poetry" label="Poetry">
+    ```bash
+    poetry add interactive-video-labs-flask
+    ```
+  </TabItem>
+</Tabs>
+
+## Initialize `IVLabsPlayer` (TypeScript Core)
+
+Create an `IVLabsPlayer` instance by passing the target container element ID and configuration object. The constructor initializes the player automatically—call `player.play()` to begin playback.
+
+```ts
+import {
+  IVLabsPlayer,
+  LocalStorageDecisionAdapter,
+} from '@interactive-video-labs/core';
+
+const player = new IVLabsPlayer('player-container', {
+  videoUrl:
+    'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
+  decisionAdapter: new LocalStorageDecisionAdapter(),
+  cues: [
+    {
+      id: 'segmentChange',
+      time: 10,
+      label: 'Segment Change',
+      payload: {
+        interaction: {
+          type: 'choice-video-segment-change',
+          title: 'Choose your path',
+          description: 'Select a video segment to jump to.',
+          question: 'Where would you like to go?',
+          options: [
+            {
+              level: 'Segment A',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-1.mp4',
+            },
+            {
+              level: 'Segment B',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-2.mp4',
+            },
+          ],
+        },
+      },
+    },
+  ],
+});
+
+player.play();
+```
+
+## Optional: Run a Python Backend Server
+
+Both `interactive-video-labs-fastapi` and `interactive-video-labs-flask` provide the `ivlabs-server` CLI entry point:
+
+```bash
+poetry run ivlabs-server
+```
+
+Save a decision against the running server:
+
+```bash
+curl -X POST http://127.0.0.1:8000/decisions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_id": "user-123",
+    "session_id": "session-456",
+    "video_id": "video-789",
+    "node_id": "question-1",
+    "choice_id": "answer-b",
+    "timestamp": 12.5,
+    "metadata": {"source": "web"}
+  }'
+```
+
+## Next Steps
+
+- Explore the [Core Engine](/docs/core) for stream protection, multi-CDN failover, and decision adapters.
+- Choose a [Frontend Framework Wrapper](/docs/wrappers) for React, Vue 3, Angular, or Svelte.
+- Configure [Python Backend](/docs/backend) stream-token routes and audit hooks.
+- Use [Studio & Demos](/docs/tooling/studio) to author branching bundles visually.

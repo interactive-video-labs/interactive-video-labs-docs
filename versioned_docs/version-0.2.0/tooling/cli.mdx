@@ -1,0 +1,80 @@
+---
+title: CLI & Project Scaffolding
+sidebar_label: CLI & Scaffolding
+description: Scaffold projects, migrate configs, validate/simulate branching graphs, pack/diff bundles, verify backend sync, and stream live telemetry with @interactive-video-labs/cli.
+---
+
+# CLI & Project Scaffolding
+
+The current official command-line tool is [`@interactive-video-labs/cli`](https://github.com/interactive-video-labs/interactive-video-cli) (`0.2.7`). Its executable is `ivlabs` and it requires Node.js 22 or newer.
+
+:::info Supersedes `ivlabs-create`
+[`ivlabs-create`](https://github.com/interactive-video-labs/ivlabs-create) was the earlier project scaffolder and is archived/superseded by `@interactive-video-labs/cli`. Use `ivlabs init` for new projects and `ivlabs migrate` to upgrade legacy configuration files.
+:::
+
+## Install
+
+```bash
+# pnpm
+pnpm add -g @interactive-video-labs/cli
+
+# npm
+npm install -g @interactive-video-labs/cli
+
+# yarn
+yarn global add @interactive-video-labs/cli
+```
+
+## Command Groups
+
+- `ivlabs init [dir]` — Interactive arrow-key wizard or non-interactive project scaffolding with template interpolation (`{{coreVersion}}`) and optional frontend/Python dependency installation.
+- `ivlabs migrate` — Migrate legacy configuration files into `ivlabs.config.json`.
+- `ivlabs graph validate` / `ivlabs graph simulate` — Validate segment/cue reachability and walk branching choice flows.
+- `ivlabs bundle pack` / `ivlabs bundle diff` — Schema-validate, sanitize, and structurally compare project bundles.
+- `ivlabs sync check` / `transition` / `session` / `replay` — Verify backend sync endpoints and replay decision sequences.
+- `ivlabs watch room` / `ivlabs watch debugger` — Stream live WebSocket room events and inspect debugger JSON exports.
+- `ivlabs doctor` — Run local environment, tooling, and backend connectivity diagnostics.
+
+## Common Examples
+
+```bash
+# Interactive wizard
+ivlabs init
+
+# Non-interactive React + FastAPI project using pnpm
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+
+# CI dry-run with machine-readable JSON output
+ivlabs init ./my-app -w react -b none -y --install --pm pnpm --dry-run-install --json
+
+# Graph validation and simulation
+ivlabs graph validate ./bundle.json --strict
+ivlabs graph simulate ./bundle.json --choice 0 seg-ending --json
+
+# Bundle hygiene
+ivlabs bundle pack ./editor-state.json --out ./dist/bundle.clean.json
+ivlabs bundle diff ./bundle-a.json ./bundle-b.json
+
+# Diagnostics
+ivlabs sync check
+ivlabs watch room
+ivlabs doctor
+```
+
+## `ivlabs init` Options
+
+| Flag | Values / Default | Description |
+| --- | --- | --- |
+| `-w, --wrapper <type>` | `react`, `vue`, `angular`, `svelte` | Frontend framework wrapper to scaffold. |
+| `-b, --backend <type>` | `none`, `fastapi`, `flask` | Python backend adapter to include. |
+| `--backend-url <url>` | `http://localhost:8000` | Initial backend base URL. |
+| `--install` | `false` | Install frontend dependencies after scaffolding. |
+| `--pm <manager>` | `npm`, `pnpm`, `yarn` (auto) | Node package manager to use. |
+| `--python-install` | prompt / `false` with `--yes` | Install Python backend dependencies into `server/.venv`. |
+| `--py-tool <tool>` | `uv`, `pip`, `poetry` (inferred) | Python installer tool. |
+| `--dry-run-install` | `false` | Print install commands without executing them. |
+| `-y, --yes` | `false` | Use non-interactive defaults. |
+| `--no-interactive` | `false` | Disable interactive prompts. |
+| `--json` | `false` | Emit machine-readable JSON output. |
+
+Use `ivlabs <command> --help` for the exact current options; the CLI README and source are authoritative.

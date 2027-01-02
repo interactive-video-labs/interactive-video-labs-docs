@@ -1,0 +1,48 @@
+---
+title: Adaptadores de frameworks frontend
+sidebar_label: Adaptadores frontend
+description: Adaptadores de frameworks de interfaz para React, Vue 3, Angular y Svelte en Interactive Video Labs.
+---
+
+# Adaptadores de frameworks frontend
+
+**Interactive Video Labs** ofrece adaptadores ligeros y tipados sobre `@interactive-video-labs/core` (`^0.4.0`). Los cuatro adaptadores transfieren la configuración principal —incluyendo cues, localización, adaptadores de decisión, sincronización en vivo y hooks de protección/failover `0.4.0`— sin recrear `IVLabsPlayer` cuando cambian las identidades de los callbacks.
+
+## Adaptadores disponibles
+
+| Framework | Paquete | Versión | Requisito peer | Patrón |
+| --- | --- | --- | --- | --- |
+| **React** | [`@interactive-video-labs/react`](https://github.com/interactive-video-labs/interactive-video-react-wrapper) | `0.3.2` | `react` / `react-dom` `>=17 \|\| >=18` | Componente (`<InteractiveVideo />`) + ref imperativa |
+| **Vue 3** | [`@interactive-video-labs/vue`](https://github.com/interactive-video-labs/interactive-video-vue-wrapper) | `0.4.0` | `vue` `^3.0.0` | Componente Composition API (`<InteractiveVideo />`) |
+| **Angular** | [`@interactive-video-labs/angular`](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) | `0.4.0` | `@angular/core` / `common` `~19.x – ~22.x` | Componente standalone (`<iv-interactive-video>`) |
+| **Svelte** | [`@interactive-video-labs/svelte`](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper) | `0.4.0` | `@interactive-video-labs/core` `^0.4.0` | Acción Svelte (`use:InteractiveVideo`) |
+
+### React (`@interactive-video-labs/react`)
+
+- Props tipadas (`videoUrl`, `cues`, `translations`, `protection` y opciones `PlayerConfig`).
+- Callbacks de analítica y sincronización en vivo (`onAnalyticsEvent`, `onLiveSyncEvent`, `onLiveSyncStatus`).
+- Hooks de protección sincronizados por ref (`onStreamTokenExpiring`, `resolveMediaRequest`, `onProtectionEvent`).
+- Ref imperativa (`InteractiveVideoHandle`) con `play`, `pause`, `syncToLive`, `getState`, `setLocale`, `loadCues`, `loadTranslations`, `getDecisionHistory`, `clearDecisionHistory`, `sendLiveSyncMessage`, `getPlayer`, `refreshStreamToken` y `failoverCdn`.
+
+### Vue 3 (`@interactive-video-labs/vue`)
+
+- Props reactivas y emits tipados incluyendo `room-state-change`, `playback-sync`, `poll-tally`, `presence-update`, `sync-state-change`, `cue-triggered`, `node-entered`, `decision-submitted`, `live-analytics-update` y `live-sync-event`.
+- Acceso directo al reproductor y `syncToLive()` mediante template ref.
+- Hooks de protección enrutados mediante `ref` de Vue para evitar recrear el reproductor.
+
+### Angular (`@interactive-video-labs/angular`)
+
+- Componente standalone `InteractiveVideoComponent` con selector `iv-interactive-video`.
+- Enlaces `@Input()` y emisores `@Output()` para analítica, estado de sala, sincronización, encuestas, cues, nodos y presencia.
+- Admite adaptadores integrados (`decisionAdapterType="localStorage"` o `"memory"`) o personalizados como `RemoteApiDecisionAdapter`.
+
+### Svelte (`@interactive-video-labs/svelte`)
+
+- Exporta la acción `use:InteractiveVideo={playerOptions}` que emite eventos DOM y expone `onPlayerReady(player, controls)` con `controls.syncToLive()`.
+- Sincronización de referencias de hooks en `update()` y limpieza completa en `destroy()`.
+- Incluye ejemplos ejecutables en `examples/` (`basic.svelte`, `live-sync.svelte`, `content-protection.svelte`).
+
+## Próximos pasos
+
+- Consulta [Inicio rápido](/docs/getting-started/quickstart) para los comandos de instalación.
+- Explora la [Demo en Storybook](/docs/tooling/studio) para comparar los cuatro adaptadores.

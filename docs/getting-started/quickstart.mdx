@@ -2,7 +2,7 @@
 id: quickstart
 title: Quickstart
 sidebar_label: Quickstart
-description: Install Interactive Video Labs packages, initialize IVLabsPlayer, and integrate a frontend wrapper or Python backend.
+description: Scaffold a project with the ivlabs CLI or install Interactive Video Labs packages manually to initialize IVLabsPlayer and integrate a frontend wrapper or Python backend.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -10,11 +10,26 @@ import TabItem from '@theme/TabItem';
 
 # Quickstart
 
-Get up and running with **Interactive Video Labs** by installing `@interactive-video-labs/core`, configuring cues and a decision adapter, and optionally adding a frontend framework wrapper or Python backend.
+The fastest way to start a new **Interactive Video Labs** project is with the official CLI (`@interactive-video-labs/cli`). You can also install packages manually into an existing frontend or Python backend project.
 
-## 1. Install Packages
+## Option A: Scaffold a Project with `ivlabs` (Recommended)
 
-Select a single package tab below, then choose your package manager (`pnpm`, `npm`, or `yarn` for frontend packages; `pip` or `poetry` for Python packages).
+Install `@interactive-video-labs/cli` globally and run the interactive wizard:
+
+```bash
+pnpm add -g @interactive-video-labs/cli
+ivlabs init
+```
+
+Or scaffold non-interactively with flags:
+
+```bash
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+```
+
+See the [CLI (`ivlabs`) guide](/docs/tooling/cli) for all flags, graph validation, bundle workflows, and diagnostics.
+
+## Option B: Install Packages Manually
 
 ### Frontend Packages
 
@@ -78,7 +93,7 @@ Select a single package tab below, then choose your package manager (`pnpm`, `np
   </TabItem>
 </Tabs>
 
-#### Angular 19-22 Wrapper (`@interactive-video-labs/angular`)
+#### Angular Wrapper (`@interactive-video-labs/angular`)
 
 <Tabs groupId="angular-pm">
   <TabItem value="pnpm" label="pnpm" default>
@@ -120,7 +135,7 @@ Select a single package tab below, then choose your package manager (`pnpm`, `np
 
 ### Backend Packages (Python)
 
-#### Python Core & SQLAlchemy Storage (`interactive-video-labs-core`)
+#### Backend Core (`interactive-video-labs-core`)
 
 <Tabs groupId="py-core-pm">
   <TabItem value="pip" label="pip" default>
@@ -165,32 +180,41 @@ Select a single package tab below, then choose your package manager (`pnpm`, `np
   </TabItem>
 </Tabs>
 
-## 2. Initialize `IVLabsPlayer` (TypeScript Core)
+## Initialize `IVLabsPlayer` (TypeScript Core)
 
-Create an `IVLabsPlayer` instance with a target container ID and player configuration. The constructor initializes the player; call `play()` when your application is ready to start playback.
+Create an `IVLabsPlayer` instance by passing the target container element ID and configuration object. The constructor initializes the player automatically—call `player.play()` to begin playback.
 
 ```ts
-import { IVLabsPlayer, LocalStorageDecisionAdapter } from '@interactive-video-labs/core';
+import {
+  IVLabsPlayer,
+  LocalStorageDecisionAdapter,
+} from '@interactive-video-labs/core';
 
-const player = new IVLabsPlayer('player', {
-  videoUrl: 'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
+const player = new IVLabsPlayer('player-container', {
+  videoUrl:
+    'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
   decisionAdapter: new LocalStorageDecisionAdapter(),
   cues: [
     {
-      id: 'path-select',
-      time: 15,
+      id: 'segmentChange',
+      time: 10,
+      label: 'Segment Change',
       payload: {
         interaction: {
           type: 'choice-video-segment-change',
-          question: 'Which walkthrough would you like to see?',
+          title: 'Choose your path',
+          description: 'Select a video segment to jump to.',
+          question: 'Where would you like to go?',
           options: [
             {
-              level: 'Beginner',
-              video: 'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
+              level: 'Segment A',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-1.mp4',
             },
             {
-              level: 'Advanced',
-              video: 'https://interactive-video-labs.github.io/video/sample-video/sample-video.mp4',
+              level: 'Segment B',
+              video:
+                'https://interactive-video-labs.github.io/video/sample-video/sample-interaction-2.mp4',
             },
           ],
         },
@@ -200,3 +224,35 @@ const player = new IVLabsPlayer('player', {
 });
 
 player.play();
+```
+
+## Optional: Run a Python Backend Server
+
+Both `interactive-video-labs-fastapi` and `interactive-video-labs-flask` provide the `ivlabs-server` CLI entry point:
+
+```bash
+poetry run ivlabs-server
+```
+
+Save a decision against the running server:
+
+```bash
+curl -X POST http://127.0.0.1:8000/decisions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_id": "user-123",
+    "session_id": "session-456",
+    "video_id": "video-789",
+    "node_id": "question-1",
+    "choice_id": "answer-b",
+    "timestamp": 12.5,
+    "metadata": {"source": "web"}
+  }'
+```
+
+## Next Steps
+
+- Explore the [Core Engine](/docs/core) for stream protection, multi-CDN failover, and decision adapters.
+- Choose a [Frontend Framework Wrapper](/docs/wrappers) for React, Vue 3, Angular, or Svelte.
+- Configure [Python Backend](/docs/backend) stream-token routes and audit hooks.
+- Use [Studio & Demos](/docs/tooling/studio) to author branching bundles visually.

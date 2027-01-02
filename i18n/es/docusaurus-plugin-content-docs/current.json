@@ -11,6 +11,10 @@
     "message": "Contribuir",
     "description": "The label for category 'Contributing' in sidebar 'docsSidebar'"
   },
+  "sidebar.docsSidebar.category.CLI & Studio": {
+    "message": "CLI y Studio",
+    "description": "The label for category 'CLI & Studio' in sidebar 'docsSidebar'"
+  },
   "sidebar.docsSidebar.doc.contributing/versioning": {
     "message": "Control de versiones",
     "description": "The label for doc 'contributing/versioning' in sidebar 'docsSidebar'"

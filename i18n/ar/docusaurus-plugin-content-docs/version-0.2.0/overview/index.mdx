@@ -1,0 +1,81 @@
+---
+id: overview
+title: نظرة عامة
+sidebar_label: نظرة عامة
+description: حزم SDK معيارية وأغلفة أطر عمل وخلفيات Python وأداة CLI واستوديو مرئي لبناء تجارب فيديو تفاعلية وتكيفية ومتشعبة.
+---
+
+import Link from '@docusaurus/Link';
+
+export const EcosystemCard = ({ title, pkg, description, href }) => (
+  <div
+    style={{
+      border: '1px solid var(--ifm-color-emphasis-300)',
+      borderRadius: '8px',
+      padding: '1rem',
+      marginBottom: '0.75rem',
+    }}
+  >
+    <strong>{title}</strong>
+    {pkg && (
+      <div style={{ fontSize: '0.875rem', opacity: 0.85, marginTop: '0.15rem' }}>
+        <code>{pkg}</code>
+      </div>
+    )}
+    <p style={{ margin: '0.5rem 0 0.5rem' }}>{description}</p>
+    <Link to={href}>اعرف المزيد ←</Link>
+  </div>
+);
+
+# Interactive Video Labs
+
+**Interactive Video Labs** هي منظومة مفتوحة المصدر من حزم TypeScript SDK المعيارية وأغلفة أطر الواجهة وحزم Python الخلفية وأداة CLI واستوديو في المتصفح لتحويل الفيديو الخطي إلى **تجارب تفاعلية قائمة على الإشارات (Cues)، وتكيفية، ومتشعبة**.
+
+:::tip نطاق موقع التوثيق هذا
+يركز هذا الموقع على **البنية المعمارية عبر الحزم، والمفاهيم، والأدلة الشاملة، والتنقل داخل المنظومة**. تبقى تفاصيل API الخاصة بكل حزمة وإعدادات التطوير في ملف README الخاص بكل مستودع.
+:::
+
+## طبقات المنظومة
+
+<EcosystemCard
+  title="المحرك الأساسي"
+  pkg="@interactive-video-labs/core"
+  description="محرك TypeScript بدون تبعيات (ESM + CJS) للتشغيل القائم على الإشارات، وإدارة الحالة، والمقاطع المتشعبة، ومحولات القرارات، والمزامنة المباشرة، وحماية البث الموقّع."
+  href="/docs/core"
+/>
+
+<EcosystemCard
+  title="أغلفة أطر الواجهة الأمامية"
+  pkg="@interactive-video-labs/react · @interactive-video-labs/vue · @interactive-video-labs/angular · @interactive-video-labs/svelte"
+  description="أغلفة خفيفة ومحددة الأنواع لـ React وVue 3 وAngular (19–22) وSvelte مع خصائص تفاعلية وأحداث ومزامنة مباشرة وخطافات حماية."
+  href="/docs/wrappers"
+/>
+
+<EcosystemCard
+  title="الخلفية والتخزين بلغة Python"
+  pkg="interactive-video-labs-core · interactive-video-labs-fastapi · interactive-video-labs-flask"
+  description="حزم Python وPydantic 2.x وSQLAlchemy 2.x وFastAPI وFlask لسجلات القرارات واستئناف الجلسات والتحقق من الانتقالات ورموز البث."
+  href="/docs/backend"
+/>
+
+<EcosystemCard
+  title="أداة CLI وتوليد المشاريع"
+  pkg="@interactive-video-labs/cli (ivlabs)"
+  description="الأداة الرسمية لإنشاء المشاريع وترحيل الإعدادات والتحقق من المخططات المتشعبة وحزم الملفات والتحقق من المزامنة والتشخيص."
+  href="/docs/tooling/cli"
+/>
+
+<EcosystemCard
+  title="الاستوديو المرئي والعروض التوضيحية"
+  pkg="interactive-video-studio · interactive-video-labs-demo"
+  description="محرر مرئي في المتصفح لبناء حزم الفيديو المتشعبة، مع عرض Storybook يضم الأغلفة الأربعة مع إعدادات بعيدة مشتركة."
+  href="/docs/tooling/studio"
+/>
+
+## الخطوات التالية
+
+- **البنية المعمارية:** اقرأ [البنية المعمارية](/docs/overview/architecture).
+- **التقنيات:** راجع [حزمة التقنيات](/docs/overview/tech-stack).
+- **البدء السريع:** انتقل إلى [البدء السريع](/docs/getting-started/quickstart).
+- **أداة CLI:** راجع [CLI (`ivlabs`)](/docs/tooling/cli).
+- **الاستوديو والعروض:** استكشف [Studio والعروض التوضيحية](/docs/tooling/studio).

@@ -1,0 +1,46 @@
+---
+title: Core Engine
+sidebar_label: Core Engine
+description: Overview of the framework-agnostic @interactive-video-labs/core TypeScript engine, state machine, cues, segment branching, decision adapters, live sync, and stream protection.
+---
+
+# Core Engine
+
+The core engine (`@interactive-video-labs/core` `0.4.0`) is a zero-dependency TypeScript SDK that coordinates interactive video playback, cues, learner interactions, branching video segments, decision persistence, live session sync, localization, telemetry, and resilient signed-stream delivery.
+
+## Key Subsystems
+
+- **Player Controller (`IVLabsPlayer`):** Instantiated with `new IVLabsPlayer('player-container', config)` to orchestrate media loading, cue evaluation, interaction handling, analytics hooks, and clean teardown via `player.destroy()`.
+- **Player State Machine:** Tracks explicit player states (such as `idle`, `playing`, and `waitingForInteraction`) so UI layers and event listeners respond predictably when playback pauses for viewer input.
+- **Cue Handler & Subtitle Cue Generation:** Evaluates time-based cues during playback and matches cues against subtitle text while preserving configured timestamps for cues not tied to subtitles.
+- **Interaction Manager:** Presents and handles viewer interactions—including choice prompts (`choice`), text inputs (`text`), and branching video segment changes (`choice-video-segment-change`).
+- **Segment Manager:** Switches smoothly between video segments or walkthrough paths while maintaining the lesson timeline.
+- **Decision Adapters:** Decouples viewer decision and progress storage via:
+  - `InMemoryDecisionAdapter` — single-session in-memory storage.
+  - `LocalStorageDecisionAdapter` — browser `localStorage` persistence across sessions.
+  - `RemoteApiDecisionAdapter` — remote JSON API adapter with default endpoints `GET|POST|DELETE /sessions/{sessionId}/decisions` and `GET|PUT /sessions/{sessionId}/progress`, plus `onSyncStatus` reporting.
+- **Live Session Sync:** Supports multi-participant playback synchronization via a pluggable `LiveSyncAdapter` or `WebSocketSyncTransport`.
+- **Analytics, Localization & Timeline Debugger:** Emits structured lifecycle and interaction events (`PLAYER_LOADED`, `VIDEO_STARTED`, `VIDEO_PAUSED`, `VIDEO_ENDED`, `CUE_TRIGGERED`, `INTERACTION_COMPLETED`, `ERROR`), supports translation dictionaries and locales, and provides an opt-in timeline debugger with JSON log export.
+
+## Stream Protection & Resilient Delivery (`0.4.0`)
+
+Configure optional client-side deterrents, proactive signed-URL refresh, multi-CDN failover, and bounded `401`/`403` recovery through the `protection` (`PlayerProtectionConfig` / `ProtectionConfig`) option:
+
+- **Client-Side Deterrents:** `preventContextMenu`, `disableDownloadAttribute`, `disablePictureInPicture`, `blockSaveShortcut`, and dynamic `watermark` (`enabled`, `text`, `opacity`).
+- **Proactive Pre-Refresh:** `expiresAt` (epoch ms or `Date`), `refreshBeforeExpiryMs`, and `prefetchLeadMs` run a single-flight background refresh with exponential backoff and jitter before expiry.
+- **Multi-CDN Failover:** `fallbackUrls` (`CdnCandidate[]`) and `cdnCooldownMs` automatically fail over on network/timeout/`5xx` errors and invoke `onStreamTokenExpiring` with `reason: 'cdn_failover'` when candidates are exhausted.
+- **Bounded Auth Recovery:** `maxUnauthorizedRetries` bounds mid-playback `401`/`403` recovery, restoring `currentTime` and play/pause state on success or emitting a terminal `ERROR` event when exhausted.
+- **Host-Decoupled Hooks:**
+  - `onStreamTokenExpiring` — receives `{ videoUrl, expiresAt, reason?, currentTime?, failedUrl?, statusCode? }` where `reason` is `'prefetch' | 'expiring' | 'unauthorized' | 'cdn_failover'`; returns a URL string or `{ signedUrl, expiresAt?, fallbackUrls? }`.
+  - `resolveMediaRequest` — receives `{ url, kind, attempt }` and returns optional `{ url?, headers?, credentials? }`.
+  - `onProtectionEvent` — emits normalized events (`prefetch_started`, `prefetch_succeeded`, `prefetch_failed`, `token_refreshed`, `cdn_failover`, `auth_recovery_retry`, `auth_recovery_failed`, `deterrent_triggered`).
+
+:::note Security Boundary
+Client-side measures discourage casual saving but do not replace server-side token validation, entitlement checks, or DRM. Pair `protection` with entitlement-checked backend routes in [Python Backend](/docs/backend).
+:::
+
+## Repository & Reference
+
+- **Repository:** [interactive-video-core](https://github.com/interactive-video-labs/interactive-video-core)
+- **Package:** [@interactive-video-labs/core on npm](https://www.npmjs.com/package/@interactive-video-labs/core)
+- **Quickstart:** See [Quickstart](/docs/getting-started/quickstart) to install and initialize the player.

@@ -1,0 +1,48 @@
+---
+id: tech-stack
+title: Tech Stack
+sidebar_label: Tech Stack
+description: Languages, frameworks, testing tools, and release infrastructure used across Interactive Video Labs.
+---
+
+# Tech Stack
+
+**Interactive Video Labs** spans TypeScript frontend SDKs, Python backend packages, Node.js CLI tooling, a React-based visual studio, and static documentation sites.
+
+## Frontend & SDK Stack
+
+- **Core Engine (`@interactive-video-labs/core` `0.4.0`):**
+  - **Language & Formats:** Zero-dependency TypeScript compiled to ESM and CommonJS (CJS) with **tsup** and centralized type definitions
+  - **Runtime & APIs:** HTML5 `<video>`, browser storage (`LocalStorageDecisionAdapter`), fetch/JSON sync (`RemoteApiDecisionAdapter`), and WebSocket live sync (`WebSocketSyncTransport`)
+  - **Testing:** Unit tested with **Vitest** alongside a standalone HTML demo (`examples/index.html`)
+- **Framework Wrappers (tracking core `^0.4.0`):**
+  - **React (`@interactive-video-labs/react` `0.3.2`):** Declarative React component (React 17+/18+) with typed props, analytics callbacks, and imperative ref
+  - **Vue 3 (`@interactive-video-labs/vue` `0.4.0`):** Vue 3 Composition API component wrapper with reactive props, typed emits, and ref-indirected hooks
+  - **Angular (`@interactive-video-labs/angular` `0.4.0`):** Standalone Angular (19–22) component (`iv-interactive-video`) using `@Input()` bindings and `@Output()` emitters
+  - **Svelte (`@interactive-video-labs/svelte` `0.4.0`):** Svelte action wrapper (`use:InteractiveVideo`) compatible with Svelte 5, built with `@sveltejs/package` (Node >=18)
+
+## Python Backend Stack
+
+- **Backend Core (`interactive-video-labs-core` `0.4.0`):** Python `^3.10`, **Pydantic 2.x**, and **SQLAlchemy 2.x** (async) for decision ledgers, session resume, transition validation, live protocol models, and stream credential contracts (`interactive_video_backend_core`)
+- **FastAPI Adapter (`interactive-video-labs-fastapi` `0.4.0`):** **FastAPI** (`>=0.115`) and **Uvicorn** ASGI server with request-scoped async SQLAlchemy sessions, stream token router, and the `ivlabs-server` CLI entry point
+- **Flask Adapter (`interactive-video-labs-flask` `0.2.0`):** **Flask** (`>=3.0`, async extra) adapter with stream token blueprint, async SQLAlchemy sessions, and the `ivlabs-server` CLI entry point
+
+## CLI, Studio & Demo Stack
+
+- **CLI (`@interactive-video-labs/cli` `0.2.7`):** TypeScript CLI (`ivlabs`) built with **Commander**, **Zod**, and **tsup**, tested with **Vitest** (Node >=22)
+- **Visual Studio (`interactive-video-studio`):** Browser-based editor built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS** using `@interactive-video-labs/core` and `@interactive-video-labs/react`
+- **Cross-Framework Demo (`interactive-video-labs-demo`):** **Vite** + **Storybook 11** + **MSW** + **Playwright** + **Chromatic** demonstrating React, Vue, Angular, and Svelte wrappers together
+
+## Documentation & Hosting
+
+- **Documentation Site (`interactive-video-labs-docs`):** Built with **Docusaurus 3** (TypeScript + MDX) with 5 locales (`en`, `es`, `fr`, `ar`, `ta`) and deployed to GitHub Pages via GitHub Actions
+- **Published Hub & Assets (`interactive-video-labs.github.io`):** Hosts the built docs site and browser-playable sample video clips and remote player configs
+
+## Workspace, CI & Release Engineering
+
+- **Package Management:** `pnpm` workspaces for JavaScript/TypeScript packages; **Poetry** / `pip` / `uv` for Python libraries
+- **Quality & Automation:** **ESLint**, **Prettier**, **Vitest**, **pytest**, **Commitlint** / conventional commits, and automated **npm** and **PyPI** release workflows
+
+:::tip Where to Check Exact Versions & Scripts
+For exact supported Node.js/Python versions, build scripts, and local test commands, check the `package.json`, `pyproject.toml`, and README in each individual repository.
+:::

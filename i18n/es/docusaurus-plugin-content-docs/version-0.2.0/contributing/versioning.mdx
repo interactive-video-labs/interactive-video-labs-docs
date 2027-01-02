@@ -1,0 +1,63 @@
+---
+title: Control de versiones
+sidebar_label: Control de versiones
+description: Política de SemVer y flujo de trabajo de versiones de documentación de Docusaurus.
+---
+
+# Control de versiones
+
+Interactive Video Labs utiliza dos sistemas de control de versiones separados:
+
+1. Las **versiones de software** usan Versionado Semántico (SemVer).
+2. Las **versiones de documentación** representan líneas de lanzamiento compatibles del producto.
+
+Este repositorio de documentación no publica SDK, reproductores, API ni paquetes backend. Esos paquetes mantienen sus propias versiones de lanzamiento en sus repositorios. La `version` de `package.json` de este sitio de documentación es la versión del sitio de documentación, no la versión de un producto.
+
+## SemVer de software
+
+Cada paquete publicado de forma independiente sigue SemVer:
+
+- **Major** (`2.0.0`): cambios incompatibles o rupturas.
+- **Minor** (`1.4.0`): funciones compatibles con versiones anteriores.
+- **Patch** (`1.4.1`): correcciones compatibles con versiones anteriores.
+- **Pre-release** (`2.0.0-beta.1`): una versión inestable destinada a pruebas.
+
+Los repositorios de cada paquete son responsables de su automatización de lanzamiento, changelog y política de compatibilidad. Un paquete no debe cambiar su versión major solo porque cambió el sitio de documentación.
+
+## Versiones de documentación
+
+El directorio `docs/` de Docusaurus es la documentación **actual/siguiente**. Describe el comportamiento próximo y puede cambiar antes de un lanzamiento.
+
+`versioned_docs/` contiene instantáneas de líneas de lanzamiento compatibles del producto. La documentación versionada debe crearse para una línea de lanzamiento que los usuarios todavía necesiten consultar, no para cada versión patch.
+
+Ejemplos:
+
+- `1.x` puede cubrir la línea de lanzamiento 1.x compatible.
+- `2.x` puede cubrir la línea de lanzamiento 2.x compatible.
+- `2.1` puede usarse cuando el comportamiento 2.1 debe permanecer separado de 2.2.
+
+La primera instantánea de documentación de este repositorio es `0.1.0`. Se creó a partir de la documentación existente cuando se activó el flujo de trabajo de versiones.
+
+## Crear una versión de documentación
+
+Cuando una nueva línea de lanzamiento compatible esté preparada:
+
+1. Comprueba que `docs/` representa esa línea de lanzamiento.
+2. Ejecuta:
+
+   ```bash
+   pnpm docusaurus docs:version <release-line>
+   ```
+
+   Por ejemplo:
+
+   ```bash
+   pnpm docusaurus docs:version 1.x
+   ```
+
+3. Confirma que `versions.json` contiene la nueva versión.
+4. Confirma que se crearon `versioned_docs/version-<release-line>/` y `versioned_sidebars/version-<release-line>-sidebars.json`.
+5. Actualiza las traducciones de la nueva versión donde se mantenga documentación traducida.
+6. Ejecuta `pnpm run typecheck` y `pnpm run build`.
+
+No crees una nueva versión de Docusaurus para cada lanzamiento patch. Los lanzamientos patch normalmente actualizan la documentación existente de la línea de lanzamiento. Se permiten correcciones en una página versionada cuando arreglan un error; no añadas comportamiento no publicado a una versión congelada.

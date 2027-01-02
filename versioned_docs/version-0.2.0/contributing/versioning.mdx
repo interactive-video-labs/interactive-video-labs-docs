@@ -1,0 +1,77 @@
+---
+title: Versioning
+sidebar_label: Versioning
+description: SemVer release policy and Docusaurus documentation version workflow.
+---
+
+# Versioning
+
+Interactive Video Labs uses two separate versioning systems:
+
+1. **Software releases** use Semantic Versioning (SemVer).
+2. **Documentation versions** represent supported product release lines.
+
+The documentation repository does not publish the SDK, player, API, or backend
+packages. Those packages keep their own release versions in their package
+repositories. The `version` in this documentation site's `package.json` is the
+docs-site package version, not a product release version.
+
+## Software SemVer
+
+Each independently published package follows SemVer:
+
+- **Major** (`2.0.0`): incompatible or breaking changes.
+- **Minor** (`1.4.0`): backward-compatible features.
+- **Patch** (`1.4.1`): backward-compatible fixes.
+- **Pre-release** (`2.0.0-beta.1`): an unstable release intended for testing.
+
+Package repositories own their release automation, changelogs, and compatibility
+policy. A package should not change its major version merely because the
+documentation site changed.
+
+## Documentation Versions
+
+The Docusaurus `docs/` directory is the **current/next** documentation. It
+describes upcoming behavior and may change before a release.
+
+`versioned_docs/` contains snapshots for supported product release lines.
+Versioned documentation should be created for a release line that users still
+need to reference, not for every patch release.
+
+Examples:
+
+- `1.x` can cover the supported 1.x release line.
+- `2.x` can cover the supported 2.x release line.
+- `2.1` can be used when 2.1 behavior must remain distinct from 2.2.
+
+The first docs snapshot in this repository is `0.1.0`. It was created from the
+documentation that existed when the versioning workflow was enabled.
+
+## Creating a Docs Version
+
+When a new supported product release line is ready:
+
+1. Make sure `docs/` represents that release line.
+2. Run:
+
+   ```bash
+   pnpm docusaurus docs:version <release-line>
+   ```
+
+   For example:
+
+   ```bash
+   pnpm docusaurus docs:version 1.x
+   ```
+
+3. Confirm `versions.json` contains the new version.
+4. Confirm `versioned_docs/version-<release-line>/` and
+   `versioned_sidebars/version-<release-line>-sidebars.json` were created.
+5. Update translations for the new version where translated documentation is
+   maintained.
+6. Run `pnpm run typecheck` and `pnpm run build`.
+
+Do not create a new Docusaurus version for every patch release. Patch releases
+usually update the existing release-line documentation. Corrections to a
+versioned page are allowed when they fix an error; do not add unreleased behavior
+to a frozen version.

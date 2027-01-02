@@ -1,0 +1,29 @@
+---
+title: மைய இயந்திரம்
+sidebar_label: மைய இயந்திரம்
+description: "@interactive-video-labs/core இயந்திரம், நிலை இயந்திரம், cue-கள், கிளைபிரிவு மற்றும் ஸ்ட்ரீம் பாதுகாப்பு."
+---
+
+# மைய இயந்திரம்
+
+`@interactive-video-labs/core` (`0.4.0`) என்பது சார்பற்ற TypeScript SDK ஆகும்.
+
+## முக்கிய பகுதிகள்
+
+- **`IVLabsPlayer`**: `new IVLabsPlayer('player-container', config)` மற்றும் `player.destroy()`.
+- **நிலை இயந்திரம்**: `idle`, `playing`, `waitingForInteraction`.
+- **ஊடாடல்கள்**: `choice`, `text`, `choice-video-segment-change`.
+- **முடிவு ஏற்பிகள்**: `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter`.
+- **நேரலை ஒத்திசைவு**: `LiveSyncAdapter`, `WebSocketSyncTransport`.
+
+## ஸ்ட்ரீம் பாதுகாப்பு (`0.4.0`)
+
+- **கிளையன்ட் தடுப்புகள்**: `preventContextMenu`, `disableDownloadAttribute`, `disablePictureInPicture`, `blockSaveShortcut`, `watermark`.
+- **முன்கூட்டிய புதுப்பிப்பு**: `expiresAt`, `refreshBeforeExpiryMs`, `prefetchLeadMs`.
+- **பல-CDN மாற்று**: `fallbackUrls`, `cdnCooldownMs`.
+- **`401`/`403` மீட்பு**: `maxUnauthorizedRetries`.
+- **Hooks**: `onStreamTokenExpiring`, `resolveMediaRequest`, `onProtectionEvent`.
+
+:::note பாதுகாப்பு எல்லை
+கிளையன்ட் நடவடிக்கைகள் சேவையகச் சரிபார்ப்பு அல்லது DRM-க்கு மாற்றாகாது.
+:::

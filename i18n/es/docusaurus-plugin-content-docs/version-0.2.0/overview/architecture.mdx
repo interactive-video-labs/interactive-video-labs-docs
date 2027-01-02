@@ -1,0 +1,60 @@
+---
+title: Arquitectura
+sidebar_label: Arquitectura
+description: Cómo encajan el motor principal en TypeScript, los adaptadores de frameworks de interfaz, los paquetes de backend en Python, la CLI y el estudio visual.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Arquitectura
+
+**Interactive Video Labs** utiliza una arquitectura modular que separa la orquestación de la reproducción interactiva, el estado del espectador y la resiliencia de entrega de streams de la renderización de la interfaz, la persistencia en backend y las herramientas de autoría.
+
+## Capas arquitectónicas
+
+- **Motor principal (`@interactive-video-labs/core`)**: Motor TypeScript sin dependencias (ESM y CJS) que coordina reproducción, cues, interacciones, segmentos ramificados, persistencia de decisiones, sincronización en vivo, localización, depuración y entrega resiliente de streams firmados.
+- **Adaptadores de frameworks frontend**: Integraciones ligeras y tipadas para **React** (`@interactive-video-labs/react`), **Vue 3** (`@interactive-video-labs/vue`), **Angular 19–22** (`@interactive-video-labs/angular`) y **Svelte** (`@interactive-video-labs/svelte`).
+- **Backend y almacenamiento en Python**: Registro de decisiones, reanudación de sesiones, validación de transiciones, modelos de protocolo de sesión en vivo y contratos de credenciales de stream en `interactive-video-labs-core` (Python, Pydantic 2.x, SQLAlchemy 2.x), junto con adaptadores HTTP en `interactive-video-labs-fastapi` e `interactive-video-labs-flask`.
+- **Herramientas CLI (`@interactive-video-labs/cli`)**: Interfaz de línea de comandos (`ivlabs`) para scaffolding, migración de configuración, validación/simulación de grafos, empaquetado/comparación de bundles, verificación de backend, monitoreo WebSocket y diagnóstico.
+- **Autoría y demos (`interactive-video-studio`, `interactive-video-labs-demo`)**: Editor visual en el navegador para crear bundles ramificados y demostración en Storybook que ejecuta los cuatro adaptadores con una configuración remota compartida (`https://interactive-video-labs.github.io/data/ivlabs-player-config.json`).
+
+## Componentes internos del motor principal
+
+Dentro de `@interactive-video-labs/core`, `IVLabsPlayer` coordina varios subsistemas enfocados:
+
+- **Controlador del reproductor (`IVLabsPlayer`)**: Se inicializa mediante `new IVLabsPlayer(containerId, playerConfig)` para coordinar la carga de medios, evaluación de cues, flujo de interacción, analítica y limpieza mediante `destroy()`.
+- **Máquina de estados**: Rastrea estados explícitos como `idle`, `playing` y `waitingForInteraction`.
+- **Manejador de cues y subtítulos**: Evalúa cues por tiempo y coincide con texto de subtítulos conservando los tiempos configurados para los cues independientes.
+- **Gestor de interacciones**: Administra indicaciones de selección (`choice`), entrada de texto (`text`) y cambio de segmento (`choice-video-segment-change`).
+- **Gestor de segmentos**: Controla las transiciones entre segmentos de video y rutas ramificadas.
+- **Adaptadores de decisión y sincronización en vivo**: Desacopla el almacenamiento mediante `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter` o adaptadores personalizados, y admite sincronización multiparticipante con `LiveSyncAdapter` o `WebSocketSyncTransport`.
+- **Protección de stream y entrega resiliente**: Admite medidas disuasorias en cliente, marcas de agua dinámicas, pre-actualización de URLs firmadas (`prefetchLeadMs`, `refreshBeforeExpiryMs`), conmutación multi-CDN (`fallbackUrls`, `cdnCooldownMs`), recuperación acotada ante `401`/`403` (`maxUnauthorizedRetries`) y hooks desacoplados (`onStreamTokenExpiring`, `resolveMediaRequest`, `onProtectionEvent`).
+- **Analítica, localización y depurador**: Emite eventos estructurados (`PLAYER_LOADED`, `VIDEO_STARTED`, `VIDEO_PAUSED`, `VIDEO_ENDED`, `CUE_TRIGGERED`, `INTERACTION_COMPLETED`, `ERROR`), admite diccionarios de traducción y ofrece un depurador de línea de tiempo con exportación JSON.
+
+## Flujo de ejecución típico
+
+1. **Inicializar y cargar**: La aplicación host o adaptador crea `IVLabsPlayer` con un ID de contenedor, URL de video, cues, localización opcional, configuración `protection` y un adaptador de decisión.
+2. **Reproducir y evaluar cues**: Durante la reproducción se monitorean marcas de tiempo y subtítulos y se emite `CUE_TRIGGERED`. Si `protection.expiresAt` está definido, la pre-actualización programa la renovación del token sin interrumpir la reproducción.
+3. **Pausar e interactuar**: Cuando un cue requiere entrada, la máquina de estados pasa a `waitingForInteraction` y presenta la indicación.
+4. **Persistir y ramificar**: Las respuestas emiten `INTERACTION_COMPLETED`, registran la decisión y, si corresponde, cambian al segmento destino.
+5. **Recuperar y conmutar**: Ante errores de red/timeout/`5xx` del CDN, el reproductor conmuta entre `fallbackUrls` respetando `cdnCooldownMs`; ante `401`/`403`, reintenta renovar el token hasta `maxUnauthorizedRetries` restaurando `currentTime` y el estado de reproducción.
+6. **Sincronizar estado en backend**: Los adaptadores de FastAPI o Flask persisten decisiones, reconstruyen sesiones, validan transiciones y emiten credenciales serializadas con `by_alias=True` (`expiresAt` en ms y `fallbackUrls`).
+
+:::note Límites entre repositorios y documentación
+Mantén las firmas detalladas de API, los pasos de compilación y las guías de desarrollo específicas en cada repositorio de paquete, y usa este sitio para la arquitectura y los flujos entre paquetes.
+:::
+
+## Patrones de integración de frameworks
+
+<Tabs>
+  <TabItem value="react-vue" label="React y Vue 3" default>
+    <code>@interactive-video-labs/react</code> ofrece un componente declarativo con props tipadas, callbacks de analítica, hooks de protección sincronizados por ref y una ref imperativa <code>InteractiveVideoHandle</code>. <code>@interactive-video-labs/vue</code> envuelve el motor en un componente Composition API de Vue 3 con props reactivas, eventos tipados y hooks mediante ref.
+  </TabItem>
+  <TabItem value="angular-svelte" label="Angular 19–22 y Svelte">
+    <code>@interactive-video-labs/angular</code> expone el componente standalone <code>InteractiveVideoComponent</code> (<code>iv-interactive-video</code>) con <code>@Input()</code> y <code>@Output()</code>. <code>@interactive-video-labs/svelte</code> exporta una acción de Svelte (<code>use:InteractiveVideo</code>) que emite eventos DOM, sincroniza referencias de hooks y expone <code>onPlayerReady</code>.
+  </TabItem>
+  <TabItem value="plain-js" label="JS plano / Core">
+    Los equipos pueden importar <code>@interactive-video-labs/core</code> directamente —como se muestra en <code>examples/index.html</code> dentro de <code>interactive-video-core</code>— cuando no utilizan un framework de interfaz.
+  </TabItem>
+</Tabs>

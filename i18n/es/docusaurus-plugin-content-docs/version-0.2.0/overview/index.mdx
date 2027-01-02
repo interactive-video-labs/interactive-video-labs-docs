@@ -1,0 +1,91 @@
+---
+id: overview
+title: Descripción general
+sidebar_label: Descripción general
+description: SDKs modulares, adaptadores de frameworks, backends en Python, herramientas CLI y un estudio visual para crear experiencias de video interactivo basadas en cues, adaptativas y ramificadas.
+---
+
+import Link from '@docusaurus/Link';
+
+export const EcosystemCard = ({ title, pkg, description, href }) => (
+  <div
+    style={{
+      border: '1px solid var(--ifm-color-emphasis-300)',
+      borderRadius: '8px',
+      padding: '1rem',
+      marginBottom: '0.75rem',
+    }}
+  >
+    <strong>{title}</strong>
+    {pkg && (
+      <div style={{ fontSize: '0.875rem', opacity: 0.85, marginTop: '0.15rem' }}>
+        <code>{pkg}</code>
+      </div>
+    )}
+    <p style={{ margin: '0.5rem 0 0.5rem' }}>{description}</p>
+    <Link to={href}>Más información →</Link>
+  </div>
+);
+
+# Interactive Video Labs
+
+**Interactive Video Labs** es un ecosistema de código abierto de SDKs modulares en TypeScript, adaptadores de frameworks de interfaz, paquetes de backend en Python, herramientas CLI y un estudio en el navegador para convertir el video lineal en **experiencias interactivas basadas en cues, adaptativas y ramificadas**.
+
+En lugar de tratar el video únicamente como reproducción pasiva, Interactive Video Labs admite interacciones basadas en cues, seguimiento del estado del estudiante, sincronización de sesiones en vivo, entrega resiliente de streams firmados y flujos ramificados en frontends web y servicios backend.
+
+:::tip Alcance de este sitio de documentación
+Este sitio se centra en la **arquitectura entre paquetes, los conceptos, las guías de extremo a extremo y la navegación del ecosistema**. Los detalles de API específicos de cada paquete, la configuración de desarrollo y las políticas de contribución residen en el README y la documentación de cada repositorio.
+:::
+
+## Capas del ecosistema
+
+<EcosystemCard
+  title="Motor principal"
+  pkg="@interactive-video-labs/core"
+  description="Motor TypeScript sin dependencias (ESM + CJS) para reproducción basada en cues, gestión de estado, segmentos ramificados, adaptadores de decisión, sincronización en vivo y entrega resiliente de streams firmados."
+  href="/docs/core"
+/>
+
+<EcosystemCard
+  title="Adaptadores de frameworks frontend"
+  pkg="@interactive-video-labs/react · @interactive-video-labs/vue · @interactive-video-labs/angular · @interactive-video-labs/svelte"
+  description="Adaptadores ligeros y tipados para React, Vue 3, Angular (19–22) y Svelte con props reactivas, eventos, sincronización en vivo y hooks de protección sincronizados por ref."
+  href="/docs/wrappers"
+/>
+
+<EcosystemCard
+  title="Backend y almacenamiento en Python"
+  pkg="interactive-video-labs-core · interactive-video-labs-fastapi · interactive-video-labs-flask"
+  description="Paquetes en Python, Pydantic 2.x, SQLAlchemy 2.x, FastAPI y Flask para registros de decisiones, reanudación de sesiones, validación de transiciones y credenciales de stream verificadas por permisos."
+  href="/docs/backend"
+/>
+
+<EcosystemCard
+  title="CLI y generación de proyectos"
+  pkg="@interactive-video-labs/cli (ivlabs)"
+  description="CLI oficial para crear proyectos, migrar configuraciones, validar y simular grafos ramificados, empaquetar y comparar bundles, verificar sincronización con el backend, telemetría en vivo y diagnóstico."
+  href="/docs/tooling/cli"
+/>
+
+<EcosystemCard
+  title="Estudio visual y demos multi-framework"
+  pkg="interactive-video-studio · interactive-video-labs-demo"
+  description="Editor visual de video ramificado en el navegador para crear bundles de proyecto, además de una demo en Storybook que muestra los cuatro adaptadores con una configuración remota compartida."
+  href="/docs/tooling/studio"
+/>
+
+## Capacidades clave
+
+- **Disparadores de cues y subtítulos:** Coordina disparadores por tiempo y por texto de subtítulos para indicaciones interactivas (`choice`, `text`, `choice-video-segment-change`).
+- **Soporte multi-framework:** Usa `@interactive-video-labs/core` directamente o intégralo mediante los adaptadores para React, Vue 3, Angular (19–22) o Svelte.
+- **Protección de stream y resiliencia multi-CDN:** Configura medidas disuasorias en cliente, marcas de agua, pre-actualización proactiva de URLs firmadas (`prefetchLeadMs`), conmutación por error multi-CDN con `fallbackUrls` y enfriamiento, recuperación acotada ante `401`/`403` y hooks desacoplados del host.
+- **Persistencia en backend y credenciales de stream:** Almacena registros de decisiones y reconstruye sesiones con SQLAlchemy 2.x, y expone rutas HTTP para decisiones, transiciones y tokens de stream mediante FastAPI o Flask (`ivlabs-server`).
+- **CLI y edición visual:** Genera proyectos con `ivlabs init`, valida/simula grafos ramificados, empaqueta/compara bundles y edita visualmente en **Interactive Video Studio**.
+
+## Próximos pasos
+
+- **Arquitectura:** Lee [Arquitectura](/docs/overview/architecture) para ver cómo encajan el motor principal, los adaptadores, los backends en Python, la CLI y Studio.
+- **Stack tecnológico:** Consulta [Stack tecnológico](/docs/overview/tech-stack) para lenguajes, herramientas de compilación, pruebas e infraestructura de publicación.
+- **Inicio rápido:** Ve a [Inicio rápido](/docs/getting-started/quickstart) para generar un proyecto con `ivlabs init` o instalar paquetes manualmente.
+- **Referencia CLI:** Consulta [CLI (`ivlabs`)](/docs/tooling/cli) para flujos de scaffolding, grafos, bundles, sincronización, monitoreo y diagnóstico.
+- **Studio y demos:** Explora [Studio y demos](/docs/tooling/studio) para el editor visual y las demos en Storybook.

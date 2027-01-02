@@ -1,20 +1,32 @@
 ---
 title: Contribuir
 sidebar_label: Contribuir
-description: Cómo contribuir a la documentación, las demos y los repositorios de SDK de Interactive Video Labs.
+description: Cómo contribuir a la documentación, SDKs, adaptadores, backends en Python, CLI, Studio y demos de Interactive Video Labs.
 ---
 
 # Contribuir
 
-Las contribuciones a la documentación, las demos de muestra y los paquetes SDK de **Interactive Video Labs** son bienvenidas.
+Las contribuciones en todo el ecosistema de **Interactive Video Labs** son bienvenidas.
 
 ## Dónde contribuir
 
-- **Documentación y sitio web:** Usa el [repositorio fuente de documentación](https://github.com/interactive-video-labs/interactive-video-labs-docs) para guías multidocumentación, configuración de Docusaurus y archivos fuente traducidos. El [repositorio github.io](https://github.com/interactive-video-labs/interactive-video-labs.github.io) contiene salida generada de GitHub Pages y no debe editarse como fuente de documentación.
-- **Motor principal y adaptadores:** Abre incidencias o solicitudes de incorporación de cambios en el repositorio del paquete correspondiente ([motor principal](https://github.com/interactive-video-labs/interactive-video-core), [adaptador de React](https://github.com/interactive-video-labs/interactive-video-react-wrapper), [adaptador de Vue](https://github.com/interactive-video-labs/interactive-video-vue-wrapper), [adaptador de Angular](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) o [adaptador de Svelte](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper)).
-- **Backends Python (FastAPI y Flask):** Consulta [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) y [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask) para conocer sus políticas de `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` y `SECURITY.md`.
+- **Sitio de documentación:** Abre issues o pull requests en [interactive-video-labs-docs](https://github.com/interactive-video-labs/interactive-video-labs-docs). Actualiza la fuente en inglés bajo `docs/`, actualiza `sidebars.ts` si cambia la navegación y ejecuta `pnpm run typecheck && pnpm run build`.
+- **Motor principal y adaptadores:**
+  - [interactive-video-core](https://github.com/interactive-video-labs/interactive-video-core)
+  - [interactive-video-react-wrapper](https://github.com/interactive-video-labs/interactive-video-react-wrapper)
+  - [interactive-video-vue-wrapper](https://github.com/interactive-video-labs/interactive-video-vue-wrapper)
+  - [interactive-video-angular-wrapper](https://github.com/interactive-video-labs/interactive-video-angular-wrapper)
+  - [interactive-video-svelte-wrapper](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper)
+- **Backends en Python:**
+  - [interactive-video-backend-core](https://github.com/interactive-video-labs/interactive-video-backend-core)
+  - [interactive-video-labs-fastapi](https://github.com/interactive-video-labs/interactive-video-labs-fastapi)
+  - [interactive-video-labs-flask](https://github.com/interactive-video-labs/interactive-video-labs-flask)
+- **CLI, Studio y demos:**
+  - [interactive-video-cli](https://github.com/interactive-video-labs/interactive-video-cli)
+  - [interactive-video-studio](https://github.com/interactive-video-labs/interactive-video-studio)
+  - [interactive-video-labs-demo](https://github.com/interactive-video-labs/interactive-video-labs-demo)
 
-## Directrices generales
+## Pautas generales
 
-- Sigue el `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` y `SECURITY.md` de cada repositorio (y `DEVELOPER.md`, cuando esté disponible) al abrir incidencias o solicitudes de incorporación de cambios.
-- Mantén las guías y flujos de trabajo entre paquetes en el sitio de documentación, mientras mantienes la configuración específica de cada paquete, los detalles de referencia de API y las notas de versión cerca del repositorio de cada paquete.
+- Sigue `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` y `SECURITY.md` (y `DEVELOPER.md` si existe) en cada repositorio.
+- Mantén la arquitectura y las guías entre paquetes en este sitio de documentación, y los detalles de API específicos en cada repositorio.

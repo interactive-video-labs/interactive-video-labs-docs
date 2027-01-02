@@ -18,13 +18,18 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'CLI & Studio',
-      items: ['tooling/cli', 'tooling/studio'],
+      items: [
+        'tooling/cli',
+        'tooling/studio',
+      ],
     },
     {
       type: 'category',
       label: 'Contributing',
       link: { type: 'doc', id: 'contributing/index' },
-      items: ['contributing/versioning'],
+      items: [
+        'contributing/versioning',
+      ],
     },
   ],
 };

@@ -7,36 +7,30 @@ description: Langages, frameworks, outils de test et infrastructure de publicati
 
 # Stack technique
 
-**Interactive Video Labs** couvre des SDKs frontend TypeScript, des packages backend Python et des sites de documentation statiques afin que les équipes puissent intégrer la vidéo interactive dans des stacks web et de services modernes.
+**Interactive Video Labs** couvre des SDK frontend TypeScript, des paquets backend Python, un outil CLI Node.js, un studio visuel React et des sites statiques.
 
 ## Stack frontend et SDK
 
-- **Moteur principal (`@interactive-video-labs/core`) :**
-  - **Langage et formats :** TypeScript indépendant du framework, compilé en ESM et CommonJS (CJS) avec des définitions de types centralisées
-  - **Environnement d'exécution et API :** HTML5 `<video>`, stockage du navigateur (`LocalStorageDecisionAdapter`), synchronisation fetch/JSON (`RemoteApiDecisionAdapter`) et synchronisation en direct via WebSocket (`WebSocketSyncTransport`)
-  - **Tests :** Tests unitaires avec **Vitest** et une démo HTML autonome (`examples/index.html`)
-- **Adaptateurs pour frameworks :**
-  - **React (`@interactive-video-labs/react`) :** Composant React déclaratif avec des propriétés typées et des callbacks d'analyse
-  - **Vue 3 (`@interactive-video-labs/vue`) :** Composant adaptateur Vue 3 avec Composition API, propriétés et événements
-  - **Angular 19-22 (`@interactive-video-labs/angular`) :** Composant adaptateur Angular utilisant des liaisons `@Input()` et des émetteurs `@Output()`
-  - **Svelte (`@interactive-video-labs/svelte`) :** Adaptateur réactif pour Svelte et SvelteKit
+- **Moteur principal (`@interactive-video-labs/core` `0.4.0`) :** TypeScript sans dépendance (ESM + CJS, **tsup**), HTML5 `<video>`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter`, `WebSocketSyncTransport`, **Vitest**.
+- **Wrappers (suivent core `^0.4.0`) :**
+  - **React (`0.3.2`)** : React 17+/18+, props typées et ref impérative.
+  - **Vue 3 (`0.4.0`)** : Composition API, emits tipés et hooks par ref.
+  - **Angular (`0.4.0`)** : Composant standalone Angular 19–22 (`iv-interactive-video`).
+  - **Svelte (`0.4.0`)** : Action `use:InteractiveVideo` compatible Svelte 5 (Node >=18).
 
 ## Stack backend Python
 
-- **Stockage et modèles (`interactive-video-labs-core`) :** Couche de persistance relationnelle en Python et **SQLAlchemy** pour les repères vidéo interactifs et les définitions de leçons
-- **Adaptateur FastAPI (`interactive-video-labs-fastapi`) :** Routes **FastAPI** et intégration avec les services backend pour servir les repères, métadonnées, décisions, états de session et validations de transitions de nœuds
-- **Adaptateur Flask (`interactive-video-labs-flask`) :** Endpoints HTTP **Flask** pour les décisions, l'état de session et la validation des transitions de nœuds
+- **`interactive-video-labs-core` (`0.4.0`) :** Python `^3.10`, **Pydantic 2.x**, **SQLAlchemy 2.x** (async).
+- **`interactive-video-labs-fastapi` (`0.4.0`) :** **FastAPI** (`>=0.115`), **Uvicorn**, CLI `ivlabs-server`.
+- **`interactive-video-labs-flask` (`0.2.0`) :** **Flask** (`>=3.0`, async), CLI `ivlabs-server`.
 
-## Sites de documentation et de démos
+## CLI, Studio et démos
 
-- **Hub de l'organisation et extraits d'exemple (`interactive-video-labs.github.io`) :** HTML et CSS statiques hébergés sur GitHub Pages avec des ressources vidéo lisibles dans le navigateur
-- **Site de documentation (`interactive-video-labs-docs`) :** Créé avec **Docusaurus** (TypeScript + MDX) et déployé sur GitHub Pages via GitHub Actions
+- **CLI (`@interactive-video-labs/cli` `0.2.7`) :** TypeScript, **Commander**, **Zod**, **tsup**, **Vitest** (Node >=22).
+- **Studio (`interactive-video-studio`) :** **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**.
+- **Démos (`interactive-video-labs-demo`) :** **Vite**, **Storybook 11**, **MSW**, **Playwright**, **Chromatic**.
 
-## Ingénierie du workspace, CI et publications
+## Documentation et CI/CD
 
-- **Gestion des packages :** Workspaces `pnpm` pour les packages JavaScript/TypeScript et empaquetage `pip` / PyPI pour les bibliothèques Python
-- **Qualité et automatisation :** **Commitlint** pour les conventions de messages de commit, **Renovate** pour les mises à jour automatisées des dépendances et des flux automatisés de publication sur **npm** (avec provenance) et **PyPI**
-
-:::tip Où consulter les versions et scripts des packages
-Pour connaître les versions exactes prises en charge de Node.js/Python, les scripts de compilation et les commandes de test locales, consulte `package.json`, `pyproject.toml` et le README de chaque dépôt.
-:::
+- **Documentation (`interactive-video-labs-docs`) :** **Docusaurus 3** (5 langues : `en`, `es`, `fr`, `ar`, `ta`), déployé sur GitHub Pages via GitHub Actions.
+- **Outillage :** Workspaces `pnpm`, **Poetry** / `pip` / `uv`, **ESLint**, **Prettier**, **Vitest**, **pytest**, **Commitlint**, pipelines **npm** et **PyPI**.

@@ -1,22 +1,25 @@
 ---
-title: Adaptateurs pour frameworks frontend
-sidebar_label: Adaptateurs frontend
-description: Adaptateurs pour frameworks d'interface utilisateur React, Vue 3, Angular et Svelte dans Interactive Video Labs.
+title: Wrappers frontend
+sidebar_label: Wrappers frontend
+description: Wrappers UI pour React, Vue 3, Angular et Svelte dans Interactive Video Labs.
 ---
 
-# Adaptateurs pour frameworks frontend
+# Wrappers frontend
 
-**Interactive Video Labs** fournit des adaptateurs légers et fortement typés pour frameworks, créés sur `@interactive-video-labs/core`, afin que tu puisses intégrer des lecteurs vidéo interactifs basés sur des repères et ramifiés dans des applications web modernes sans reconstruire l'orchestration de lecture depuis zéro.
+**Interactive Video Labs** fournit des wrappers légers et typés au-dessus de `@interactive-video-labs/core` (`^0.4.0`) sans recréer `IVLabsPlayer` lorsque l'identité des callbacks change.
 
-## Adaptateurs disponibles
+## Wrappers disponibles
 
-- **Adaptateur React (`@interactive-video-labs/react`) :** [interactive-video-react-wrapper](https://github.com/interactive-video-labs/interactive-video-react-wrapper) — Composant React déclaratif avec des propriétés typées (`videoUrl`, `cues`, `translations`, `protection` et options supplémentaires de `PlayerConfig`), des callbacks d'analyse (`onAnalyticsEvent`) et des hooks de synchronisation en direct (`onLiveSyncEvent`, `onLiveSyncStatus`)
-- **Adaptateur Vue (`@interactive-video-labs/vue`) :** [interactive-video-vue-wrapper](https://github.com/interactive-video-labs/interactive-video-vue-wrapper) — Composant Vue 3 avec Composition API prenant en charge les propriétés réactives, les événements typés, les repères/traductions dynamiques, les adaptateurs de décisions, la synchronisation de sessions en direct, les options de protection et l'accès direct au lecteur/référence (`syncToLive()`)
-- **Adaptateur Angular (`@interactive-video-labs/angular`) :** [interactive-video-angular-wrapper](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) — Composant autonome pour Angular (19-22) utilisant les liaisons `@Input()`, les émetteurs d'événements `@Output()`, la prise en charge de la synchronisation en direct et les adaptateurs de décisions
-- **Adaptateur Svelte (`@interactive-video-labs/svelte`) :** [interactive-video-svelte-wrapper](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper) — Adaptateur réactif pour Svelte / SvelteKit (action et propriétés/événements) avec repères/traductions dynamiques, synchronisation de sessions en direct, persistance des décisions et accès au lecteur/aux contrôles via `onPlayerReady`
+| Framework | Paquet | Version | Prérequis peer | Modèle |
+| --- | --- | --- | --- | --- |
+| **React** | [`@interactive-video-labs/react`](https://github.com/interactive-video-labs/interactive-video-react-wrapper) | `0.3.2` | `react` / `react-dom` `>=17 \|\| >=18` | Composant (`<InteractiveVideo />`) + ref impérative |
+| **Vue 3** | [`@interactive-video-labs/vue`](https://github.com/interactive-video-labs/interactive-video-vue-wrapper) | `0.4.0` | `vue` `^3.0.0` | Composant Composition API |
+| **Angular** | [`@interactive-video-labs/angular`](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) | `0.4.0` | `@angular/core` / `common` `~19.x – ~22.x` | Composant standalone (`<iv-interactive-video>`) |
+| **Svelte** | [`@interactive-video-labs/svelte`](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper) | `0.4.0` | `@interactive-video-labs/core` `^0.4.0` | Action Svelte (`use:InteractiveVideo`) |
 
-## Comment choisir un adaptateur
+- **React :** Props typées, callbacks d'analytique et synchro en direct, hooks de protection via ref et ref impérative `InteractiveVideoHandle`.
+- **Vue 3 :** Props réactives, emits tipés, `syncToLive()` via template ref et hooks par `ref`.
+- **Angular :** Composant standalone `iv-interactive-video` avec `@Input()`, `@Output()` et `decisionAdapterType`.
+- **Svelte :** Action `use:InteractiveVideo`, événements DOM, `onPlayerReady(player, controls)` et exemples dans `examples/`.
 
-- Choisis l'adaptateur correspondant au framework d'interface utilisateur et aux exigences de version de ton application, puis associe-le à `@interactive-video-labs/core`.
-- Consulte le `README.md`, `DEVELOPER.md` et le répertoire `examples/` de chaque dépôt d'adaptateur pour obtenir les tableaux complets des propriétés/événements, les guides de configuration et les exemples exécutables.
-- Consulte [Démarrage rapide](/docs/getting-started/quickstart) pour l'installation des packages et les premières étapes de configuration.
+Consultez le [Démarrage rapide](/docs/getting-started/quickstart) et la [démo Storybook](/docs/tooling/studio).

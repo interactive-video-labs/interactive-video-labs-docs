@@ -1,0 +1,46 @@
+---
+title: Motor principal
+sidebar_label: Motor principal
+description: Descripción general del motor TypeScript @interactive-video-labs/core, máquina de estados, cues, ramificación de segmentos, adaptadores de decisión, sincronización en vivo y protección de stream.
+---
+
+# Motor principal
+
+El motor principal (`@interactive-video-labs/core` `0.4.0`) es un SDK TypeScript sin dependencias que coordina la reproducción interactiva de video, cues, interacciones, segmentos ramificados, persistencia de decisiones, sincronización en vivo, localización, telemetría y entrega resiliente de streams firmados.
+
+## Subsistemas clave
+
+- **Controlador del reproductor (`IVLabsPlayer`):** Se instancia con `new IVLabsPlayer('player-container', config)` para coordinar la carga de medios, evaluación de cues, interacciones, analítica y limpieza mediante `player.destroy()`.
+- **Máquina de estados:** Rastrea estados explícitos (`idle`, `playing`, `waitingForInteraction`).
+- **Manejador de cues y subtítulos:** Evalúa cues por tiempo y coincide con texto de subtítulos conservando tiempos configurados para otros cues.
+- **Gestor de interacciones:** Administra indicaciones de selección (`choice`), texto (`text`) y cambio de segmento (`choice-video-segment-change`).
+- **Gestor de segmentos:** Cambia fluidamente entre segmentos de video o rutas guiadas manteniendo la línea de tiempo.
+- **Adaptadores de decisión:**
+  - `InMemoryDecisionAdapter` — almacenamiento en memoria para una sola sesión.
+  - `LocalStorageDecisionAdapter` — persistencia en `localStorage` entre sesiones.
+  - `RemoteApiDecisionAdapter` — adaptador de API JSON remota con endpoints predeterminados `GET|POST|DELETE /sessions/{sessionId}/decisions` y `GET|PUT /sessions/{sessionId}/progress`, más `onSyncStatus`.
+- **Sincronización de sesiones en vivo:** Sincronización multiparticipante mediante `LiveSyncAdapter` o `WebSocketSyncTransport`.
+- **Analítica, localización y depurador:** Emite eventos estructurados (`PLAYER_LOADED`, `VIDEO_STARTED`, `VIDEO_PAUSED`, `VIDEO_ENDED`, `CUE_TRIGGERED`, `INTERACTION_COMPLETED`, `ERROR`), admite diccionarios de traducción y ofrece un depurador opcional con exportación JSON.
+
+## Protección de stream y entrega resiliente (`0.4.0`)
+
+Configura medidas disuasorias en cliente, renovación proactiva de URLs firmadas, conmutación multi-CDN y recuperación acotada ante `401`/`403` mediante la opción `protection` (`PlayerProtectionConfig` / `ProtectionConfig`):
+
+- **Medidas disuasorias:** `preventContextMenu`, `disableDownloadAttribute`, `disablePictureInPicture`, `blockSaveShortcut` y `watermark` dinámico (`enabled`, `text`, `opacity`).
+- **Pre-actualización proactiva:** `expiresAt` (ms o `Date`), `refreshBeforeExpiryMs` y `prefetchLeadMs` ejecutan una actualización en segundo plano antes del vencimiento.
+- **Conmutación multi-CDN:** `fallbackUrls` (`CdnCandidate[]`) y `cdnCooldownMs` conmutan automáticamente ante errores de red/timeout/`5xx` e invocan `onStreamTokenExpiring` con `reason: 'cdn_failover'` cuando se agotan los candidatos.
+- **Recuperación acotada de autenticación:** `maxUnauthorizedRetries` limita los reintentos ante `401`/`403`, restaurando `currentTime` y estado de reproducción o emitiendo `ERROR` si se agotan.
+- **Hooks desacoplados del host:**
+  - `onStreamTokenExpiring` — recibe `{ videoUrl, expiresAt, reason?, currentTime?, failedUrl?, statusCode? }` con `reason` en `'prefetch' | 'expiring' | 'unauthorized' | 'cdn_failover'`.
+  - `resolveMediaRequest` — recibe `{ url, kind, attempt }` y devuelve `{ url?, headers?, credentials? }`.
+  - `onProtectionEvent` — emite eventos normalizados (`prefetch_started`, `prefetch_succeeded`, `prefetch_failed`, `token_refreshed`, `cdn_failover`, `auth_recovery_retry`, `auth_recovery_failed`, `deterrent_triggered`).
+
+:::note Límite de seguridad
+Las medidas del lado cliente disuaden descargas casuales, pero no sustituyen la validación de tokens en el servidor, las comprobaciones de permisos ni el DRM. Combina `protection` con las rutas protegidas del [Backend en Python](/docs/backend).
+:::
+
+## Repositorio y referencia
+
+- **Repositorio:** [interactive-video-core](https://github.com/interactive-video-labs/interactive-video-core)
+- **Paquete:** [@interactive-video-labs/core en npm](https://www.npmjs.com/package/@interactive-video-labs/core)
+- **Inicio rápido:** Consulta [Inicio rápido](/docs/getting-started/quickstart) para instalar e inicializar el reproductor.

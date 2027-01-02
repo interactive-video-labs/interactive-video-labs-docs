@@ -1,0 +1,43 @@
+---
+title: Studio والعروض التوضيحية
+sidebar_label: Studio والعروض التوضيحية
+description: المحرر المرئي للفيديو المتشعب (Interactive Video Studio) وعرض Storybook متعدد أطر العمل.
+---
+
+# Studio والعروض التوضيحية
+
+[Interactive Video Studio](https://github.com/interactive-video-labs/interactive-video-studio) هو محرر يعمل في المتصفح (React وTypeScript وVite وTailwind CSS) لإنشاء مشاريع فيديو متشعبة لـ `IVLabsPlayer`.
+
+## أبرز الميزات
+
+- إنشاء المقاطع وتحريرها وتحديد مقطع البداية وربط المسارات.
+- إضافة إشارات زمنية (`text` و`choice` و`choice-video-segment-change`).
+- فحص مخطط التشعب مع تحذيرات وأخطاء التحقق.
+- **معاينة مباشرة** مع سجل الأحداث.
+- استيراد وتصدير حزم مشاريع محمولة وتحميل الإعدادات البعيدة `https://interactive-video-labs.github.io/data/ivlabs-player-config.json`.
+
+## التشغيل محليًا
+
+```bash
+pnpm install
+pnpm dev
+```
+
+## مسارات المزامنة مع الخلفية
+
+| العملية | الطريقة والمسار |
+| --- | --- |
+| تحميل المشروع | `GET /api/v1/projects/{projectId}` |
+| حفظ المشروع | `PUT /api/v1/projects/{projectId}` |
+| التحقق من الانتقال | `POST /api/v1/transitions/validate` |
+| تسجيل القرار | `POST /api/v1/decisions` |
+| جلب حالة الجلسة | `GET /api/v1/sessions/{sessionId}` |
+
+## العروض التوضيحية متعددة الأطر
+
+يعرض [`interactive-video-labs-demo`](https://github.com/interactive-video-labs/interactive-video-labs-demo) أغلفة React وAngular وVue وSvelte في Storybook 11.
+
+```bash
+pnpm install
+pnpm storybook
+```

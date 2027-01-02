@@ -1,0 +1,56 @@
+---
+title: CLI et génération de projets
+sidebar_label: CLI et Scaffolding
+description: Initialisez des projets, migrez des configurations, validez des graphes, empaquetez des bundles et vérifiez le backend avec @interactive-video-labs/cli.
+---
+
+# CLI et génération de projets
+
+L'outil en ligne de commande officiel est [`@interactive-video-labs/cli`](https://github.com/interactive-video-labs/interactive-video-cli) (`0.2.7`, binaire `ivlabs`, Node.js `>=22`).
+
+:::info Remplace `ivlabs-create`
+[`ivlabs-create`](https://github.com/interactive-video-labs/ivlabs-create) est archivé et remplacé par `@interactive-video-labs/cli`. Utilisez `ivlabs init` et `ivlabs migrate`.
+:::
+
+## Installation
+
+```bash
+pnpm add -g @interactive-video-labs/cli
+```
+
+## Commandes
+
+- `ivlabs init [dir]` — Assistant interactif ou mode non interactif avec installation optionnelle des dépendances.
+- `ivlabs migrate` — Migration des configurations héritées vers `ivlabs.config.json`.
+- `ivlabs graph validate` / `simulate` — Validation et simulation des graphes ramifiés.
+- `ivlabs bundle pack` / `diff` — Validation, nettoyage et comparaison des bundles.
+- `ivlabs sync check` / `transition` / `session` / `replay` — Vérification backend et rejeu des décisions.
+- `ivlabs watch room` / `debugger` — Suivi WebSocket en direct et inspection des logs.
+- `ivlabs doctor` — Diagnostics d'environnement et de connectivité.
+
+## Exemples
+
+```bash
+ivlabs init
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+ivlabs graph validate ./bundle.json --strict
+ivlabs bundle pack ./editor-state.json --out ./dist/bundle.clean.json
+ivlabs sync check
+ivlabs doctor
+```
+
+## Options de `ivlabs init`
+
+| Option | Valeurs / Défaut | Description |
+| --- | --- | --- |
+| `-w, --wrapper <type>` | `react`, `vue`, `angular`, `svelte` | Wrapper frontend. |
+| `-b, --backend <type>` | `none`, `fastapi`, `flask` | Adaptateur backend Python. |
+| `--backend-url <url>` | `http://localhost:8000` | URL de base du backend. |
+| `--install` | `false` | Installer les dépendances frontend. |
+| `--pm <manager>` | `npm`, `pnpm`, `yarn` | Gestionnaire de paquets Node. |
+| `--python-install` | prompt / `false` avec `--yes` | Installer les dépendances Python dans `server/.venv`. |
+| `--py-tool <tool>` | `uv`, `pip`, `poetry` | Outil d'installation Python. |
+| `--dry-run-install` | `false` | Afficher la commande sans l'exécuter. |
+| `-y, --yes` | `false` | Valeurs par défaut non interactives. |
+| `--no-interactive` | `false` | Désactiver les prompts. |
+| `--json` | `false` | Sortie JSON. |

@@ -1,0 +1,42 @@
+---
+title: கட்டமைப்பு
+sidebar_label: கட்டமைப்பு
+description: TypeScript மைய இயந்திரம், UI ரேப்பர்கள், Python பின்தளங்கள், CLI மற்றும் காட்சி ஸ்டூடியோ எவ்வாறு இணைந்து செயல்படுகின்றன.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# கட்டமைப்பு
+
+**Interactive Video Labs** ஊடாடும் வீடியோ இயக்கம், பார்வையாளர் நிலை மற்றும் ஸ்ட்ரீம் பாதுகாப்பு ஆகியவற்றை UI காட்சிப்படுத்தல் மற்றும் பின்தள சேமிப்பகத்திலிருந்து பிரித்து வைத்திருக்கும் மட்டு கட்டமைப்பைப் பயன்படுத்துகிறது.
+
+## கட்டமைப்பு அடுக்குகள்
+
+- **மைய இயந்திரம் (`@interactive-video-labs/core`)**: சார்பற்ற TypeScript இயந்திரம் (ESM மற்றும் CJS).
+- **முன்தள ரேப்பர்கள்**: **React**, **Vue 3**, **Angular 19–22**, மற்றும் **Svelte**.
+- **Python பின்தளம்**: `interactive-video-labs-core` (Python, Pydantic 2.x, SQLAlchemy 2.x), `interactive-video-labs-fastapi`, `interactive-video-labs-flask`.
+- **CLI (`@interactive-video-labs/cli`)**: `ivlabs` கருவி.
+- **ஸ்டூடியோ மற்றும் டெமோக்கள்**: `interactive-video-studio` மற்றும் `interactive-video-labs-demo` (`https://interactive-video-labs.github.io/data/ivlabs-player-config.json`).
+
+## மைய இயந்திர உள்ளமைவு
+
+- **கட்டுப்படுத்தி (`IVLabsPlayer`)**: `new IVLabsPlayer(containerId, playerConfig)` மற்றும் `destroy()`.
+- **நிலை இயந்திரம்**: `idle`, `playing`, `waitingForInteraction`.
+- **Cue மற்றும் ஊடாடல்கள்**: `choice`, `text`, `choice-video-segment-change`.
+- **முடிவு ஏற்பிகள் மற்றும் நேரலை ஒத்திசைவு**: `InMemoryDecisionAdapter`, `LocalStorageDecisionAdapter`, `RemoteApiDecisionAdapter`, `WebSocketSyncTransport`.
+- **ஸ்ட்ரீம் பாதுகாப்பு (`0.4.0`)**: `prefetchLeadMs`, `fallbackUrls`, `cdnCooldownMs`, `maxUnauthorizedRetries`, `onStreamTokenExpiring`, `resolveMediaRequest`, `onProtectionEvent`.
+
+## ஒருங்கிணைப்பு முறைகள்
+
+<Tabs>
+  <TabItem value="react-vue" label="React & Vue 3" default>
+    <code>@interactive-video-labs/react</code> கூறு மற்றும் <code>InteractiveVideoHandle</code> ref-ஐ வழங்குகிறது. <code>@interactive-video-labs/vue</code> Vue 3 Composition API கூறு மற்றும் <code>ref</code> வழியாகப் புதுப்பிக்கப்படும் hooks-ஐ வழங்குகிறது.
+  </TabItem>
+  <TabItem value="angular-svelte" label="Angular 19–22 & Svelte">
+    <code>@interactive-video-labs/angular</code> தனித்தனி <code>iv-interactive-video</code> கூறை வழங்குகிறது. <code>@interactive-video-labs/svelte</code> <code>use:InteractiveVideo</code> action மற்றும் <code>onPlayerReady</code>-ஐ வழங்குகிறது.
+  </TabItem>
+  <TabItem value="plain-js" label="Plain JS / Core">
+    <code>@interactive-video-labs/core</code>-ஐ நேரடியாகப் பயன்படுத்தலாம் (<code>examples/index.html</code>).
+  </TabItem>
+</Tabs>

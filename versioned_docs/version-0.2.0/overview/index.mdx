@@ -1,0 +1,91 @@
+---
+id: overview
+title: Overview
+sidebar_label: Overview
+description: Modular SDKs, framework wrappers, Python backends, CLI tooling, and visual studio for building cue-driven, adaptive, and branching interactive video experiences.
+---
+
+import Link from '@docusaurus/Link';
+
+export const EcosystemCard = ({ title, pkg, description, href }) => (
+  <div
+    style={{
+      border: '1px solid var(--ifm-color-emphasis-300)',
+      borderRadius: '8px',
+      padding: '1rem',
+      marginBottom: '0.75rem',
+    }}
+  >
+    <strong>{title}</strong>
+    {pkg && (
+      <div style={{ fontSize: '0.875rem', opacity: 0.85, marginTop: '0.15rem' }}>
+        <code>{pkg}</code>
+      </div>
+    )}
+    <p style={{ margin: '0.5rem 0 0.5rem' }}>{description}</p>
+    <Link to={href}>Learn more →</Link>
+  </div>
+);
+
+# Interactive Video Labs
+
+**Interactive Video Labs** is an open-source ecosystem of modular TypeScript SDKs, UI framework wrappers, Python backend packages, CLI tooling, and a browser-based studio for turning linear video into **cue-driven, adaptive, and branching interactive experiences**.
+
+Instead of treating video purely as passive playback, Interactive Video Labs supports cue-based interactions, learner state tracking, live session synchronization, resilient signed-stream delivery, and adaptive branching flows across web frontends and backend services.
+
+:::tip Scope of This Docs Site
+This documentation site focuses on **cross-package architecture, concepts, end-to-end guides, and ecosystem navigation**. Package-specific API details, developer setup, and contributing policies live in each repository's own README and docs.
+:::
+
+## Ecosystem Layers
+
+<EcosystemCard
+  title="Core Engine"
+  pkg="@interactive-video-labs/core"
+  description="Zero-dependency TypeScript engine (ESM + CJS) for cue-driven playback, state management, branching segments, decision adapters, live sync, and resilient signed-stream delivery."
+  href="/docs/core"
+/>
+
+<EcosystemCard
+  title="Frontend Framework Wrappers"
+  pkg="@interactive-video-labs/react · @interactive-video-labs/vue · @interactive-video-labs/angular · @interactive-video-labs/svelte"
+  description="Thin, type-safe UI wrappers for React, Vue 3, Angular (19–22), and Svelte with reactive props, events, live sync, and ref-synced protection hooks."
+  href="/docs/wrappers"
+/>
+
+<EcosystemCard
+  title="Python Backend & Storage"
+  pkg="interactive-video-labs-core · interactive-video-labs-fastapi · interactive-video-labs-flask"
+  description="Python, Pydantic 2.x, SQLAlchemy 2.x, FastAPI, and Flask packages for decision ledgers, session resume, transition validation, and entitlement-checked stream credentials."
+  href="/docs/backend"
+/>
+
+<EcosystemCard
+  title="CLI & Project Scaffolding"
+  pkg="@interactive-video-labs/cli (ivlabs)"
+  description="Official CLI for project scaffolding, config migration, branching graph validation/simulation, bundle packing/diffing, backend sync checks, live telemetry, and diagnostics."
+  href="/docs/tooling/cli"
+/>
+
+<EcosystemCard
+  title="Visual Studio & Cross-Framework Demos"
+  pkg="interactive-video-studio · interactive-video-labs-demo"
+  description="Browser-based branching video editor for authoring project bundles, plus a Storybook demo showcasing all four framework wrappers against a shared remote config."
+  href="/docs/tooling/studio"
+/>
+
+## Key Capabilities
+
+- **Cue & Subtitle Triggers:** Coordinate time-based and speech/subtitle cue triggers for interactive prompts (`choice`, `text`, `choice-video-segment-change`).
+- **Multi-Framework Support:** Use `@interactive-video-labs/core` directly or integrate via React, Vue 3, Angular (19–22), or Svelte wrappers.
+- **Stream Protection & Multi-CDN Resilience:** Configure client-side deterrents, watermarking, proactive signed-URL pre-refresh (`prefetchLeadMs`), multi-CDN `fallbackUrls` failover with cooldowns, bounded `401`/`403` recovery, and host-decoupled request/event hooks.
+- **Backend Persistence & Stream Credentials:** Store decision ledgers and reconstruct sessions with SQLAlchemy 2.x, and expose HTTP routes for decisions, transitions, and entitlement-checked stream tokens via FastAPI or Flask (`ivlabs-server`).
+- **CLI & Visual Authoring:** Scaffold projects with `ivlabs init`, validate/simulate branching graphs, pack/diff bundles, and author visually in **Interactive Video Studio**.
+
+## Where to Go Next
+
+- **Architecture:** Read [Architecture](/docs/overview/architecture) to see how the core engine, wrappers, Python backends, CLI, and Studio fit together.
+- **Tech Stack:** Check [Tech Stack](/docs/overview/tech-stack) for languages, build tools, test runners, and release infrastructure.
+- **Quickstart:** Jump to [Quickstart](/docs/getting-started/quickstart) to scaffold a project with `ivlabs init` or install packages directly.
+- **CLI Reference:** See [CLI (`ivlabs`)](/docs/tooling/cli) for scaffolding, graph, bundle, sync, watch, and doctor workflows.
+- **Studio & Demos:** Explore [Studio & Demos](/docs/tooling/studio) for the visual editor and Storybook wrapper demos.

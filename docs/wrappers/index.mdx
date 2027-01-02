@@ -6,18 +6,46 @@ description: UI framework wrappers for React, Vue 3, Angular, and Svelte in Inte
 
 # Frontend Framework Wrappers
 
-**Interactive Video Labs** provides lightweight, type-safe framework wrappers built on top of `@interactive-video-labs/core` so you can embed cue-driven, branching interactive video players into modern web applications without rebuilding playback orchestration from scratch.
+**Interactive Video Labs** provides thin, type-safe framework wrappers built on top of `@interactive-video-labs/core` (`^0.4.0`). All four wrappers pass through core configuration—including cues, localization, decision adapters, live session sync, and `0.4.0` stream protection/failover hooks—without recreating `IVLabsPlayer` when callback identities change.
 
 ## Available Wrappers
 
-- **React Wrapper (`@interactive-video-labs/react`):** [interactive-video-react-wrapper](https://github.com/interactive-video-labs/interactive-video-react-wrapper) — Declarative React component with typed props (`videoUrl`, `cues`, `translations`, `protection`, and pass-through `PlayerConfig` options), analytics callbacks (`onAnalyticsEvent`), and live sync hooks (`onLiveSyncEvent`, `onLiveSyncStatus`)
-- **Vue Wrapper (`@interactive-video-labs/vue`):** [interactive-video-vue-wrapper](https://github.com/interactive-video-labs/interactive-video-vue-wrapper) — Vue 3 component supporting reactive props, typed events, dynamic cues/translations, decision adapters, live session sync, protection options, and direct player/ref access (`syncToLive()`)
-- **Angular Wrapper (`@interactive-video-labs/angular`):** [interactive-video-angular-wrapper](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) — Standalone Angular component using `@Input()` bindings and `@Output()` event emitters. Current package peer ranges cover Angular 19-22.
-- **Svelte Wrapper (`@interactive-video-labs/svelte`):** [interactive-video-svelte-wrapper](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper) — Svelte action for Svelte/SvelteKit with reactive action props, DOM/custom events, dynamic cues/translations, live session sync, decision persistence, and `onPlayerReady` player/controls access. The package currently develops against Svelte 5 but does not declare an explicit Svelte peer range.
+| Framework | Package | Version | Peer Requirement | Pattern |
+| --- | --- | --- | --- | --- |
+| **React** | [`@interactive-video-labs/react`](https://github.com/interactive-video-labs/interactive-video-react-wrapper) | `0.3.2` | `react` / `react-dom` `>=17 \|\| >=18` | Component (`<InteractiveVideo />`) + imperative ref |
+| **Vue 3** | [`@interactive-video-labs/vue`](https://github.com/interactive-video-labs/interactive-video-vue-wrapper) | `0.4.0` | `vue` `^3.0.0` | Composition API component (`<InteractiveVideo />`) |
+| **Angular** | [`@interactive-video-labs/angular`](https://github.com/interactive-video-labs/interactive-video-angular-wrapper) | `0.4.0` | `@angular/core` / `common` `~19.x – ~22.x` | Standalone component (`<iv-interactive-video>`) |
+| **Svelte** | [`@interactive-video-labs/svelte`](https://github.com/interactive-video-labs/interactive-video-svelte-wrapper) | `0.4.0` | `@interactive-video-labs/core` `^0.4.0` | Svelte action (`use:InteractiveVideo`) |
 
-## Choosing a Wrapper
+### React (`@interactive-video-labs/react`)
 
-- Match the wrapper to your application's UI framework and version requirements while pairing it with `@interactive-video-labs/core`.
-- Check each wrapper repository's `README.md`, `DEVELOPER.md`, and `examples/` directory for full prop/event tables, setup guides, and runnable examples.
-- React and Vue applications must also install their framework peer packages (`react`/`react-dom` or `vue`). Svelte applications must install `svelte`; Angular applications normally already provide Angular core/common peers.
-- See [Quickstart](/docs/getting-started/quickstart) for package installation and initial setup steps.
+- Typed props (`videoUrl`, `cues`, `translations`, `protection`, and pass-through `PlayerConfig` options).
+- Analytics and live-sync callbacks (`onAnalyticsEvent`, `onLiveSyncEvent`, `onLiveSyncStatus`).
+- Ref-synced protection hooks (`onStreamTokenExpiring`, `resolveMediaRequest`, `onProtectionEvent`).
+- Forwarded imperative ref (`InteractiveVideoHandle`) with `play`, `pause`, `syncToLive`, `getState`, `setLocale`, `loadCues`, `loadTranslations`, `getDecisionHistory`, `clearDecisionHistory`, `sendLiveSyncMessage`, `getPlayer`, `refreshStreamToken`, and `failoverCdn`.
+
+### Vue 3 (`@interactive-video-labs/vue`)
+
+- Reactive props and typed emits including `room-state-change`, `playback-sync`, `poll-tally`, `presence-update`, `sync-state-change`, `cue-triggered`, `node-entered`, `decision-submitted`, `live-analytics-update`, and `live-sync-event`.
+- Direct player access and `syncToLive()` via template ref.
+- Protection hooks routed through Vue `ref` indirection so replacing callbacks never recreates the player.
+- Re-exports core protection, delivery, live-sync, and decision-adapter TypeScript types.
+
+### Angular (`@interactive-video-labs/angular`)
+
+- Standalone `InteractiveVideoComponent` with selector `iv-interactive-video`.
+- `@Input()` bindings (`videoUrl`, `cues`, `locale`, `translations`, `liveSync`, `decisionAdapter`, `decisionAdapterType`, `protection`) and `@Output()` emitters (`analyticsEvent`, `roomStateChange`, `playbackSync`, `pollTally`, `analyticsUpdate`, `cueTriggered`, `nodeEntered`, `presenceUpdate`, `syncStateChange`).
+- Supports built-in decision adapters (`decisionAdapterType="localStorage"` or `"memory"`) or custom adapters like `RemoteApiDecisionAdapter`.
+
+### Svelte (`@interactive-video-labs/svelte`)
+
+- Exports a Svelte action (`use:InteractiveVideo={playerOptions}`) that dispatches DOM events (`analyticsEvent`, `liveSyncEvent`, `roomStateChange`, `syncStateChange`, `playbackSync`, `pollTally`, `decisionSubmitted`, `analyticsUpdate`, `cueTriggered`, `nodeEntered`, `presenceUpdate`).
+- Exposes `onPlayerReady(player, controls)` with `controls.syncToLive()`.
+- Mutable-ref hook syncing across action `update()` calls and clean teardown on `destroy()`.
+- Includes runnable examples in `examples/` (`basic.svelte`, `live-sync.svelte`, `content-protection.svelte`).
+
+## Where to Go Next
+
+- See [Quickstart](/docs/getting-started/quickstart) for installation commands.
+- Browse the cross-framework [Storybook Demo](/docs/tooling/studio) to compare all four wrappers side by side.
+- Check each wrapper repository's `README.md`, `DEVELOPER.md`, and `examples/` directory for full prop/event tables.

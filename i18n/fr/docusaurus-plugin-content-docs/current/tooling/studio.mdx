@@ -1,0 +1,44 @@
+---
+title: Studio et démos
+sidebar_label: Studio et démos
+description: Éditeur visuel de vidéo ramifiée (Interactive Video Studio) et démo Storybook multi-frameworks.
+---
+
+# Studio et démos
+
+[Interactive Video Studio](https://github.com/interactive-video-labs/interactive-video-studio) est un éditeur dans le navigateur (React, TypeScript, Vite, Tailwind CSS) pour créer des projets vidéo ramifiés pour `IVLabsPlayer`.
+
+## Fonctionnalités
+
+- Créer et éditer des segments, définir le segment d'entrée et relier les branches.
+- Ajouter des cues temporels (`text`, `choice`, `choice-video-segment-change`).
+- Inspecter le graphe avec validation des erreurs et avertissements.
+- Aperçu en direct (**Live Preview**) avec journal des événements.
+- Importer, éditer, copier et exporter des bundles portables (`version`, `entrySegmentId`, `segments`, `cues`, `translations`).
+- Charger la configuration distante `https://interactive-video-labs.github.io/data/ivlabs-player-config.json`.
+
+## Lancer localement
+
+```bash
+pnpm install
+pnpm dev
+```
+
+## Routes de synchronisation backend
+
+| Opération | Méthode et chemin |
+| --- | --- |
+| Charger le projet | `GET /api/v1/projects/{projectId}` |
+| Sauvegarder le projet | `PUT /api/v1/projects/{projectId}` |
+| Valider une transition | `POST /api/v1/transitions/validate` |
+| Enregistrer une décision | `POST /api/v1/decisions` |
+| État de session | `GET /api/v1/sessions/{sessionId}` |
+
+## Démos multi-frameworks
+
+[`interactive-video-labs-demo`](https://github.com/interactive-video-labs/interactive-video-labs-demo) présente React, Angular, Vue et Svelte dans Storybook 11.
+
+```bash
+pnpm install
+pnpm storybook
+```

@@ -1,0 +1,41 @@
+---
+title: Studio மற்றும் டெமோக்கள்
+sidebar_label: Studio மற்றும் டெமோக்கள்
+description: காட்சி கிளைபிரிவு வீடியோ திருத்தி (Interactive Video Studio) மற்றும் Storybook டெமோ.
+---
+
+# Studio மற்றும் டெமோக்கள்
+
+[Interactive Video Studio](https://github.com/interactive-video-labs/interactive-video-studio) என்பது `IVLabsPlayer`-க்காக கிளைபிரிவு வீடியோ திட்டங்களை உருவாக்கும் உலாவி திருத்தியாகும் (React, TypeScript, Vite, Tailwind CSS).
+
+## சிறப்பம்சங்கள்
+
+- வீடியோ பிரிவுகளை உருவாக்கி, கிளைகளை இணைத்து, நேர cue-களைச் சேர்க்கலாம்.
+- வரைபடச் சரிபார்ப்பு மற்றும் **நேரலை முன்னோட்டம்**.
+- பண்டில் இறக்குமதி/ஏற்றுமதி மற்றும் `https://interactive-video-labs.github.io/data/ivlabs-player-config.json` ஏற்றல்.
+
+## உள்ளூரில் இயக்க
+
+```bash
+pnpm install
+pnpm dev
+```
+
+## பின்தள ஒத்திசைவு வழிகள்
+
+| செயல்பாடு | முறை மற்றும் பாதை |
+| --- | --- |
+| திட்டத்தை ஏற்று | `GET /api/v1/projects/{projectId}` |
+| திட்டத்தைச் சேமி | `PUT /api/v1/projects/{projectId}` |
+| மாற்றச் சரிபார்ப்பு | `POST /api/v1/transitions/validate` |
+| முடிவைப் பதிவு செய் | `POST /api/v1/decisions` |
+| அமர்வு நிலை | `GET /api/v1/sessions/{sessionId}` |
+
+## பல-கட்டமைப்பு டெமோக்கள்
+
+[`interactive-video-labs-demo`](https://github.com/interactive-video-labs/interactive-video-labs-demo) React, Angular, Vue மற்றும் Svelte ரேப்பர்களை Storybook 11-இல் காட்டுகிறது.
+
+```bash
+pnpm install
+pnpm storybook
+```

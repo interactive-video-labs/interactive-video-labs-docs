@@ -1,0 +1,24 @@
+---
+title: الخلفية بلغة Python
+sidebar_label: الخلفية بلغة Python
+description: النواة الخلفية ومحولا FastAPI وFlask لسجلات القرارات واستئناف الجلسات ورموز البث.
+---
+
+# الخلفية بلغة Python
+
+تدعم حزم Python (Python `3.10+` وPydantic `2.x` وSQLAlchemy `2.x`) حفظ القرارات واستئناف الجلسات والتحقق من الانتقالات وإصدار رموز بث قصيرة العمر متوافقة مع `@interactive-video-labs/core`.
+
+| الحزمة | الإصدار | الدور |
+| --- | --- | --- |
+| [`interactive-video-labs-core`](https://github.com/interactive-video-labs/interactive-video-backend-core) ([PyPI](https://pypi.org/project/interactive-video-labs-core/)) | `0.4.0` | النماذج ومستودع SQLAlchemy غير المتزامن وبروتوكول البث المباشر وعقود الرموز. |
+| [`interactive-video-labs-fastapi`](https://github.com/interactive-video-labs/interactive-video-labs-fastapi) ([PyPI](https://pypi.org/project/interactive-video-labs-fastapi/)) | `0.4.0` | محول FastAPI (`create_app` و`create_router`) وأداة `ivlabs-server`. |
+| [`interactive-video-labs-flask`](https://github.com/interactive-video-labs/interactive-video-labs-flask) ([PyPI](https://pypi.org/project/interactive-video-labs-flask/)) | `0.2.0` | محول Flask `3.0+` غير المتزامن (`create_app` و`create_blueprint`) وأداة `ivlabs-server`. |
+
+## التشغيل
+
+```bash
+poetry run ivlabs-server
+```
+
+- **FastAPI:** `create_app(...)` و`create_router(...)` (`POST /stream-token` و`POST /stream-token/refresh`) مع تسلسل `by_alias=True`.
+- **Flask:** يتطلب قاعدة بيانات دائمة (SQLite في الذاكرة غير مدعوم).

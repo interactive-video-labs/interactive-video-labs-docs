@@ -1,0 +1,67 @@
+---
+title: CLI y generación de proyectos
+sidebar_label: CLI y Scaffolding
+description: Genera proyectos, migra configuraciones, valida/simula grafos ramificados, empaqueta/compara bundles, verifica backend y monitorea telemetría con @interactive-video-labs/cli.
+---
+
+# CLI y generación de proyectos
+
+La herramienta oficial de línea de comandos es [`@interactive-video-labs/cli`](https://github.com/interactive-video-labs/interactive-video-cli) (`0.2.7`). Su ejecutable es `ivlabs` y requiere Node.js 22 o superior.
+
+:::info Sustituye a `ivlabs-create`
+[`ivlabs-create`](https://github.com/interactive-video-labs/ivlabs-create) fue el generador anterior y ha sido archivado y sustituido por `@interactive-video-labs/cli`. Usa `ivlabs init` para nuevos proyectos e `ivlabs migrate` para actualizar configuraciones heredadas.
+:::
+
+## Instalación
+
+```bash
+# pnpm
+pnpm add -g @interactive-video-labs/cli
+
+# npm
+npm install -g @interactive-video-labs/cli
+
+# yarn
+yarn global add @interactive-video-labs/cli
+```
+
+## Grupos de comandos
+
+- `ivlabs init [dir]` — Asistente interactivo o generación no interactiva con interpolación de plantillas (`{{coreVersion}}`) e instalación opcional de dependencias frontend/Python.
+- `ivlabs migrate` — Migra configuraciones heredadas a `ivlabs.config.json`.
+- `ivlabs graph validate` / `ivlabs graph simulate` — Valida accesibilidad de segmentos/cues y simula flujos ramificados.
+- `ivlabs bundle pack` / `ivlabs bundle diff` — Valida, limpia y compara bundles de proyecto.
+- `ivlabs sync check` / `transition` / `session` / `replay` — Verifica endpoints de sincronización y reproduce decisiones.
+- `ivlabs watch room` / `ivlabs watch debugger` — Muestra eventos WebSocket en vivo e inspecciona exportaciones del depurador.
+- `ivlabs doctor` — Ejecuta diagnósticos locales del entorno y conectividad.
+
+## Ejemplos comunes
+
+```bash
+ivlabs init
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+ivlabs init ./my-app -w react -b none -y --install --pm pnpm --dry-run-install --json
+ivlabs graph validate ./bundle.json --strict
+ivlabs graph simulate ./bundle.json --choice 0 seg-ending --json
+ivlabs bundle pack ./editor-state.json --out ./dist/bundle.clean.json
+ivlabs bundle diff ./bundle-a.json ./bundle-b.json
+ivlabs sync check
+ivlabs watch room
+ivlabs doctor
+```
+
+## Opciones de `ivlabs init`
+
+| Flag | Valores / Por defecto | Descripción |
+| --- | --- | --- |
+| `-w, --wrapper <type>` | `react`, `vue`, `angular`, `svelte` | Adaptador frontend a generar. |
+| `-b, --backend <type>` | `none`, `fastapi`, `flask` | Adaptador backend en Python. |
+| `--backend-url <url>` | `http://localhost:8000` | URL base inicial del backend. |
+| `--install` | `false` | Instalar dependencias frontend tras generar. |
+| `--pm <manager>` | `npm`, `pnpm`, `yarn` (auto) | Gestor de paquetes Node. |
+| `--python-install` | prompt / `false` con `--yes` | Instalar dependencias Python en `server/.venv`. |
+| `--py-tool <tool>` | `uv`, `pip`, `poetry` | Herramienta de instalación Python. |
+| `--dry-run-install` | `false` | Mostrar comandos sin ejecutarlos. |
+| `-y, --yes` | `false` | Usar valores no interactivos por defecto. |
+| `--no-interactive` | `false` | Desactivar prompts interactivos. |
+| `--json` | `false` | Emitir salida JSON legible por máquina. |

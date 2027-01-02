@@ -1,0 +1,81 @@
+---
+id: overview
+title: மேலோட்டம்
+sidebar_label: மேலோட்டம்
+description: குறிப்பு அடிப்படையிலான (cue-driven), தகவமைப்பு மற்றும் கிளைபிரிவு ஊடாடும் வீடியோ அனுபவங்களை உருவாக்குவதற்கான SDK-கள், கட்டமைப்பு ரேப்பர்கள், Python பின்தளங்கள், CLI மற்றும் காட்சி ஸ்டூடியோ.
+---
+
+import Link from '@docusaurus/Link';
+
+export const EcosystemCard = ({ title, pkg, description, href }) => (
+  <div
+    style={{
+      border: '1px solid var(--ifm-color-emphasis-300)',
+      borderRadius: '8px',
+      padding: '1rem',
+      marginBottom: '0.75rem',
+    }}
+  >
+    <strong>{title}</strong>
+    {pkg && (
+      <div style={{ fontSize: '0.875rem', opacity: 0.85, marginTop: '0.15rem' }}>
+        <code>{pkg}</code>
+      </div>
+    )}
+    <p style={{ margin: '0.5rem 0 0.5rem' }}>{description}</p>
+    <Link to={href}>மேலும் அறிக →</Link>
+  </div>
+);
+
+# Interactive Video Labs
+
+**Interactive Video Labs** என்பது நேரியல் வீடியோவை **குறிப்பு அடிப்படையிலான, தகவமைப்பு மற்றும் கிளைபிரிவு ஊடாடும் அனுபவங்களாக** மாற்றுவதற்கான திறந்த மூல TypeScript SDK-கள், UI கட்டமைப்பு ரேப்பர்கள், Python பின்தள தொகுப்புகள், CLI கருவிகள் மற்றும் உலாவி ஸ்டூடியோ ஆகியவற்றின் தொகுப்பாகும்.
+
+:::tip இந்த ஆவணத் தளத்தின் நோக்கம்
+இந்தத் தளம் **தொகுப்புகளுக்கு இடையேயான கட்டமைப்பு, கருத்துகள், வழிகாட்டிகள் மற்றும் சூழலமைப்பு வழிசெலுத்தல்** ஆகியவற்றில் கவனம் செலுத்துகிறது. ஒவ்வொரு தொகுப்பின் விரிவான API விவரங்களும் அந்தந்த களஞ்சியத்தின் README கோப்பில் உள்ளன.
+:::
+
+## சூழலமைப்பு அடுக்குகள்
+
+<EcosystemCard
+  title="மைய இயந்திரம்"
+  pkg="@interactive-video-labs/core"
+  description="சார்புகள் இல்லாத TypeScript இயந்திரம் (ESM + CJS): cue இயக்கம், நிலை இயந்திரம், கிளைபிரிவு பிரிவுகள், முடிவு ஏற்பிகள், நேரலை ஒத்திசைவு மற்றும் பாதுகாப்பான ஸ்ட்ரீம் விநியோகம்."
+  href="/docs/core"
+/>
+
+<EcosystemCard
+  title="முன்தள கட்டமைப்பு ரேப்பர்கள்"
+  pkg="@interactive-video-labs/react · @interactive-video-labs/vue · @interactive-video-labs/angular · @interactive-video-labs/svelte"
+  description="React, Vue 3, Angular (19–22) மற்றும் Svelte ஆகியவற்றிற்கான எளிய மற்றும் வகைப்படுத்தப்பட்ட ரேப்பர்கள்."
+  href="/docs/wrappers"
+/>
+
+<EcosystemCard
+  title="Python பின்தளம் மற்றும் சேமிப்பகம்"
+  pkg="interactive-video-labs-core · interactive-video-labs-fastapi · interactive-video-labs-flask"
+  description="முடிவுப் பதிவு, அமர்வு மீட்டமைப்பு, மாற்றச் சரிபார்ப்பு மற்றும் ஸ்ட்ரீம் சான்றுகளுக்கான Python, Pydantic 2.x, SQLAlchemy 2.x, FastAPI மற்றும் Flask தொகுப்புகள்."
+  href="/docs/backend"
+/>
+
+<EcosystemCard
+  title="CLI மற்றும் திட்ட உருவாக்கம்"
+  pkg="@interactive-video-labs/cli (ivlabs)"
+  description="திட்டங்களை உருவாக்க, கட்டமைப்பை மாற்ற, கிளை வரைபடங்களை சரிபார்க்க/உருவகப்படுத்த, பண்டில்களை தொகுக்க மற்றும் கண்டறிய அதிகாரப்பூர்வ CLI."
+  href="/docs/tooling/cli"
+/>
+
+<EcosystemCard
+  title="காட்சி ஸ்டூடியோ மற்றும் டெமோக்கள்"
+  pkg="interactive-video-studio · interactive-video-labs-demo"
+  description="கிளைபிரிவு வீடியோ திட்டங்களை உருவாக்குவதற்கான உலாவி திருத்தி மற்றும் நான்கு ரேப்பர்களையும் காட்டும் Storybook டெமோ."
+  href="/docs/tooling/studio"
+/>
+
+## அடுத்த படிகள்
+
+- **கட்டமைப்பு:** [கட்டமைப்பு](/docs/overview/architecture)
+- **தொழில்நுட்பம்:** [தொழில்நுட்ப அடுக்கு](/docs/overview/tech-stack)
+- **விரைவுத் தொடக்கம்:** [விரைவுத் தொடக்கம்](/docs/getting-started/quickstart)
+- **CLI:** [CLI (`ivlabs`)](/docs/tooling/cli)
+- **ஸ்டூடியோ மற்றும் டெமோக்கள்:** [Studio மற்றும் டெமோக்கள்](/docs/tooling/studio)

@@ -1,0 +1,40 @@
+---
+title: أداة CLI وتوليد المشاريع
+sidebar_label: CLI وتوليد المشاريع
+description: إنشاء المشاريع وترحيل الإعدادات والتحقق من المخططات وحزم الملفات باستخدام @interactive-video-labs/cli.
+---
+
+# أداة CLI وتوليد المشاريع
+
+الأداة الرسمية لسطر الأوامر هي [`@interactive-video-labs/cli`](https://github.com/interactive-video-labs/interactive-video-cli) (`0.2.7`، الملف التنفيذي `ivlabs`، تتطلب Node.js `>=22`).
+
+:::info تحل محل `ivlabs-create`
+الأداة القديمة [`ivlabs-create`](https://github.com/interactive-video-labs/ivlabs-create) مؤرشفة وتم استبدالها بـ `@interactive-video-labs/cli`. استخدم `ivlabs init` و`ivlabs migrate`.
+:::
+
+## التثبيت
+
+```bash
+pnpm add -g @interactive-video-labs/cli
+```
+
+## مجموعات الأوامر
+
+- `ivlabs init [dir]` — معالج تفاعلي أو إنشاء غير تفاعلي مع تثبيت اختياري للتبعيات.
+- `ivlabs migrate` — ترحيل الإعدادات القديمة إلى `ivlabs.config.json`.
+- `ivlabs graph validate` / `simulate` — التحقق من المخططات المتشعبة ومحاكاتها.
+- `ivlabs bundle pack` / `diff` — التحقق من الحزم وتنظيفها ومقارنتها.
+- `ivlabs sync check` / `transition` / `session` / `replay` — التحقق من نقاط نهاية الخلفية وإعادة تشغيل القرارات.
+- `ivlabs watch room` / `debugger` — متابعة أحداث WebSocket المباشرة وتصديرات المصحح.
+- `ivlabs doctor` — تشخيص البيئة المحلية والاتصال.
+
+## أمثلة
+
+```bash
+ivlabs init
+ivlabs init ./my-app -w react -b fastapi -y --install --pm pnpm
+ivlabs graph validate ./bundle.json --strict
+ivlabs bundle pack ./editor-state.json --out ./dist/bundle.clean.json
+ivlabs sync check
+ivlabs doctor
+```

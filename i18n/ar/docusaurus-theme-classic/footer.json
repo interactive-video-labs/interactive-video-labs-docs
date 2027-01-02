@@ -31,6 +31,14 @@
     "message": "الواجهة الخلفية Python",
     "description": "The label of footer link with label=Python Backend linking to /docs/backend"
   },
+  "link.item.label.CLI (ivlabs)": {
+    "message": "أداة CLI (ivlabs)",
+    "description": "The label of footer link with label=CLI (ivlabs) linking to /docs/tooling/cli"
+  },
+  "link.item.label.Studio & Demos": {
+    "message": "Studio والعروض التوضيحية",
+    "description": "The label of footer link with label=Studio & Demos linking to /docs/tooling/studio"
+  },
   "link.item.label.@interactive-video-labs/core (npm)": {
     "message": "@interactive-video-labs/core (npm)",
     "description": "The label of footer link with label=@interactive-video-labs/core (npm) linking to https://www.npmjs.com/package/@interactive-video-labs/core"

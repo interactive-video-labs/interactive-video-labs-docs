@@ -117,6 +117,8 @@ const config: Config = {
             { label: 'Core Engine', to: '/docs/core' },
             { label: 'Framework Wrappers', to: '/docs/wrappers' },
             { label: 'Python Backend', to: '/docs/backend' },
+            { label: 'CLI (ivlabs)', to: '/docs/tooling/cli' },
+            { label: 'Studio & Demos', to: '/docs/tooling/studio' },
           ],
         },
         {
@@ -142,6 +144,10 @@ const config: Config = {
               label: '@interactive-video-labs/svelte',
               href: 'https://www.npmjs.com/package/@interactive-video-labs/svelte',
             },
+            {
+              label: '@interactive-video-labs/cli',
+              href: 'https://www.npmjs.com/package/@interactive-video-labs/cli',
+            },
           ],
         },
         {
@@ -153,7 +159,7 @@ const config: Config = {
             },
             {
               label: 'interactive-video-labs-fastapi',
-              href: 'https://pypi.org/p/interactive-video-labs-fastapi',
+              href: 'https://pypi.org/project/interactive-video-labs-fastapi/',
             },
             {
               label: 'interactive-video-labs-flask',
